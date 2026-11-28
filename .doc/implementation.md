@@ -648,3 +648,15 @@ Status: alur `/create-account` → `/clinic-agreement` → `/health-check` → H
 - Prisma format/validate/generate, lint dan typecheck script terkait lulus. Tidak menjalankan build penuh. Dokumentasi `.doc/scheduling-schema.md` menjelaskan jaminan DB dan batas tanggung jawab service M14–M18.
 - M04 dicentang selesai di plan; M05 belum dikerjakan.
 - Saran commit: `feat(scheduling): add booking schema and database overlap protection`.
+
+## 2026-11-28 — M05 selesai: onboarding, agreement, dan kesehatan
+
+- Menambahkan OnboardingDraft, AgreementVersion, AgreementAcceptance, HealthProfile, dan EmergencyContact dengan relasi klinik/pasien serta indeks/unique yang sesuai. Sebelas pertanyaan disimpan sebagai boolean nullable, enum, dan array enum; tidak menyimpan angka completion fixture.
+- Migration `20261128030000_onboarding_health` bersifat additive dan diterapkan atomik dengan guard target development. SQL menjaga whitelist draft tanpa password, pilihan eksklusif/unik, skip yang konsisten, submission, satu dokumen aktif, serta immutable published document/signature acceptance.
+- Agreement menyimpan versi, hash konten, nama tanda tangan dan acceptedAt server. Acceptance baru tidak menimpa record lama; withdrawal tercatat sekali, dengan re-consent menggunakan record baru bila diperlukan.
+- Module onboarding mempunyai kontrak Zod/progress bersama dan helper server-only save/load draft berscope session, active clinic/patient checks, serta optimistic version conflict. Draft dapat disimpan sebelum Patient dibuat dan dimuat kembali setelah login ulang. Belum memasang endpoint/UI finalisasi onboarding.
+- Lima unit checks lulus: No/null/NONE, 7/11 sesuai source, 11/11 lengkap, skip terpisah, pilihan kontradiktif/duplikat, dan larangan password/field bebas dalam draft.
+- Integration check lulus: resume setelah logout/login, konflik save versi lama, larangan password DB, persist profil tujuh jawaban, skip/submission, isolasi klinik, kontak darurat, signature/document immutability, history dua versi, dan penarikan consent satu arah. Seluruh record uji sintetis dibersihkan.
+- Prisma format/generate, typecheck dan lint file terkait lulus. Tidak menjalankan build penuh atau membuat seed permanen. `.doc/onboarding-schema.md` menjelaskan kontrak serta batas tanggung jawab M10–M12/M19/M30.
+- M05 dicentang selesai; M06 belum dikerjakan. UI registration dan Health profile masih memakai fixture/context sampai milestone integrasi terkait.
+- Saran commit: `feat(onboarding): add persistent drafts and versioned health consent schema`.

@@ -25,6 +25,7 @@ model User {
   accounts          Account[]
   patient           Patient?
   appointmentEvents AppointmentEvent[]
+  onboardingDraft   OnboardingDraft?
 
   @@map("user")
 }
@@ -94,6 +95,9 @@ model Clinic {
   scheduleExceptions        ScheduleException[]
   cancellationNoticeMinutes Int                 @default(1440)
 
+  onboardingDrafts  OnboardingDraft[]
+  agreementVersions AgreementVersion[]
+
   @@map("clinic")
 }
 
@@ -113,7 +117,10 @@ model Patient {
   user             User             @relation(fields: [userId], references: [id], onDelete: Restrict)
   clinic           Clinic           @relation(fields: [clinicId], references: [id], onDelete: Restrict)
 
-  appointments Appointment[]
+  appointments         Appointment[]
+  healthProfile        HealthProfile?
+  emergencyContact     EmergencyContact?
+  agreementAcceptances AgreementAcceptance[]
 
   @@unique([id, clinicId])
   @@unique([clinicId, patientNumber])
@@ -312,4 +319,166 @@ model AppointmentEvent {
   @@index([clinicId, createdAt])
   @@index([actorUserId])
   @@map("appointment_event")
+}
+
+enum OnboardingStage {
+  ACCOUNT
+  AGREEMENT
+  HEALTH
+}
+
+enum Allergy {
+  PENICILLIN
+  LATEX
+  LOCAL_ANESTHETIC
+  ASPIRIN_NSAIDS
+  OTHER
+  NONE
+}
+
+enum MedicalCondition {
+  HIGH_BLOOD_PRESSURE
+  DIABETES
+  HEART_CONDITION
+  ASTHMA
+  BLEEDING_DISORDER
+  HEPATITIS
+  EPILEPSY
+  THYROID_PROBLEM
+  KIDNEY_DISEASE
+  NONE
+}
+
+enum AlcoholFrequency {
+  NEVER
+  OCCASIONALLY
+  WEEKLY
+  DAILY
+}
+
+enum DentalVisitRecency {
+  WITHIN_6_MONTHS
+  SIX_TO_TWELVE_MONTHS
+  ONE_TO_TWO_YEARS
+  OVER_TWO_YEARS
+  UNSURE
+}
+
+enum HealthQuestionKey {
+  DOCTOR_CARE
+  SURGERY
+  MEDICATION
+  ALLERGIES
+  CONDITIONS
+  SMOKING
+  ALCOHOL
+  PREGNANCY
+  LAST_VISIT
+  BLEEDING_GUMS
+  DENTAL_ANXIETY
+}
+
+model OnboardingDraft {
+  id            String          @id @default(cuid())
+  userId        String          @unique
+  clinicId      String
+  stage         OnboardingStage @default(ACCOUNT)
+  schemaVersion Int             @default(1)
+  version       Int             @default(1)
+  accountData   Json            @default("{}")
+  agreementData Json            @default("{}")
+  healthData    Json            @default("{}")
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  user          User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  clinic        Clinic          @relation(fields: [clinicId], references: [id], onDelete: Restrict)
+
+  @@index([clinicId, updatedAt])
+  @@map("onboarding_draft")
+}
+
+model AgreementVersion {
+  id          String                @id @default(cuid())
+  clinicId    String
+  version     String                @db.VarChar(64)
+  title       String
+  content     Json
+  contentHash String                @db.VarChar(64)
+  publishedAt DateTime?             @db.Timestamptz(3)
+  isActive    Boolean               @default(false)
+  createdAt   DateTime              @default(now())
+  updatedAt   DateTime              @updatedAt
+  clinic      Clinic                @relation(fields: [clinicId], references: [id], onDelete: Restrict)
+  acceptances AgreementAcceptance[]
+
+  @@unique([id, clinicId])
+  @@unique([clinicId, version])
+  @@map("agreement_version")
+}
+
+model AgreementAcceptance {
+  id                 String           @id @default(cuid())
+  patientId          String
+  clinicId           String
+  agreementVersionId String
+  idempotencyKey     String           @db.VarChar(128)
+  signedName         String           @db.VarChar(200)
+  agreedToTerms      Boolean
+  examinationConsent Boolean
+  reminderConsent    Boolean          @default(false)
+  acceptedAt         DateTime         @default(now()) @db.Timestamptz(3)
+  withdrawnAt        DateTime?        @db.Timestamptz(3)
+  withdrawalReason   String?          @db.VarChar(1000)
+  patient            Patient          @relation(fields: [patientId, clinicId], references: [id, clinicId], onDelete: Restrict)
+  agreementVersion   AgreementVersion @relation(fields: [agreementVersionId, clinicId], references: [id, clinicId], onDelete: Restrict)
+
+  @@unique([patientId, idempotencyKey])
+  @@index([patientId, acceptedAt])
+  @@index([agreementVersionId])
+  @@map("agreement_acceptance")
+}
+
+model HealthProfile {
+  id                String              @id @default(cuid())
+  patientId         String              @unique
+  clinicId          String
+  underDoctorCare   Boolean?
+  hadSurgery        Boolean?
+  surgeryDetails    String?             @db.VarChar(2000)
+  takesMedication   Boolean?
+  medicationDetails String?             @db.VarChar(2000)
+  allergies         Allergy[]           @default([])
+  conditions        MedicalCondition[]  @default([])
+  smokesOrVapes     Boolean?
+  alcoholFrequency  AlcoholFrequency?
+  pregnantOrNursing Boolean?
+  lastDentalVisit   DentalVisitRecency?
+  bleedingGums      Boolean?
+  dentalAnxiety     Boolean?
+  skippedQuestions  HealthQuestionKey[] @default([])
+  submittedAt       DateTime?           @db.Timestamptz(3)
+  version           Int                 @default(1)
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+  patient           Patient             @relation(fields: [patientId, clinicId], references: [id, clinicId], onDelete: Restrict)
+
+  @@unique([patientId, clinicId])
+  @@index([clinicId])
+  @@map("health_profile")
+}
+
+model EmergencyContact {
+  id           String   @id @default(cuid())
+  patientId    String   @unique
+  clinicId     String
+  name         String   @db.VarChar(200)
+  relationship String   @db.VarChar(100)
+  phone        String   @db.VarChar(40)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  patient      Patient  @relation(fields: [patientId, clinicId], references: [id, clinicId], onDelete: Restrict)
+
+  @@unique([patientId, clinicId])
+  @@index([clinicId])
+  @@map("emergency_contact")
 }

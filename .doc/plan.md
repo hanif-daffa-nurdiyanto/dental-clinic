@@ -125,14 +125,14 @@ Dependensi: M02.
 - [x] Rancang pencegahan overlap interval per dokter di database, termasuk transaksi untuk layanan berdurasi berbeda.
 - [x] Selesai bila migration valid dan model mendukung availability, cancel, serta reschedule tanpa duplikasi resource.
 
-### [ ] M05 — Schema onboarding dan kesehatan
+### [x] M05 — Schema onboarding dan kesehatan
 
 Dependensi: M02.
 
-- [ ] Tambahkan draft onboarding, agreement berversi/acceptance, jawaban health check, dan emergency contact.
-- [ ] Simpan jawaban terstruktur per pertanyaan; hitung completion dari jawaban, bukan angka fixture.
-- [ ] Catat versi agreement, timestamp, dan nama tanda tangan tanpa menimpa acceptance lama.
-- [ ] Selesai bila schema mencakup 11 pertanyaan yang ada dan draft bisa dilanjutkan setelah login.
+- [x] Tambahkan draft onboarding, agreement berversi/acceptance, jawaban health check, dan emergency contact.
+- [x] Simpan jawaban terstruktur per pertanyaan; hitung completion dari jawaban, bukan angka fixture.
+- [x] Catat versi agreement, timestamp, dan nama tanda tangan tanpa menimpa acceptance lama.
+- [x] Selesai bila schema mencakup 11 pertanyaan yang ada dan draft bisa dilanjutkan setelah login.
 
 ### [ ] M06 — Seeder inti yang dapat diulang
 
