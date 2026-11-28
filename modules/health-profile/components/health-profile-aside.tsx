@@ -1,0 +1,13 @@
+import { Button } from "@/shared/ui";
+import type { EditSection, HealthProfile } from "../data/health-profile-data";
+import { HealthIcon } from "./health-icon";
+
+const HealthProfileAside = ({ profile, onEdit }: { profile: HealthProfile; onEdit: (section: EditSection) => void }) => (
+  <aside aria-label="Health check progress and emergency contact" className="min-w-0 space-y-4">
+    <section aria-labelledby="health-progress-title" className="rounded-card border border-line bg-surface p-6"><div className="flex items-center gap-4"><div role="progressbar" aria-label="Health check answered questions" aria-valuenow={7} aria-valuemin={0} aria-valuemax={11} aria-valuetext="7 of 11 questions answered" className="relative flex size-18 shrink-0 items-center justify-center rounded-full bg-[conic-gradient(var(--color-accent)_64%,var(--color-muted)_0)]"><span className="absolute inset-[7px] rounded-full bg-surface" /><span className="relative text-label-m">64%</span></div><div><h2 id="health-progress-title" className="text-title">Almost there</h2><p className="mt-1 text-body-s text-secondary">4 questions left. It takes about a minute.</p></div></div><Button variant="soft" className="mt-3.5 w-full" onClick={() => onEdit("finish")}>Finish health check<HealthIcon name="arrow" /></Button></section>
+    <section aria-labelledby="health-contact-title" className="rounded-card border border-line bg-surface p-6"><div className="flex items-center justify-between gap-3"><h2 id="health-contact-title" className="text-heading-3">Emergency contact</h2><button type="button" onClick={() => onEdit("contact")} aria-label="Edit emergency contact" className="text-label-m text-brand-foreground hover:underline">Edit</button></div><div className="mt-3 flex items-center gap-3"><span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#d9eeee] text-label-m text-brand-foreground">{profile.contactName.trim().split(/\s+/).map((name) => name[0]).slice(0, 2).join("")}</span><div className="min-w-0"><p className="break-words text-label-m">{profile.contactName}</p><p className="mt-0.5 break-words text-caption text-tertiary">{profile.contactRelationship} · {profile.contactPhone}</p></div></div></section>
+    <section aria-labelledby="health-privacy-title" className="rounded-card bg-accent-subtle p-6"><h2 id="health-privacy-title" className="flex items-center gap-2 text-label-m"><HealthIcon name="lock" />Who can see this</h2><p className="mt-2.5 text-body-s text-secondary">Only the dentists and hygienists treating you. We never share it with insurers or anyone else without your permission.</p></section>
+  </aside>
+);
+
+export { HealthProfileAside };

@@ -1,0 +1,36 @@
+.booking-success-halo {
+  animation: booking-halo-enter 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.booking-success-circle {
+  animation: booking-circle-enter 560ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+.booking-success-check {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: booking-check-draw 340ms ease-out 380ms both;
+}
+
+@keyframes booking-halo-enter {
+  0% { opacity: 0; transform: scale(0.65); }
+  65% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes booking-circle-enter {
+  0% { opacity: 0; transform: scale(0.5); }
+  70% { opacity: 1; transform: scale(1.06); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes booking-check-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .booking-success-halo, .booking-success-circle, .booking-success-check {
+    animation: none;
+  }
+}

@@ -1,0 +1,813 @@
+<section id="26:1175" name="03 · Appointments" x="0" y="4260" width="6480" height="1220">
+  <frame id="26:1176" name="3.1 My appointments" x="120" y="160" width="1440" height="900">
+    <frame id="26:1177" name="Scroll" x="264" y="72" width="1176" height="828">
+      <frame id="26:1178" name="Content" x="0" y="0" width="1176" height="986">
+        <frame id="26:1265" name="Filters" x="40" y="28" width="1096" height="44">
+          <frame id="26:1266" name="Tabs" x="0" y="0" width="363" height="44">
+            <frame id="26:1267" name="Tab · All" x="4" y="4" width="60" height="36">
+              <text id="26:1268" name="All" x="14" y="8" width="18" height="20" />
+              <text id="26:1269" name="6" x="38" y="10" width="8" height="16" />
+            </frame>
+            <frame id="26:1270" name="Tab · Upcoming" x="68" y="4" width="106" height="36">
+              <text id="26:1271" name="Upcoming" x="14" y="8" width="67" height="20" />
+              <text id="26:1272" name="1" x="87" y="10" width="5" height="16" />
+            </frame>
+            <frame id="26:1273" name="Tab · Past" x="178" y="4" width="72" height="36">
+              <text id="26:1274" name="Past" x="14" y="8" width="30" height="20" />
+              <text id="26:1275" name="4" x="50" y="10" width="8" height="16" />
+            </frame>
+            <frame id="26:1276" name="Tab · Cancelled" x="254" y="4" width="105" height="36">
+              <text id="26:1277" name="Cancelled" x="14" y="8" width="66" height="20" />
+              <text id="26:1278" name="1" x="86" y="10" width="5" height="16" />
+            </frame>
+          </frame>
+          <instance id="26:1279" name="Download history" x="913" y="2" width="183" height="40" />
+        </frame>
+        <frame id="26:1288" name="Columns" x="40" y="96" width="1096" height="842">
+          <frame id="26:1289" name="List" x="0" y="0" width="740" height="842">
+            <frame id="26:1290" name="Group · Coming up" x="0" y="0" width="740" height="148">
+              <frame id="26:1291" name="Frame" x="0" y="0" width="174" height="34">
+                <text id="26:1292" name="Coming up" x="0" y="0" width="105" height="34" />
+                <text id="26:1293" name="in 12 days" x="115" y="14" width="59" height="20" />
+              </frame>
+              <instance id="26:1294" name="Appointment · Cleaning &amp; polish Oct 14" x="0" y="46" width="740" height="102" />
+            </frame>
+            <frame id="26:1326" name="Group · Past visits" x="0" y="176" width="740" height="376">
+              <frame id="26:1327" name="Frame" x="0" y="0" width="134" height="34">
+                <text id="26:1328" name="Past visits" x="0" y="0" width="91" height="34" />
+                <text id="26:1329" name="2026" x="101" y="14" width="33" height="20" />
+              </frame>
+              <instance id="26:1330" name="Appointment · Filling, tooth 26 May 3" x="0" y="46" width="740" height="102" />
+              <instance id="26:1362" name="Appointment · Check-up and X‑rays Apr 12" x="0" y="160" width="740" height="102" />
+              <instance id="26:1390" name="Appointment · Whitening Feb 20" x="0" y="274" width="740" height="102" />
+            </frame>
+            <frame id="26:1420" name="Group · Earlier" x="0" y="580" width="740" height="262">
+              <frame id="26:1421" name="Frame" x="0" y="0" width="107" height="34">
+                <text id="26:1422" name="Earlier" x="0" y="0" width="64" height="34" />
+                <text id="26:1423" name="2025" x="74" y="14" width="33" height="20" />
+              </frame>
+              <instance id="26:1424" name="Appointment · Cleaning &amp; polish Oct 18" x="0" y="46" width="740" height="102" />
+              <instance id="26:1452" name="Appointment · Check-up &amp; consultation Jun 7" x="0" y="160" width="740" height="102" />
+            </frame>
+          </frame>
+          <frame id="26:1480" name="Aside" x="764" y="0" width="332" height="560">
+            <frame id="26:1481" name="Mini calendar" x="0" y="0" width="332" height="348">
+              <frame id="26:1482" name="Frame" x="21" y="21" width="290" height="24">
+                <text id="26:1483" name="October 2026" x="0" y="0" width="108" height="24" />
+                <frame id="26:1484" name="Frame" x="250" y="3" width="40" height="18">
+                  <instance id="26:1485" name="Icon" x="0" y="0" width="18" height="18" />
+                  <instance id="26:1487" name="Icon" x="22" y="0" width="18" height="18" />
+                </frame>
+              </frame>
+              <frame id="26:1489" name="Grid" x="21" y="57" width="292" height="218">
+                <frame id="26:1490" name="Frame" x="0" y="0" width="292" height="28">
+                  <frame id="26:1491" name="Frame" x="0" y="0" width="40" height="28">
+                    <text id="26:1492" name="S" x="16" y="6" width="8" height="16" />
+                  </frame>
+                  <frame id="26:1493" name="Frame" x="42" y="0" width="40" height="28">
+                    <text id="26:1494" name="M" x="14.5" y="6" width="11" height="16" />
+                  </frame>
+                  <frame id="26:1495" name="Frame" x="84" y="0" width="40" height="28">
+                    <text id="26:1496" name="T" x="16.5" y="6" width="7" height="16" />
+                  </frame>
+                  <frame id="26:1497" name="Frame" x="126" y="0" width="40" height="28">
+                    <text id="26:1498" name="W" x="14" y="6" width="12" height="16" />
+                  </frame>
+                  <frame id="26:1499" name="Frame" x="168" y="0" width="40" height="28">
+                    <text id="26:1500" name="T" x="16.5" y="6" width="7" height="16" />
+                  </frame>
+                  <frame id="26:1501" name="Frame" x="210" y="0" width="40" height="28">
+                    <text id="26:1502" name="F" x="16" y="6" width="8" height="16" />
+                  </frame>
+                  <frame id="26:1503" name="Frame" x="252" y="0" width="40" height="28">
+                    <text id="26:1504" name="S" x="16" y="6" width="8" height="16" />
+                  </frame>
+                </frame>
+                <frame id="26:1505" name="Frame" x="0" y="30" width="292" height="36">
+                  <frame id="26:1506" name="Frame" x="0" y="0" width="40" height="36" />
+                  <frame id="26:1507" name="Frame" x="42" y="0" width="40" height="36" />
+                  <frame id="26:1508" name="Frame" x="84" y="0" width="40" height="36" />
+                  <frame id="26:1509" name="Frame" x="126" y="0" width="40" height="36" />
+                  <frame id="26:1510" name="Frame" x="168" y="0" width="40" height="36">
+                    <text id="26:1511" name="1" x="17" y="7" width="6" height="22" />
+                  </frame>
+                  <frame id="26:1512" name="Frame" x="210" y="0" width="40" height="36">
+                    <text id="26:1513" name="2" x="15.5" y="7" width="9" height="22" />
+                  </frame>
+                  <frame id="26:1514" name="Frame" x="252" y="0" width="40" height="36">
+                    <text id="26:1515" name="3" x="15.5" y="7" width="9" height="22" />
+                  </frame>
+                </frame>
+                <frame id="26:1516" name="Frame" x="0" y="68" width="292" height="36">
+                  <frame id="26:1517" name="Frame" x="0" y="0" width="40" height="36">
+                    <text id="26:1518" name="4" x="15.5" y="7" width="9" height="22" />
+                  </frame>
+                  <frame id="26:1519" name="Frame" x="42" y="0" width="40" height="36">
+                    <text id="26:1520" name="5" x="15.5" y="7" width="9" height="22" />
+                  </frame>
+                  <frame id="26:1521" name="Frame" x="84" y="0" width="40" height="36">
+                    <text id="26:1522" name="6" x="15.5" y="7" width="9" height="22" />
+                  </frame>
+                  <frame id="26:1523" name="Frame" x="126" y="0" width="40" height="36">
+                    <text id="26:1524" name="7" x="16" y="7" width="8" height="22" />
+                  </frame>
+                  <frame id="26:1525" name="Frame" x="168" y="0" width="40" height="36">
+                    <text id="26:1526" name="8" x="15.5" y="7" width="9" height="22" />
+                  </frame>
+                  <frame id="26:1527" name="Frame" x="210" y="0" width="40" height="36">
+                    <text id="26:1528" name="9" x="15.5" y="7" width="9" height="22" />
+                  </frame>
+                  <frame id="26:1529" name="Frame" x="252" y="0" width="40" height="36">
+                    <text id="26:1530" name="10" x="12.5" y="7" width="15" height="22" />
+                  </frame>
+                </frame>
+                <frame id="26:1531" name="Frame" x="0" y="106" width="292" height="36">
+                  <frame id="26:1532" name="Frame" x="0" y="0" width="40" height="36">
+                    <text id="26:1533" name="11" x="14.5" y="7" width="11" height="22" />
+                  </frame>
+                  <frame id="26:1534" name="Frame" x="42" y="0" width="40" height="36">
+                    <text id="26:1535" name="12" x="13" y="7" width="14" height="22" />
+                  </frame>
+                  <frame id="26:1536" name="Frame" x="84" y="0" width="40" height="36">
+                    <text id="26:1537" name="13" x="13" y="7" width="14" height="22" />
+                  </frame>
+                  <frame id="26:1538" name="Frame" x="126" y="0" width="40" height="36">
+                    <text id="26:1539" name="14" x="12.5" y="7" width="15" height="22" />
+                  </frame>
+                  <frame id="26:1540" name="Frame" x="168" y="0" width="40" height="36">
+                    <text id="26:1541" name="15" x="12.5" y="7" width="15" height="22" />
+                  </frame>
+                  <frame id="26:1542" name="Frame" x="210" y="0" width="40" height="36">
+                    <text id="26:1543" name="16" x="13" y="7" width="14" height="22" />
+                  </frame>
+                  <frame id="26:1544" name="Frame" x="252" y="0" width="40" height="36">
+                    <text id="26:1545" name="17" x="13.5" y="7" width="13" height="22" />
+                  </frame>
+                </frame>
+                <frame id="26:1546" name="Frame" x="0" y="144" width="292" height="36">
+                  <frame id="26:1547" name="Frame" x="0" y="0" width="40" height="36">
+                    <text id="26:1548" name="18" x="13" y="7" width="14" height="22" />
+                  </frame>
+                  <frame id="26:1549" name="Frame" x="42" y="0" width="40" height="36">
+                    <text id="26:1550" name="19" x="12.5" y="7" width="15" height="22" />
+                  </frame>
+                  <frame id="26:1551" name="Frame" x="84" y="0" width="40" height="36">
+                    <text id="26:1552" name="20" x="11" y="7" width="18" height="22" />
+                  </frame>
+                  <frame id="26:1553" name="Frame" x="126" y="0" width="40" height="36">
+                    <text id="26:1554" name="21" x="12.5" y="7" width="15" height="22" />
+                  </frame>
+                  <frame id="26:1555" name="Frame" x="168" y="0" width="40" height="36">
+                    <text id="26:1556" name="22" x="11" y="7" width="18" height="22" />
+                  </frame>
+                  <frame id="26:1557" name="Frame" x="210" y="0" width="40" height="36">
+                    <text id="26:1558" name="23" x="11.5" y="7" width="17" height="22" />
+                  </frame>
+                  <frame id="26:1559" name="Frame" x="252" y="0" width="40" height="36">
+                    <text id="26:1560" name="24" x="11.5" y="7" width="17" height="22" />
+                  </frame>
+                </frame>
+                <frame id="26:1561" name="Frame" x="0" y="182" width="292" height="36">
+                  <frame id="26:1562" name="Frame" x="0" y="0" width="40" height="36">
+                    <text id="26:1563" name="25" x="11" y="7" width="18" height="22" />
+                  </frame>
+                  <frame id="26:1564" name="Frame" x="42" y="0" width="40" height="36">
+                    <text id="26:1565" name="26" x="11" y="7" width="18" height="22" />
+                  </frame>
+                  <frame id="26:1566" name="Frame" x="84" y="0" width="40" height="36">
+                    <text id="26:1567" name="27" x="12" y="7" width="16" height="22" />
+                  </frame>
+                  <frame id="26:1568" name="Frame" x="126" y="0" width="40" height="36">
+                    <text id="26:1569" name="28" x="11" y="7" width="18" height="22" />
+                  </frame>
+                  <frame id="26:1570" name="Frame" x="168" y="0" width="40" height="36">
+                    <text id="26:1571" name="29" x="11" y="7" width="18" height="22" />
+                  </frame>
+                  <frame id="26:1572" name="Frame" x="210" y="0" width="40" height="36">
+                    <text id="26:1573" name="30" x="11" y="7" width="18" height="22" />
+                  </frame>
+                  <frame id="26:1574" name="Frame" x="252" y="0" width="40" height="36">
+                    <text id="26:1575" name="31" x="13" y="7" width="14" height="22" />
+                  </frame>
+                </frame>
+              </frame>
+              <frame id="26:1576" name="Frame" x="21" y="287" width="290" height="40">
+                <rounded-rectangle id="26:1577" name="Rectangle" x="12" y="15" width="10" height="10" />
+                <text id="26:1578" name="Wed 14 · Cleaning &amp; polish, 10:30 AM" x="32" y="10" width="218" height="20" />
+              </frame>
+            </frame>
+            <frame id="26:1579" name="Policy" x="0" y="364" width="332" height="196">
+              <text id="26:1580" name="Changing a visit" x="21" y="21" width="122" height="24" />
+              <frame id="26:1581" name="Frame" x="21" y="55" width="290" height="40">
+                <instance id="26:1582" name="Icon" x="0" y="0" width="16" height="16" />
+                <text id="26:1584" name="Reschedule free of charge up to 24 hours before." x="26" y="0" width="264" height="40" />
+              </frame>
+              <frame id="26:1585" name="Frame" x="21" y="105" width="290" height="40">
+                <instance id="26:1586" name="Icon" x="0" y="0" width="16" height="16" />
+                <text id="26:1588" name="Cancel any time; late cancellations may need a deposit next time." x="26" y="0" width="264" height="40" />
+              </frame>
+              <frame id="26:1589" name="Frame" x="21" y="155" width="290" height="20">
+                <instance id="26:1590" name="Icon" x="0" y="0" width="16" height="16" />
+                <text id="26:1592" name="Running late? Call (02) 8123 4567." x="26" y="0" width="264" height="20" />
+              </frame>
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+    <instance id="26:1179" name="Sidebar" x="0" y="0" width="264" height="900" />
+    <instance id="26:1240" name="Top Bar" x="264" y="0" width="1176" height="72" />
+  </frame>
+  <frame id="26:1593" name="3.2 Appointment detail" x="1720" y="160" width="1440" height="900">
+    <frame id="26:1594" name="Scroll" x="264" y="72" width="1176" height="828">
+      <frame id="26:1595" name="Content" x="0" y="0" width="1176" height="1196">
+        <frame id="26:1680" name="Back link" x="40" y="28" width="134" height="20">
+          <instance id="26:1681" name="Icon" x="0" y="2" width="16" height="16" />
+          <text id="26:1683" name="All appointments" x="22" y="0" width="112" height="20" />
+        </frame>
+        <frame id="26:1684" name="Header card" x="40" y="72" width="1096" height="158">
+          <frame id="26:1685" name="Date" x="29" y="29" width="92" height="100">
+            <text id="26:1686" name="Oct" x="33.5" y="20" width="25" height="16" />
+            <text id="26:1687" name="14" x="25" y="36" width="42" height="44" />
+          </frame>
+          <frame id="26:1688" name="Frame" x="145" y="29" width="577" height="100">
+            <frame id="26:1689" name="Frame" x="0" y="0" width="314" height="42">
+              <text id="26:1690" name="Cleaning &amp; polish" x="0" y="0" width="211" height="42" />
+              <instance id="26:1691" name="Badge" x="223" y="9" width="91" height="24" />
+            </frame>
+            <text id="26:1694" name="Wednesday, 14 October 2026 · 10:30 – 11:15 AM" x="0" y="48" width="347" height="26" />
+            <text id="26:1695" name="In 12 days" x="0" y="80" width="65" height="20" />
+          </frame>
+          <frame id="26:1696" name="Frame" x="746" y="59" width="321" height="40">
+            <instance id="26:1697" name="Add to calendar" x="0" y="0" width="172" height="40" />
+            <instance id="26:1705" name="Reschedule" x="180" y="0" width="141" height="40" />
+          </frame>
+        </frame>
+        <frame id="26:1713" name="Columns" x="40" y="254" width="1096" height="894">
+          <frame id="26:1714" name="Main" x="0" y="0" width="712" height="894">
+            <frame id="26:1715" name="Details" x="0" y="0" width="712" height="556">
+              <frame id="26:1716" name="Frame" x="29" y="29" width="101" height="34">
+                <text id="26:1717" name="Visit details" x="0" y="0" width="101" height="26" />
+              </frame>
+              <frame id="26:1718" name="Dentist" x="29" y="63" width="654" height="85">
+                <instance id="26:1719" name="Avatar" x="0" y="14" width="56" height="56" />
+                <frame id="26:1721" name="Frame" x="70" y="18" width="462" height="48">
+                  <text id="26:1722" name="Dr. Maria Santos, DMD" x="0" y="0" width="166" height="26" />
+                  <text id="26:1723" name="General dentistry · 11 years with the clinic" x="0" y="28" width="243" height="20" />
+                </frame>
+                <text id="26:1724" name="Your regular dentist" x="546" y="34" width="108" height="16" />
+              </frame>
+              <frame id="26:1725" name="Row · Where" x="29" y="148" width="654" height="95">
+                <frame id="26:1726" name="Tile" x="0" y="27" width="40" height="40">
+                  <instance id="26:1727" name="Icon" x="10" y="10" width="20" height="20" />
+                </frame>
+                <frame id="26:1730" name="Frame" x="56" y="14" width="598" height="66">
+                  <text id="26:1731" name="Where" x="0" y="0" width="36" height="16" />
+                  <text id="26:1732" name="ToothTrackr Dental Clinic, Room 2" x="0" y="18" width="253" height="26" />
+                  <text id="26:1733" name="2F Arcadia Building, Katipunan Ave, Quezon City" x="0" y="46" width="286" height="20" />
+                </frame>
+              </frame>
+              <frame id="26:1734" name="Row · How long" x="29" y="243" width="654" height="95">
+                <frame id="26:1735" name="Tile" x="0" y="27" width="40" height="40">
+                  <instance id="26:1736" name="Icon" x="10" y="10" width="20" height="20" />
+                </frame>
+                <frame id="26:1739" name="Frame" x="56" y="14" width="598" height="66">
+                  <text id="26:1740" name="How long" x="0" y="0" width="52" height="16" />
+                  <text id="26:1741" name="About 45 minutes" x="0" y="18" width="134" height="26" />
+                  <text id="26:1742" name="Please arrive 10 minutes early" x="0" y="46" width="177" height="20" />
+                </frame>
+              </frame>
+              <frame id="26:1743" name="Row · Estimated cost" x="29" y="338" width="654" height="95">
+                <frame id="26:1744" name="Tile" x="0" y="27" width="40" height="40">
+                  <instance id="26:1745" name="Icon" x="10" y="10" width="20" height="20" />
+                </frame>
+                <frame id="26:1748" name="Frame" x="56" y="14" width="598" height="66">
+                  <text id="26:1749" name="Estimated cost" x="0" y="0" width="83" height="16" />
+                  <text id="26:1750" name="From ₱1,200" x="0" y="18" width="93" height="26" />
+                  <text id="26:1751" name="Pay at the clinic after your visit" x="0" y="46" width="184" height="20" />
+                </frame>
+              </frame>
+              <frame id="26:1752" name="Row · Booking reference" x="29" y="433" width="654" height="94">
+                <frame id="26:1753" name="Tile" x="0" y="27" width="40" height="40">
+                  <instance id="26:1754" name="Icon" x="10" y="10" width="20" height="20" />
+                </frame>
+                <frame id="26:1757" name="Frame" x="56" y="14" width="598" height="66">
+                  <text id="26:1758" name="Booking reference" x="0" y="0" width="101" height="16" />
+                  <text id="26:1759" name="TT-A7K2-1014" x="0" y="18" width="103" height="26" />
+                  <text id="26:1760" name="Booked on 2 October 2026" x="0" y="46" width="163" height="20" />
+                </frame>
+              </frame>
+            </frame>
+            <frame id="26:1761" name="Prepare" x="0" y="580" width="712" height="314">
+              <frame id="26:1762" name="Frame" x="29" y="29" width="144" height="32">
+                <text id="26:1763" name="Before you come" x="0" y="0" width="144" height="26" />
+              </frame>
+              <frame id="26:1764" name="Prep" x="29" y="67" width="654" height="54">
+                <frame id="26:1765" name="Frame" x="0" y="16" width="22" height="22">
+                  <instance id="26:1766" name="Icon" x="4" y="4" width="14" height="14" />
+                </frame>
+                <frame id="26:1768" name="Frame" x="34" y="8" width="620" height="38">
+                  <text id="26:1769" name="Health check is up to date" x="0" y="0" width="172" height="22" />
+                  <text id="26:1770" name="Updated 2 October 2026" x="0" y="22" width="138" height="16" />
+                </frame>
+              </frame>
+              <frame id="26:1771" name="Prep" x="29" y="127" width="654" height="38">
+                <frame id="26:1772" name="Frame" x="0" y="8" width="22" height="22">
+                  <instance id="26:1773" name="Icon" x="4" y="4" width="14" height="14" />
+                </frame>
+                <frame id="26:1775" name="Frame" x="34" y="8" width="620" height="22">
+                  <text id="26:1776" name="Clinic agreement signed" x="0" y="0" width="159" height="22" />
+                </frame>
+              </frame>
+              <frame id="26:1777" name="Prep" x="29" y="171" width="654" height="54">
+                <frame id="26:1778" name="Frame" x="0" y="16" width="22" height="22" />
+                <frame id="26:1779" name="Frame" x="34" y="8" width="620" height="38">
+                  <text id="26:1780" name="Brush and floss before your visit" x="0" y="0" width="212" height="22" />
+                  <text id="26:1781" name="It helps your dentist see clearly" x="0" y="22" width="171" height="16" />
+                </frame>
+              </frame>
+              <frame id="26:1782" name="Prep" x="29" y="231" width="654" height="54">
+                <frame id="26:1783" name="Frame" x="0" y="16" width="22" height="22" />
+                <frame id="26:1784" name="Frame" x="34" y="8" width="620" height="38">
+                  <text id="26:1785" name="Bring a valid ID and your HMO card" x="0" y="0" width="227" height="22" />
+                  <text id="26:1786" name="Only if you’re using insurance" x="0" y="22" width="161" height="16" />
+                </frame>
+              </frame>
+            </frame>
+          </frame>
+          <frame id="26:1787" name="Aside" x="736" y="0" width="360" height="546">
+            <frame id="26:1788" name="Timeline" x="0" y="0" width="360" height="278">
+              <frame id="26:1789" name="Frame" x="25" y="25" width="57" height="38">
+                <text id="26:1790" name="Status" x="0" y="0" width="57" height="26" />
+              </frame>
+              <frame id="26:1791" name="Status · Booked" x="25" y="63" width="310" height="48">
+                <frame id="26:1792" name="Frame" x="0" y="0" width="20" height="48">
+                  <frame id="26:1793" name="Frame" x="0" y="0" width="20" height="20">
+                    <instance id="26:1794" name="Icon" x="4" y="4" width="12" height="12" />
+                  </frame>
+                  <rounded-rectangle id="26:1796" name="Rectangle" x="9" y="20" width="2" height="28" />
+                </frame>
+                <frame id="26:1797" name="Frame" x="32" y="0" width="278" height="46">
+                  <text id="26:1798" name="Booked" x="0" y="0" width="50" height="22" />
+                  <text id="26:1799" name="2 Oct, 9:41 AM" x="0" y="22" width="81" height="16" />
+                </frame>
+              </frame>
+              <frame id="26:1800" name="Status · Confirmed by the clinic" x="25" y="111" width="310" height="48">
+                <frame id="26:1801" name="Frame" x="0" y="0" width="20" height="48">
+                  <frame id="26:1802" name="Frame" x="0" y="0" width="20" height="20">
+                    <instance id="26:1803" name="Icon" x="4" y="4" width="12" height="12" />
+                  </frame>
+                  <rounded-rectangle id="26:1805" name="Rectangle" x="9" y="20" width="2" height="28" />
+                </frame>
+                <frame id="26:1806" name="Frame" x="32" y="0" width="278" height="46">
+                  <text id="26:1807" name="Confirmed by the clinic" x="0" y="0" width="152" height="22" />
+                  <text id="26:1808" name="2 Oct, 9:42 AM" x="0" y="22" width="83" height="16" />
+                </frame>
+              </frame>
+              <frame id="26:1809" name="Status · Reminder email" x="25" y="159" width="310" height="48">
+                <frame id="26:1810" name="Frame" x="0" y="0" width="20" height="48">
+                  <frame id="26:1811" name="Frame" x="0" y="0" width="20" height="20" />
+                  <rounded-rectangle id="26:1812" name="Rectangle" x="9" y="20" width="2" height="28" />
+                </frame>
+                <frame id="26:1813" name="Frame" x="32" y="0" width="278" height="46">
+                  <text id="26:1814" name="Reminder email" x="0" y="0" width="102" height="22" />
+                  <text id="26:1815" name="13 Oct" x="0" y="22" width="35" height="16" />
+                </frame>
+              </frame>
+              <frame id="26:1816" name="Status · Your visit" x="25" y="207" width="310" height="46">
+                <frame id="26:1817" name="Frame" x="0" y="0" width="20" height="20">
+                  <frame id="26:1818" name="Frame" x="0" y="0" width="20" height="20" />
+                </frame>
+                <frame id="26:1819" name="Frame" x="32" y="0" width="278" height="46">
+                  <text id="26:1820" name="Your visit" x="0" y="0" width="60" height="22" />
+                  <text id="26:1821" name="14 Oct, 10:30 AM" x="0" y="22" width="93" height="16" />
+                </frame>
+              </frame>
+            </frame>
+            <frame id="26:1822" name="Manage" x="0" y="294" width="360" height="252">
+              <text id="26:1823" name="Manage this visit" x="25" y="25" width="146" height="26" />
+              <instance id="26:1824" name="Get directions" x="25" y="61" width="310" height="40" />
+              <instance id="26:1832" name="Message the clinic" x="25" y="111" width="310" height="40" />
+              <instance id="26:1840" name="Cancel appointment" x="25" y="161" width="310" height="40" />
+              <text id="26:1849" name="Free to cancel until Tue, 13 Oct at 10:30 AM." x="25" y="211" width="310" height="16" />
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+    <instance id="26:1596" name="Sidebar" x="0" y="0" width="264" height="900" />
+    <instance id="26:1657" name="Top Bar" x="264" y="0" width="1176" height="72" />
+  </frame>
+  <frame id="26:1850" name="3.3 Cancel appointment" x="3320" y="160" width="1440" height="900">
+    <frame id="26:1851" name="Scroll" x="264" y="72" width="1176" height="828">
+      <frame id="26:1852" name="Content" x="0" y="0" width="1176" height="1196">
+        <frame id="26:1853" name="Back link" x="40" y="28" width="134" height="20">
+          <instance id="26:1854" name="Icon" x="0" y="2" width="16" height="16" />
+          <text id="26:1855" name="All appointments" x="22" y="0" width="112" height="20" />
+        </frame>
+        <frame id="26:1856" name="Header card" x="40" y="72" width="1096" height="158">
+          <frame id="26:1857" name="Date" x="29" y="29" width="92" height="100">
+            <text id="26:1858" name="Oct" x="33.5" y="20" width="25" height="16" />
+            <text id="26:1859" name="14" x="25" y="36" width="42" height="44" />
+          </frame>
+          <frame id="26:1860" name="Frame" x="145" y="29" width="577" height="100">
+            <frame id="26:1861" name="Frame" x="0" y="0" width="314" height="42">
+              <text id="26:1862" name="Cleaning &amp; polish" x="0" y="0" width="211" height="42" />
+              <instance id="26:1863" name="Badge" x="223" y="9" width="91" height="24" />
+            </frame>
+            <text id="26:1864" name="Wednesday, 14 October 2026 · 10:30 – 11:15 AM" x="0" y="48" width="347" height="26" />
+            <text id="26:1865" name="In 12 days" x="0" y="80" width="65" height="20" />
+          </frame>
+          <frame id="26:1866" name="Frame" x="746" y="59" width="321" height="40">
+            <instance id="26:1867" name="Add to calendar" x="0" y="0" width="172" height="40" />
+            <instance id="26:1868" name="Reschedule" x="180" y="0" width="141" height="40" />
+          </frame>
+        </frame>
+        <frame id="26:1869" name="Columns" x="40" y="254" width="1096" height="894">
+          <frame id="26:1870" name="Main" x="0" y="0" width="712" height="894">
+            <frame id="26:1871" name="Details" x="0" y="0" width="712" height="556">
+              <frame id="26:1872" name="Frame" x="29" y="29" width="101" height="34">
+                <text id="26:1873" name="Visit details" x="0" y="0" width="101" height="26" />
+              </frame>
+              <frame id="26:1874" name="Dentist" x="29" y="63" width="654" height="85">
+                <instance id="26:1875" name="Avatar" x="0" y="14" width="56" height="56" />
+                <frame id="26:1876" name="Frame" x="70" y="18" width="462" height="48">
+                  <text id="26:1877" name="Dr. Maria Santos, DMD" x="0" y="0" width="166" height="26" />
+                  <text id="26:1878" name="General dentistry · 11 years with the clinic" x="0" y="28" width="243" height="20" />
+                </frame>
+                <text id="26:1879" name="Your regular dentist" x="546" y="34" width="108" height="16" />
+              </frame>
+              <frame id="26:1880" name="Row · Where" x="29" y="148" width="654" height="95">
+                <frame id="26:1881" name="Tile" x="0" y="27" width="40" height="40">
+                  <instance id="26:1882" name="Icon" x="10" y="10" width="20" height="20" />
+                </frame>
+                <frame id="26:1883" name="Frame" x="56" y="14" width="598" height="66">
+                  <text id="26:1884" name="Where" x="0" y="0" width="36" height="16" />
+                  <text id="26:1885" name="ToothTrackr Dental Clinic, Room 2" x="0" y="18" width="253" height="26" />
+                  <text id="26:1886" name="2F Arcadia Building, Katipunan Ave, Quezon City" x="0" y="46" width="286" height="20" />
+                </frame>
+              </frame>
+              <frame id="26:1887" name="Row · How long" x="29" y="243" width="654" height="95">
+                <frame id="26:1888" name="Tile" x="0" y="27" width="40" height="40">
+                  <instance id="26:1889" name="Icon" x="10" y="10" width="20" height="20" />
+                </frame>
+                <frame id="26:1890" name="Frame" x="56" y="14" width="598" height="66">
+                  <text id="26:1891" name="How long" x="0" y="0" width="52" height="16" />
+                  <text id="26:1892" name="About 45 minutes" x="0" y="18" width="134" height="26" />
+                  <text id="26:1893" name="Please arrive 10 minutes early" x="0" y="46" width="177" height="20" />
+                </frame>
+              </frame>
+              <frame id="26:1894" name="Row · Estimated cost" x="29" y="338" width="654" height="95">
+                <frame id="26:1895" name="Tile" x="0" y="27" width="40" height="40">
+                  <instance id="26:1896" name="Icon" x="10" y="10" width="20" height="20" />
+                </frame>
+                <frame id="26:1897" name="Frame" x="56" y="14" width="598" height="66">
+                  <text id="26:1898" name="Estimated cost" x="0" y="0" width="83" height="16" />
+                  <text id="26:1899" name="From ₱1,200" x="0" y="18" width="93" height="26" />
+                  <text id="26:1900" name="Pay at the clinic after your visit" x="0" y="46" width="184" height="20" />
+                </frame>
+              </frame>
+              <frame id="26:1901" name="Row · Booking reference" x="29" y="433" width="654" height="94">
+                <frame id="26:1902" name="Tile" x="0" y="27" width="40" height="40">
+                  <instance id="26:1903" name="Icon" x="10" y="10" width="20" height="20" />
+                </frame>
+                <frame id="26:1904" name="Frame" x="56" y="14" width="598" height="66">
+                  <text id="26:1905" name="Booking reference" x="0" y="0" width="101" height="16" />
+                  <text id="26:1906" name="TT-A7K2-1014" x="0" y="18" width="103" height="26" />
+                  <text id="26:1907" name="Booked on 2 October 2026" x="0" y="46" width="163" height="20" />
+                </frame>
+              </frame>
+            </frame>
+            <frame id="26:1908" name="Prepare" x="0" y="580" width="712" height="314">
+              <frame id="26:1909" name="Frame" x="29" y="29" width="144" height="32">
+                <text id="26:1910" name="Before you come" x="0" y="0" width="144" height="26" />
+              </frame>
+              <frame id="26:1911" name="Prep" x="29" y="67" width="654" height="54">
+                <frame id="26:1912" name="Frame" x="0" y="16" width="22" height="22">
+                  <instance id="26:1913" name="Icon" x="4" y="4" width="14" height="14" />
+                </frame>
+                <frame id="26:1914" name="Frame" x="34" y="8" width="620" height="38">
+                  <text id="26:1915" name="Health check is up to date" x="0" y="0" width="172" height="22" />
+                  <text id="26:1916" name="Updated 2 October 2026" x="0" y="22" width="138" height="16" />
+                </frame>
+              </frame>
+              <frame id="26:1917" name="Prep" x="29" y="127" width="654" height="38">
+                <frame id="26:1918" name="Frame" x="0" y="8" width="22" height="22">
+                  <instance id="26:1919" name="Icon" x="4" y="4" width="14" height="14" />
+                </frame>
+                <frame id="26:1920" name="Frame" x="34" y="8" width="620" height="22">
+                  <text id="26:1921" name="Clinic agreement signed" x="0" y="0" width="159" height="22" />
+                </frame>
+              </frame>
+              <frame id="26:1922" name="Prep" x="29" y="171" width="654" height="54">
+                <frame id="26:1923" name="Frame" x="0" y="16" width="22" height="22" />
+                <frame id="26:1924" name="Frame" x="34" y="8" width="620" height="38">
+                  <text id="26:1925" name="Brush and floss before your visit" x="0" y="0" width="212" height="22" />
+                  <text id="26:1926" name="It helps your dentist see clearly" x="0" y="22" width="171" height="16" />
+                </frame>
+              </frame>
+              <frame id="26:1927" name="Prep" x="29" y="231" width="654" height="54">
+                <frame id="26:1928" name="Frame" x="0" y="16" width="22" height="22" />
+                <frame id="26:1929" name="Frame" x="34" y="8" width="620" height="38">
+                  <text id="26:1930" name="Bring a valid ID and your HMO card" x="0" y="0" width="227" height="22" />
+                  <text id="26:1931" name="Only if you’re using insurance" x="0" y="22" width="161" height="16" />
+                </frame>
+              </frame>
+            </frame>
+          </frame>
+          <frame id="26:1932" name="Aside" x="736" y="0" width="360" height="546">
+            <frame id="26:1933" name="Timeline" x="0" y="0" width="360" height="278">
+              <frame id="26:1934" name="Frame" x="25" y="25" width="57" height="38">
+                <text id="26:1935" name="Status" x="0" y="0" width="57" height="26" />
+              </frame>
+              <frame id="26:1936" name="Status · Booked" x="25" y="63" width="310" height="48">
+                <frame id="26:1937" name="Frame" x="0" y="0" width="20" height="48">
+                  <frame id="26:1938" name="Frame" x="0" y="0" width="20" height="20">
+                    <instance id="26:1939" name="Icon" x="4" y="4" width="12" height="12" />
+                  </frame>
+                  <rounded-rectangle id="26:1940" name="Rectangle" x="9" y="20" width="2" height="28" />
+                </frame>
+                <frame id="26:1941" name="Frame" x="32" y="0" width="278" height="46">
+                  <text id="26:1942" name="Booked" x="0" y="0" width="50" height="22" />
+                  <text id="26:1943" name="2 Oct, 9:41 AM" x="0" y="22" width="81" height="16" />
+                </frame>
+              </frame>
+              <frame id="26:1944" name="Status · Confirmed by the clinic" x="25" y="111" width="310" height="48">
+                <frame id="26:1945" name="Frame" x="0" y="0" width="20" height="48">
+                  <frame id="26:1946" name="Frame" x="0" y="0" width="20" height="20">
+                    <instance id="26:1947" name="Icon" x="4" y="4" width="12" height="12" />
+                  </frame>
+                  <rounded-rectangle id="26:1948" name="Rectangle" x="9" y="20" width="2" height="28" />
+                </frame>
+                <frame id="26:1949" name="Frame" x="32" y="0" width="278" height="46">
+                  <text id="26:1950" name="Confirmed by the clinic" x="0" y="0" width="152" height="22" />
+                  <text id="26:1951" name="2 Oct, 9:42 AM" x="0" y="22" width="83" height="16" />
+                </frame>
+              </frame>
+              <frame id="26:1952" name="Status · Reminder email" x="25" y="159" width="310" height="48">
+                <frame id="26:1953" name="Frame" x="0" y="0" width="20" height="48">
+                  <frame id="26:1954" name="Frame" x="0" y="0" width="20" height="20" />
+                  <rounded-rectangle id="26:1955" name="Rectangle" x="9" y="20" width="2" height="28" />
+                </frame>
+                <frame id="26:1956" name="Frame" x="32" y="0" width="278" height="46">
+                  <text id="26:1957" name="Reminder email" x="0" y="0" width="102" height="22" />
+                  <text id="26:1958" name="13 Oct" x="0" y="22" width="35" height="16" />
+                </frame>
+              </frame>
+              <frame id="26:1959" name="Status · Your visit" x="25" y="207" width="310" height="46">
+                <frame id="26:1960" name="Frame" x="0" y="0" width="20" height="20">
+                  <frame id="26:1961" name="Frame" x="0" y="0" width="20" height="20" />
+                </frame>
+                <frame id="26:1962" name="Frame" x="32" y="0" width="278" height="46">
+                  <text id="26:1963" name="Your visit" x="0" y="0" width="60" height="22" />
+                  <text id="26:1964" name="14 Oct, 10:30 AM" x="0" y="22" width="93" height="16" />
+                </frame>
+              </frame>
+            </frame>
+            <frame id="26:1965" name="Manage" x="0" y="294" width="360" height="252">
+              <text id="26:1966" name="Manage this visit" x="25" y="25" width="146" height="26" />
+              <instance id="26:1967" name="Get directions" x="25" y="61" width="310" height="40" />
+              <instance id="26:1968" name="Message the clinic" x="25" y="111" width="310" height="40" />
+              <instance id="26:1969" name="Cancel appointment" x="25" y="161" width="310" height="40" />
+              <text id="26:1970" name="Free to cancel until Tue, 13 Oct at 10:30 AM." x="25" y="211" width="310" height="16" />
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+    <instance id="26:1971" name="Sidebar" x="0" y="0" width="264" height="900" />
+    <instance id="26:1972" name="Top Bar" x="264" y="0" width="1176" height="72" />
+    <rounded-rectangle id="26:1973" name="Scrim" x="0" y="0" width="1440" height="900" />
+    <frame id="26:1974" name="Modal" x="460" y="203" width="520" height="494">
+      <frame id="26:1975" name="Frame" x="32" y="32" width="456" height="48">
+        <frame id="26:1976" name="Tile" x="0" y="0" width="48" height="48">
+          <instance id="26:1977" name="Icon" x="12" y="12" width="24" height="24" />
+        </frame>
+        <instance id="26:1980" name="Close" x="436" y="0" width="20" height="20" />
+      </frame>
+      <frame id="26:1982" name="Frame" x="32" y="100" width="456" height="84">
+        <text id="26:1983" name="Cancel this appointment?" x="0" y="0" width="239" height="34" />
+        <text id="26:1984" name="Cleaning &amp; polish on Wed, 14 October at 10:30 AM. There’s no fee, and the slot goes to another patient." x="0" y="40" width="456" height="44" />
+      </frame>
+      <frame id="26:1985" name="Reason" x="32" y="204" width="456" height="118">
+        <text id="26:1986" name="What changed? (optional)" x="0" y="0" width="168" height="20" />
+        <frame id="26:1987" name="Frame" x="0" y="30" width="456" height="88">
+          <instance id="26:1988" name="Choice" x="0" y="0" width="147" height="40" />
+          <instance id="26:1993" name="Choice" x="155" y="0" width="129" height="40" />
+          <instance id="26:1998" name="Choice" x="292" y="0" width="150" height="40" />
+          <instance id="26:2002" name="Choice" x="0" y="48" width="72" height="40" />
+          <instance id="26:2006" name="Choice" x="80" y="48" width="72" height="40" />
+        </frame>
+      </frame>
+      <frame id="26:2010" name="Reschedule instead" x="32" y="342" width="456" height="56">
+        <instance id="26:2011" name="Icon" x="16" y="19" width="18" height="18" />
+        <text id="26:2013" name="Just need a different time?" x="46" y="17" width="242" height="22" />
+        <instance id="26:2014" name="Reschedule instead" x="300" y="12" width="144" height="32" />
+      </frame>
+      <frame id="26:2020" name="Actions" x="32" y="418" width="456" height="48">
+        <instance id="26:2021" name="Keep appointment" x="0" y="0" width="222" height="48" />
+        <instance id="26:2029" name="Yes, cancel it" x="234" y="0" width="222" height="48" />
+      </frame>
+    </frame>
+  </frame>
+  <frame id="29:2637" name="3.4 Reschedule" x="4920" y="160" width="1440" height="900">
+    <instance id="29:2638" name="Sidebar" x="0" y="0" width="264" height="900" />
+    <instance id="29:2639" name="Top Bar" x="264" y="0" width="1176" height="72" />
+    <frame id="29:2640" name="Content" x="264" y="72" width="1176" height="828">
+      <frame id="29:2641" name="Columns" x="40" y="28" width="1096" height="676">
+        <frame id="29:2642" name="Services" x="0" y="0" width="320" height="609">
+          <frame id="29:2643" name="Step heading" x="0" y="0" width="179" height="24">
+            <frame id="29:2644" name="Frame" x="0" y="0" width="24" height="24">
+              <text id="29:2645" name="1" x="9.5" y="4" width="5" height="16" />
+            </frame>
+            <text id="29:2646" name="What do you need?" x="34" y="0" width="145" height="24" />
+          </frame>
+          <frame id="29:2647" name="Service list" x="0" y="38" width="320" height="485">
+            <instance id="29:2648" name="Service · Check-up &amp; consultation" x="0" y="0" width="320" height="74" />
+            <instance id="29:2649" name="Service · Cleaning &amp; polish" x="0" y="82" width="320" height="75" />
+            <instance id="29:2650" name="Service · Tooth filling" x="0" y="165" width="320" height="74" />
+            <instance id="29:2651" name="Service · Whitening" x="0" y="247" width="320" height="74" />
+            <instance id="29:2652" name="Service · Braces consultation" x="0" y="329" width="320" height="74" />
+            <instance id="29:2653" name="Service · Something hurts" x="0" y="411" width="320" height="74" />
+          </frame>
+          <instance id="29:2654" name="Dentist" x="0" y="537" width="320" height="72" />
+        </frame>
+        <frame id="29:2655" name="When" x="344" y="0" width="752" height="564">
+          <frame id="29:2656" name="Step heading" x="0" y="0" width="119" height="24">
+            <frame id="29:2657" name="Frame" x="0" y="0" width="24" height="24">
+              <text id="29:2658" name="2" x="8" y="4" width="8" height="16" />
+            </frame>
+            <text id="29:2659" name="Pick a date" x="34" y="0" width="85" height="24" />
+          </frame>
+          <frame id="29:2660" name="Schedule card" x="0" y="38" width="752" height="526">
+            <frame id="29:2661" name="Calendar" x="1" y="1" width="496" height="478">
+              <frame id="29:2662" name="Month" x="28" y="24" width="440" height="34">
+                <text id="29:2663" name="October 2026" x="0" y="0" width="180" height="34" />
+                <frame id="29:2664" name="Frame" x="298" y="1" width="142" height="32">
+                  <instance id="29:2665" name="Today" x="0" y="0" width="62" height="32" />
+                  <instance id="29:2666" name="Previous month" x="70" y="0" width="32" height="32" />
+                  <instance id="29:2667" name="Next month" x="110" y="0" width="32" height="32" />
+                </frame>
+              </frame>
+              <frame id="29:2668" name="Weekdays" x="28" y="74" width="440" height="16">
+                <frame id="29:2669" name="Frame" x="0" y="0" width="56" height="16">
+                  <text id="29:2670" name="Sun" x="15" y="0" width="26" height="16" />
+                </frame>
+                <frame id="29:2671" name="Frame" x="64" y="0" width="56" height="16">
+                  <text id="29:2672" name="Mon" x="14" y="0" width="28" height="16" />
+                </frame>
+                <frame id="29:2673" name="Frame" x="128" y="0" width="56" height="16">
+                  <text id="29:2674" name="Tue" x="16.5" y="0" width="23" height="16" />
+                </frame>
+                <frame id="29:2675" name="Frame" x="192" y="0" width="56" height="16">
+                  <text id="29:2676" name="Wed" x="14.5" y="0" width="27" height="16" />
+                </frame>
+                <frame id="29:2677" name="Frame" x="256" y="0" width="56" height="16">
+                  <text id="29:2678" name="Thu" x="16" y="0" width="24" height="16" />
+                </frame>
+                <frame id="29:2679" name="Frame" x="320" y="0" width="56" height="16">
+                  <text id="29:2680" name="Fri" x="18.5" y="0" width="19" height="16" />
+                </frame>
+                <frame id="29:2681" name="Frame" x="384" y="0" width="56" height="16">
+                  <text id="29:2682" name="Sat" x="17" y="0" width="22" height="16" />
+                </frame>
+              </frame>
+              <frame id="29:2683" name="Days" x="28" y="106" width="440" height="312">
+                <frame id="29:2684" name="Week" x="0" y="0" width="440" height="56">
+                  <instance id="29:2685" name="Day · 27" x="0" y="0" width="56" height="56" />
+                  <instance id="29:2686" name="Day · 28" x="64" y="0" width="56" height="56" />
+                  <instance id="29:2687" name="Day · 29" x="128" y="0" width="56" height="56" />
+                  <instance id="29:2688" name="Day · 30" x="192" y="0" width="56" height="56" />
+                  <instance id="29:2689" name="Day · 1" x="256" y="0" width="56" height="56" />
+                  <instance id="29:2690" name="Day · 2" x="320" y="0" width="56" height="56" />
+                  <instance id="29:2691" name="Day · 3" x="384" y="0" width="56" height="56" />
+                </frame>
+                <frame id="29:2692" name="Week" x="0" y="64" width="440" height="56">
+                  <instance id="29:2693" name="Day · 4" x="0" y="0" width="56" height="56" />
+                  <instance id="29:2694" name="Day · 5" x="64" y="0" width="56" height="56" />
+                  <instance id="29:2695" name="Day · 6" x="128" y="0" width="56" height="56" />
+                  <instance id="29:2696" name="Day · 7" x="192" y="0" width="56" height="56" />
+                  <instance id="29:2697" name="Day · 8" x="256" y="0" width="56" height="56" />
+                  <instance id="29:2698" name="Day · 9" x="320" y="0" width="56" height="56" />
+                  <instance id="29:2699" name="Day · 10" x="384" y="0" width="56" height="56" />
+                </frame>
+                <frame id="29:2700" name="Week" x="0" y="128" width="440" height="56">
+                  <instance id="29:2701" name="Day · 11" x="0" y="0" width="56" height="56" />
+                  <instance id="29:2702" name="Day · 12" x="64" y="0" width="56" height="56" />
+                  <instance id="29:2703" name="Day · 13" x="128" y="0" width="56" height="56" />
+                  <instance id="29:2704" name="Day · 14" x="192" y="0" width="56" height="56" />
+                  <instance id="29:2705" name="Day · 15" x="256" y="0" width="56" height="56" />
+                  <instance id="29:2706" name="Day · 16" x="320" y="0" width="56" height="56" />
+                  <instance id="29:2707" name="Day · 17" x="384" y="0" width="56" height="56" />
+                </frame>
+                <frame id="29:2708" name="Week" x="0" y="192" width="440" height="56">
+                  <instance id="29:2709" name="Day · 18" x="0" y="0" width="56" height="56" />
+                  <instance id="29:2710" name="Day · 19" x="64" y="0" width="56" height="56" />
+                  <instance id="29:2711" name="Day · 20" x="128" y="0" width="56" height="56" />
+                  <instance id="29:2712" name="Day · 21" x="192" y="0" width="56" height="56" />
+                  <instance id="29:2713" name="Day · 22" x="256" y="0" width="56" height="56" />
+                  <instance id="29:2714" name="Day · 23" x="320" y="0" width="56" height="56" />
+                  <instance id="29:2715" name="Day · 24" x="384" y="0" width="56" height="56" />
+                </frame>
+                <frame id="29:2716" name="Week" x="0" y="256" width="440" height="56">
+                  <instance id="29:2717" name="Day · 25" x="0" y="0" width="56" height="56" />
+                  <instance id="29:2718" name="Day · 26" x="64" y="0" width="56" height="56" />
+                  <instance id="29:2719" name="Day · 27" x="128" y="0" width="56" height="56" />
+                  <instance id="29:2720" name="Day · 28" x="192" y="0" width="56" height="56" />
+                  <instance id="29:2721" name="Day · 29" x="256" y="0" width="56" height="56" />
+                  <instance id="29:2722" name="Day · 30" x="320" y="0" width="56" height="56" />
+                  <instance id="29:2723" name="Day · 31" x="384" y="0" width="56" height="56" />
+                </frame>
+              </frame>
+              <frame id="29:2724" name="Legend" x="28" y="434" width="407" height="20">
+                <frame id="29:2725" name="Frame" x="0" y="4" width="73" height="16">
+                  <ellipse id="29:2726" name="Ellipse" x="0" y="5" width="6" height="6" />
+                  <text id="29:2727" name="Slots open" x="14" y="0" width="59" height="16" />
+                </frame>
+                <frame id="29:2728" name="Frame" x="93" y="4" width="109" height="16">
+                  <rounded-rectangle id="29:2729" name="Rectangle" x="0" y="2" width="12" height="12" />
+                  <text id="29:2730" name="Current booking" x="20" y="0" width="89" height="16" />
+                </frame>
+                <frame id="29:2731" name="Frame" x="222" y="4" width="71" height="16">
+                  <rounded-rectangle id="29:2732" name="Rectangle" x="0" y="2" width="12" height="12" />
+                  <text id="29:2733" name="Your pick" x="20" y="0" width="51" height="16" />
+                </frame>
+                <frame id="29:2734" name="Frame" x="313" y="4" width="94" height="16">
+                  <text id="29:2735" name="14" x="0" y="0" width="12" height="16" />
+                  <text id="29:2736" name="Closed or full" x="20" y="0" width="74" height="16" />
+                </frame>
+              </frame>
+            </frame>
+            <rounded-rectangle id="29:2737" name="Divider" x="497" y="1" width="1" height="524" />
+            <frame id="29:2738" name="Times" x="498" y="1" width="253" height="524">
+              <frame id="29:2739" name="Day heading" x="24" y="24" width="143" height="48">
+                <frame id="29:2740" name="Step heading" x="0" y="0" width="143" height="24">
+                  <frame id="29:2741" name="Frame" x="0" y="0" width="24" height="24">
+                    <text id="29:2742" name="3" x="8" y="4" width="8" height="16" />
+                  </frame>
+                  <text id="29:2743" name="Choose a time" x="34" y="0" width="109" height="24" />
+                </frame>
+                <text id="29:2744" name="Fri, 16 October · 9 open" x="0" y="28" width="136" height="20" />
+              </frame>
+              <frame id="29:2745" name="Morning" x="24" y="88" width="205" height="160">
+                <text id="29:2746" name="Morning" x="0" y="0" width="58" height="16" />
+                <frame id="29:2747" name="Slots" x="0" y="24" width="205" height="136">
+                  <instance id="29:2748" name="Slot · 9:00 AM" x="0" y="0" width="98" height="40" />
+                  <instance id="29:2749" name="Slot · 9:30 AM" x="106" y="0" width="98" height="40" />
+                  <instance id="29:2750" name="Slot · 10:00 AM" x="0" y="48" width="98" height="40" />
+                  <instance id="29:2751" name="Slot · 10:30 AM" x="106" y="48" width="98" height="40" />
+                  <instance id="29:2752" name="Slot · 11:00 AM" x="0" y="96" width="98" height="40" />
+                  <instance id="29:2753" name="Slot · 11:30 AM" x="106" y="96" width="98" height="40" />
+                </frame>
+              </frame>
+              <frame id="29:2754" name="Afternoon" x="24" y="264" width="205" height="160">
+                <text id="29:2755" name="Afternoon" x="0" y="0" width="75" height="16" />
+                <frame id="29:2756" name="Slots" x="0" y="24" width="205" height="136">
+                  <instance id="29:2757" name="Slot · 1:00 PM" x="0" y="0" width="98" height="40" />
+                  <instance id="29:2758" name="Slot · 1:30 PM" x="106" y="0" width="98" height="40" />
+                  <instance id="29:2759" name="Slot · 2:00 PM" x="0" y="48" width="98" height="40" />
+                  <instance id="29:2760" name="Slot · 3:00 PM" x="106" y="48" width="98" height="40" />
+                  <instance id="29:2761" name="Slot · 3:30 PM" x="0" y="96" width="98" height="40" />
+                  <instance id="29:2762" name="Slot · 4:30 PM" x="106" y="96" width="98" height="40" />
+                </frame>
+              </frame>
+              <frame id="29:2763" name="Waitlist" x="24" y="440" width="205" height="60">
+                <instance id="29:2764" name="Icon" x="12" y="22" width="16" height="16" />
+                <text id="29:2765" name="Nothing fits? Join the waitlist." x="36" y="10" width="157" height="40" />
+              </frame>
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+      <frame id="29:2766" name="Summary bar" x="40" y="724" width="1096" height="80">
+        <frame id="29:2767" name="Items" x="24" y="21" width="841" height="38">
+          <frame id="29:2768" name="Frame" x="0" y="0" width="146" height="38">
+            <instance id="29:2769" name="Icon" x="0" y="9" width="20" height="20" />
+            <frame id="29:2770" name="Frame" x="32" y="0" width="114" height="38">
+              <text id="29:2771" name="Cleaning &amp; polish" x="0" y="0" width="114" height="22" />
+              <text id="29:2772" name="45 min · from ₱1,200" x="0" y="22" width="113" height="16" />
+            </frame>
+          </frame>
+          <frame id="29:2773" name="Frame" x="178" y="0" width="127" height="38">
+            <instance id="29:2774" name="Icon" x="0" y="9" width="20" height="20" />
+            <frame id="29:2775" name="Frame" x="32" y="0" width="95" height="38">
+              <text id="29:2776" name="Fri, 16 October" x="0" y="0" width="95" height="22" />
+              <text id="29:2777" name="10:30 – 11:15 AM" x="0" y="22" width="91" height="16" />
+            </frame>
+          </frame>
+          <frame id="29:2778" name="Frame" x="337" y="0" width="169" height="38">
+            <instance id="29:2779" name="Icon" x="0" y="9" width="20" height="20" />
+            <frame id="29:2780" name="Frame" x="32" y="0" width="137" height="38">
+              <text id="29:2781" name="Any available dentist" x="0" y="0" width="137" height="22" />
+              <text id="29:2782" name="We’ll confirm by email" x="0" y="22" width="121" height="16" />
+            </frame>
+          </frame>
+        </frame>
+        <frame id="29:2783" name="Confirm new time" x="889" y="16" width="191" height="48">
+          <text id="29:2784" name="Confirm new time" x="20" y="14" width="125" height="20" />
+          <instance id="29:2785" name="Icon" x="153" y="15" width="18" height="18" />
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+</section>

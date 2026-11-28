@@ -1,0 +1,44 @@
+"use client";
+
+import { useRef, type ReactNode } from "react";
+import { Avatar } from "@/shared/ui/avatar";
+import { PortalIcon } from "@/shared/ui/portal-icon";
+import { PortalActionsProvider, PortalAction, PortalButton } from "./portal-actions";
+import { PortalSidebar } from "./portal-sidebar";
+import { NotificationsMenu } from "./notifications-menu";
+
+type PortalShellProps = {
+  children: ReactNode;
+  active?: "home" | "booking" | "appointments" | "record" | "profile" | "settings";
+  title?: string;
+  subtitle?: string;
+  showBookingAction?: boolean;
+};
+
+const PortalShell = ({ children, active = "home", title = "Home", subtitle = "Friday, 2 October 2026", showBookingAction = active !== "booking" }: PortalShellProps) => {
+  const menu = useRef<HTMLDialogElement>(null);
+
+  return (
+    <PortalActionsProvider>
+      <a href="#main-content" className="sr-only fixed top-2 left-2 z-50 rounded-control bg-surface p-3 focus:not-sr-only">Skip to content</a>
+      <div className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-20 lg:block print:hidden"><PortalSidebar active={active} /></div>
+      <dialog ref={menu} aria-label="Navigation menu" className="fixed inset-y-0 left-0 m-0 h-dvh max-h-none border-0 bg-surface p-0 backdrop:bg-inverse/40">
+        <div className="absolute top-2 right-2"><button type="button" aria-label="Close navigation" onClick={() => menu.current?.close()} className="rounded-control-sm px-2 text-2xl text-secondary">×</button></div>
+        <PortalSidebar active={active} onNavigate={() => menu.current?.close()} />
+      </dialog>
+      <div className="min-w-0 lg:pl-66 print:pl-0">
+        <header className="print:hidden sticky top-0 z-10 flex h-18 items-center gap-3 border-b border-line bg-surface px-4 sm:gap-4 sm:px-6 xl:px-10">
+          <button type="button" onClick={() => menu.current?.showModal()} aria-label="Open navigation" className="flex size-9 shrink-0 flex-col items-center justify-center gap-1 rounded-control border border-line lg:hidden"><span className="h-px w-4 bg-foreground" /><span className="h-px w-4 bg-foreground" /><span className="h-px w-4 bg-foreground" /></button>
+          <div className="min-w-0 flex-1"><p className="truncate text-heading-3">{title}</p>{subtitle && <p className="truncate text-body-s text-secondary">{subtitle}</p>}</div>
+          {showBookingAction && <div className="hidden sm:block"><PortalButton action="booking"><PortalIcon name="plus" />Book appointment</PortalButton></div>}
+          <NotificationsMenu />
+          <div className="hidden h-7 w-px bg-line sm:block" />
+          <PortalAction action="profile" className="flex shrink-0 items-center gap-2.5 text-left" aria-label="Andrea Reyes, patient profile"><Avatar /><span className="hidden sm:block"><span className="block font-medium">Andrea Reyes</span><span className="block text-caption text-tertiary">Patient · TT-20418</span></span><span className="hidden sm:block"><PortalIcon name="chevron-down" /></span></PortalAction>
+        </header>
+        {children}
+      </div>
+    </PortalActionsProvider>
+  );
+};
+
+export { PortalShell };

@@ -1,0 +1,586 @@
+# Implementation Log
+
+Dokumen ini menjadi catatan pekerjaan berkelanjutan. Tambahkan hasil, validasi, batasan, dan langkah berikutnya setelah setiap tugas; pertahankan riwayat sebelumnya.
+
+## 2026-11-27 — Fondasi design system dengan Tailwind CSS
+
+Status: fondasi awal selesai; slicing halaman portal belum dimulai.
+
+### Referensi dan pengambilan data
+
+- [Dental Clinic Patient Portal Website UI Kit (Community) (Copy)](https://www.figma.com/design/LQcxDkJTTrCfzrRfm62mt3/Dental-Clinic-Patient-Portal-Website-UI-Kit--Community---Copy-?node-id=29-2258).
+- Node tautan awal `29:2258` adalah Header, bukan keseluruhan halaman.
+- Sumber komponen: Button `5:110`, Input `5:186`, Badge `5:239`; konteks dan screenshot ketiganya telah diperiksa.
+- Sumber token tambahan: Sidebar `7:28` dan Home `24:870`. Letter spacing Heading/H3 dikonfirmasi lewat konteks teks `24:980`: -0.5% = -0.09px pada ukuran 18px.
+- MCP digunakan untuk nilai desain yang presisi. Gunakan implementasi token dan catatan ini sebagai cache agar tidak mengulang pengambilan data yang sama. Pemeriksaan visual cukup lewat browser jika akses tersedia; sesi ini tidak menyediakan browser interaktif Figma.
+
+### Hasil implementasi
+
+- Menggunakan Tailwind CSS v4 yang sudah terpasang, dengan token berbasis `@theme`; tidak menambahkan dependensi aplikasi baru.
+- `shared/design-system/theme.css`: sumber nilai warna semantik, tipografi, radius, tinggi input, dan focus ring.
+- `shared/design-system/fonts.ts`: Geist melalui `next/font/google`, dimuat sekali dengan `display: swap` dan dipakai oleh `font-sans`.
+- `app/globals.css`: impor Tailwind dan theme, gaya dasar halaman, selection, serta skema warna terang sesuai referensi.
+- `shared/ui`: public interface komponen reusable `Button`, `Input`, dan `Badge` beserta tipe props.
+- `modules/design-system`: modul preview dengan data fondasi dan komponen presentasi terpisah.
+- `/design-system`: katalog visual; `/` sementara menampilkan katalog yang sama sampai halaman portal diimplementasikan. File route hanya menyusun modul.
+- Metadata bawaan starter diperbarui untuk Dental Clinic.
+- `AGENTS.md` mencatat penggunaan Tailwind, token bersama, dan kewajiban memperbarui log ini pada pekerjaan selanjutnya.
+
+### Token warna utama
+
+| Figma | Utility Tailwind / token | Nilai |
+| --- | --- | --- |
+| tt-bg-app | bg-app | #F4F6F5 |
+| tt-bg-surface | bg-surface | #FFFFFF |
+| tt-bg-subtle | bg-subtle | #FAFBFB |
+| tt-bg-muted | bg-muted | #EAEEEC |
+| tt-bg-brand | bg-brand | #103F3D |
+| tt-bg-brand-subtle | bg-brand-subtle | #F0F8F7 |
+| tt-bg-brand-muted | bg-brand-muted | #DDF0EE |
+| tt-bg-inverse | bg-inverse | #061F1F |
+| tt-bg-accent | bg-accent | #93EBC6 |
+| tt-bg-accent-subtle | bg-accent-subtle | #E3FBF0 |
+| tt-text-primary | text-foreground | #131918 |
+| tt-text-secondary | text-secondary | #4C5754 |
+| tt-text-tertiary | text-tertiary | #66726E |
+| tt-text-disabled | text-disabled | #97A39F |
+| tt-text-brand | text-brand-foreground | #165652 |
+| tt-text-danger | text-danger-foreground | #A12B2B |
+| tt-border-default | border-line | #DDE3E0 |
+| tt-border-strong | border-line-strong | #C4CDC9 |
+| tt-border-brand | border-line-brand | #1C6C66 |
+| tt-status-success | text-success / bg-success | #1F9D6B |
+| tt-status-warning | text-warning / bg-warning | #D9920B |
+| tt-status-danger | text-danger / bg-danger | #D64545 |
+| tt-status-info | text-info / bg-info | #2F6FED |
+
+Token tambahan untuk teks inverse, teks pada brand/accent, ikon, dan border subtle/danger tersedia di `theme.css`. Semua nilai utama terpusat di file tersebut, tidak diduplikasi dalam data preview.
+
+### Tipografi
+
+Font: Geist. Ukuran dan line height berikut dalam px pada root font size 16px; implementasi memakai rem. Bobot medium pada Body dapat dipakai dengan `font-medium`.
+
+| Utility | Ukuran / line height | Bobot |
+| --- | --- | --- |
+| text-heading-3 | 18 / 26 | 600 |
+| text-title | 16 / 24 | 600 |
+| text-body-l | 16 / 26 | 400 |
+| text-body-m | 14 / 22 | 400 |
+| text-body-s | 13 / 20 | 400 |
+| text-label-m | 14 / 20 | 500 |
+| text-label-s | 12 / 16 | 500 |
+| text-button-m | 15 / 20 | 500 |
+| text-button-s | 13 / 18 | 500 |
+| text-caption | 12 / 16 | 400 |
+| text-overline | 11 / 16 | 600 |
+| text-number-l | 28 / 32 | 600 |
+
+Letter spacing: Heading/H3 dan Title -0.005em, Number/L -0.015em, Overline 0.08em. Heading lain belum diambil; jangan menganggap katalog ini sebagai inventaris seluruh text style Figma.
+
+### Spacing, radius, dan komponen
+
+- Spacing Figma 0, 6, 8, 12, 16, 20px dipetakan ke skala Tailwind bawaan, misalnya `gap-1.5`, `gap-2`, `p-3`, `p-4`, `px-5`.
+- `rounded-control-sm`: 8px; `rounded-control`: 12px; `rounded-pill`: 999px.
+- `shadow-focus`: spread 3px, warna #8CCBC5 pada opacity 60%.
+- `Button`: primary, secondary, soft, ghost, danger; ukuran sm/md/lg setinggi 32/40/48px; disabled menggunakan atribut native. Native props dan children mendukung integrasi fitur selanjutnya. Hover dan keyboard focus adalah perilaku implementasi tambahan, bukan state Figma yang telah diverifikasi.
+- `Input`: tinggi 46px (`h-field`), label wajib terlihat, helper/error terhubung lewat `aria-describedby`, `aria-invalid`, native disabled, focus ring, dan ID stabil melalui `useId`. Nilai bisa controlled atau uncontrolled memakai native props.
+- `Badge`: neutral, brand, success, warning, danger, info. Enam SVG dot asli disimpan di `public/design-system/` dengan ukuran native dan rendered 6×6px; tidak memakai URL sementara Figma saat runtime.
+
+Contoh pemakaian:
+
+```tsx
+import { Badge, Button, Input } from "@/shared/ui";
+
+<Button variant="primary" size="lg">Book appointment</Button>
+<Input label="Email address" type="email" name="email" />
+<Badge tone="success">Confirmed</Badge>
+<p className="text-body-m text-secondary">Your next visit</p>
+```
+
+### Validasi dan perbaikan lingkungan
+
+- `bun run lint`: lulus.
+- `bun run build`: lulus, termasuk pemeriksaan TypeScript dan static generation untuk `/` serta `/design-system`.
+- File hasil generate lama `types/routes.d.ts` dan `types/validator.ts` memiliki referensi relatif keliru dan memblokir build/lint. Keduanya dikecualikan secara spesifik di TypeScript dan ESLint; file route type aktif di `.next` tetap diperiksa, file generated tidak diedit manual.
+- Preview desktop 1440px dan mobile 390px diperiksa memakai Chromium headless. Warna brand computed #103F3D; tinggi tombol 48/40/32px; radius tombol 12/12/8px; input 46px dengan focus ring; input dapat diketik; enam aset badge dimuat pada ukuran 6×6px; tidak ada horizontal overflow mobile atau error JavaScript.
+- Stylesheet development sempat menyajikan cache lama; perubahan CSS memicu kompilasi ulang dan pengukuran development berikutnya sudah sesuai token.
+- Build masih menampilkan warning Next.js tentang lockfile di direktori home yang diabaikan. Warning tidak menghalangi build; konfigurasi root dapat dirapikan terpisah.
+
+### Langkah berikutnya
+
+1. Ekstrak style heading lain dan aset logo/ikon yang dibutuhkan saat slicing screen pertama; utamakan pemeriksaan browser dan batasi MCP pada detail yang belum tersedia.
+2. Susun shell portal (sidebar dan header) sebagai modul layout reusable, lalu implementasikan Home dari Figma.
+3. Tambahkan komponen form dan interaksi lain sesuai kebutuhan screen: textarea, checkbox, radio, toggle, select, serta calendar/time slot.
+4. Lanjutkan flow Get started, Booking, Appointments, Dental record, dan Profile; gunakan token/shared UI yang sudah ada dan tambahkan entri hasil serta validasi di dokumen ini.
+
+## 2026-11-27 — Slicing Home pada `/`
+
+Status: tampilan Home selesai; data dan aksi masih berupa frontend sesuai batasan di bawah.
+
+### Referensi
+
+- Screen [1.1 Home, node `24:870`](https://www.figma.com/design/LQcxDkJTTrCfzrRfm62mt3/Dental-Clinic-Patient-Portal-Website-UI-Kit--Community---Copy-?node-id=24-870).
+- Menggunakan satu pengambilan `get_design_context` untuk screen Home, termasuk screenshot dan seluruh konteks komponen. Token design system sebelumnya dipakai ulang. Tidak mengulang pengambilan metadata/variables atau mengekspor screen tambahan.
+- Desktop mengikuti lebar sidebar 264px, tinggi top bar 72px, padding konten horizontal 40px, jarak antarseksi 24px, card next visit 440px, dan kolom aside 360px.
+
+### Hasil implementasi
+
+- Route `app/page.tsx` sekarang menyusun `HomeScreen`; katalog design system tetap tersedia di `/design-system`.
+- `modules/home`: hero, quick actions, smile summary, treatment plan, before-visit reminders, getting there, dan recent visits. Data tampilan dipisah di `data/home-data.ts`.
+- `modules/portal`: shell reusable dengan sidebar, top bar, menu mobile, notifikasi, dan dialog aksi. Konten Home tetap disusun sebagai Server Components; state/interaksi berada di shell dan komponen aksi client.
+- `shared/ui/avatar.tsx`: avatar initials dengan ukuran 28px dan 40px.
+- `shared/ui/portal-icon.tsx`: ikon SVG Figma dengan ukuran intrinsik terpusat dan tipe nama ikon.
+- Memakai ulang `Button`, `Badge`, Geist, warna, spacing, serta token tipografi yang sudah ada.
+- Menambah token radius tile/card/hero (16/20/28px), hero text (48/52px), heading section (28/34px), dan logo text (22px), berdasarkan konteks Home.
+- Sebanyak 28 SVG asli baru disimpan di `public/portal/`: logo mark, tiga arc dekorasi, status dot, ikon navigasi, quick actions, checklist, dan informasi klinik. Dot badge/stat memakai aset lokal yang sudah ada. Tidak ada URL sementara Figma pada runtime.
+- Peta dekoratif mengikuti bentuk jalan dari konteks Figma menggunakan elemen CSS; marker menggunakan SVG asli.
+- Desktop memakai sidebar tetap dan header sticky. Mobile memakai menu dialog, hero bertumpuk, quick actions satu kolom, statistik dua kolom, dan card informasi yang tersusun vertikal. Ini adaptasi responsif dari screen desktop, bukan klaim adanya frame mobile Figma.
+
+### Perilaku dan batasan
+
+- View details membuka dialog ringkasan kunjungan; Escape/tombol Close memakai perilaku native dialog.
+- Book appointment dan Reschedule membuka informasi kontak klinik untuk menjadwalkan kunjungan. Tidak membuat atau mengubah booking, dan tidak menampilkan konfirmasi palsu.
+- Navigasi Appointments, Dental record, dan Health profile sementara membuka ringkasan data Home di dialog, bukan route halaman lengkap. Quick actions memakai dialog yang sama.
+- Notifications membuka popover ringkasan kunjungan. Menu mobile dapat dibuka/ditutup dan Home menuju `/`.
+- Call the clinic menggunakan `tel:`; Get directions membuka pencarian alamat di Google Maps.
+- Settings dan Log out ditampilkan tetapi dinonaktifkan sampai ada flow pengaturan/autentikasi.
+- Nama, tanggal, jumlah gigi, catatan dokter, jadwal, dan jam operasional adalah fixture dari Figma. Header sengaja menampilkan tanggal contoh desain, bukan tanggal sistem atau jadwal klinik live. Belum ada integrasi API, autentikasi, penyimpanan profil, atau backend booking.
+
+### Validasi
+
+- Lint terarah pada route dan file modul/shared UI yang berubah: lulus.
+- Render development `/`: HTTP 200, tanpa error JavaScript.
+- Pemeriksaan visual desktop 1440×900 dan mobile 390×844 dilakukan terhadap referensi. Tidak ada horizontal overflow mobile.
+- Seluruh aset gambar dimuat; ukuran rendered aset yang terlihat sesuai dimensi SVG asli (ikon 14/16/18/20/22px, logo mark 32px, dot 6/8px, arc 360/520/700px). Duplikat ikon pada menu mobile yang tertutup memang tersembunyi.
+- Menu mobile dan dialog detail kunjungan diperiksa langsung; berhasil dibuka dan ditutup.
+- Tidak menjalankan build penuh atau menambah suite pengujian, mengikuti aturan proyek untuk menghindari pemeriksaan berlebihan. Developer dapat menjalankan `bun run build` bila memerlukan verifikasi production.
+
+### Langkah berikutnya
+
+1. Implementasikan screen Booking, Appointments, Dental record, dan Health profile dari Figma; ganti dialog ringkasan sementara dengan navigasi route yang sebenarnya.
+2. Hubungkan data pasien, jadwal, notifikasi, dan treatment plan ke sumber data saat backend tersedia.
+3. Implementasikan Settings dan autentikasi/logout saat flow-nya ditentukan.
+
+## 2026-11-27 — Slicing Book appointment
+
+Status: alur frontend tiga tahap selesai di `/book-appointment`.
+
+### Referensi dan struktur
+
+- Figma Booking section `15:331`: [Book appointment `15:332`](https://www.figma.com/design/LQcxDkJTTrCfzrRfm62mt3/Dental-Clinic-Patient-Portal-Website-UI-Kit--Community---Copy-?node-id=15-332), Review booking `25:988`, Booking confirmed `25:1168`.
+- Satu pengambilan metadata section dan satu konteks desain beserta screenshot untuk masing-masing tahap. Shell, token, avatar, dan aset navigasi yang sudah tersedia dipakai ulang.
+- `app/book-appointment/page.tsx` hanya menyusun modul `BookingScreen`.
+- `modules/booking/components`: service picker, kalender, time picker, summary bar, review, dan confirmation.
+- `modules/booking/data`: layanan, harga/durasi contoh, slot waktu, tanggal acuan, dan formatter tanggal/waktu.
+- `modules/booking/hooks/use-booking.ts`: state alur dan pilihan pengguna; `utils/calendar-download.ts`: ekspor kalender.
+- Shell portal menerima title/subtitle dan active navigation agar dapat digunakan ulang. Sidebar booking memakai state aktif dan aset ikon Figma yang sesuai.
+- Semua aksi `booking` dari Home sekarang menuju `/book-appointment`, menggantikan dialog kontak sementara. Reschedule dan tujuan lain tetap mengikuti implementasi sebelumnya.
+
+### Design system dan aset
+
+- Menambahkan Instrument Serif melalui `next/font/google` dan utility `font-editorial` untuk judul review/confirmation, sesuai Figma. Geist tetap menjadi font utama.
+- Menambahkan `shadow-card` sesuai Shadow/SM Figma.
+- Komponen shared baru: `Textarea` berlabel dan `Toggle` dengan semantik switch serta aset asli state on/off 40×24px.
+- Aset SVG baru untuk layanan, calendar availability dots, pilihan dokter, ikon review/summary, toggle, dan success disimpan di `public/booking/`. Ikon booking aktif berada di `public/portal/`.
+- Ukuran intrinsik aset dipertahankan; aset dekoratif dan ikon tidak menggunakan URL Figma sementara saat runtime.
+- Desktop 1440px: kolom layanan 320px, kalender 496px termasuk padding, slot waktu dua kolom; breakpoint arbitrary menggunakan rem agar urutannya konsisten dengan breakpoint Tailwind bawaan.
+- Mobile: layanan, kalender, slot waktu, dan summary bertumpuk; review/confirmation menyesuaikan satu kolom.
+
+### Perilaku
+
+- Initial state mengikuti Figma: Cleaning & polish, 14 October 2026, 10:30 AM, Any available dentist.
+- Layanan memakai radio native. Kalender mendukung perpindahan bulan, kembali ke bulan acuan lewat Today, dan pemilihan tanggal yang tersedia.
+- Hari tutup/penuh dan slot tidak tersedia dinonaktifkan. Setelah layanan, tanggal, atau dokter berubah, waktu dikosongkan dan Review booking dinonaktifkan sampai slot dipilih ulang.
+- Summary, review, durasi akhir kunjungan, harga estimasi, dan batas pembatalan mengikuti pilihan aktif.
+- Back/Edit kembali ke tahap pilihan tanpa membuang pilihan, catatan, atau preferensi reminder.
+- Catatan dan switch reminder dapat diubah. Confirm booking membuka confirmation preview dengan data pilihan yang sama.
+- View appointment membuka dialog detail yang sesuai pilihan; Add to calendar mengunduh `toothtrackr-preview.ics` dengan waktu Asia/Manila dikonversi ke UTC dan penanda preview.
+- Waitlist membuka informasi telepon untuk menghubungi klinik; tidak mengirim permintaan waitlist.
+
+### Batasan
+
+- Ini slicing frontend: tidak ada reservasi, pembayaran, email, atau SMS yang dikirim. Review dan confirmation memuat penanda preview; booking reference memakai awalan `PREVIEW-`.
+- Availability, harga, kebijakan, kontak, dan tanggal acuan berasal dari fixture UI kit, bukan data klinik live. Today memakai tanggal acuan desain 2 October 2026. Durasi contoh Something hurts adalah 30 menit dengan harga belum ditentukan.
+- Tiga tahap berada dalam satu route dengan state React. Refresh atau meninggalkan route mereset alur; belum ada persistence atau route terpisah untuk tiap tahap.
+- Appointment baru tidak ditambahkan ke data Home atau My appointments karena backend belum tersedia.
+
+### Validasi dan pekerjaan berikutnya
+
+- Lint terarah pada file yang berubah: lulus.
+- Route merespons HTTP 200; alur select → review → confirmation, catatan, switch reminder, dialog detail, dan download kalender diperiksa tanpa error JavaScript.
+- Perubahan layanan/tanggal/waktu diperiksa: waktu harus dipilih ulang, dan detail terbaru muncul pada review.
+- Render desktop 1440×900 dan mobile 390×844 diperiksa; mobile tidak mengalami horizontal overflow. Aset yang terlihat dimuat dengan geometri sesuai ukuran asli.
+- Tidak menjalankan build penuh atau menambah suite pengujian, sesuai aturan proyek. Untuk pemeriksaan production, developer dapat menjalankan `bun run build`.
+- Selanjutnya: implementasikan My appointments dan hubungkan data booking/availability ke API saat backend tersedia; sesuaikan flow konfirmasi dan pengiriman reminder berdasarkan respons server.
+
+## 2026-11-27 — Revisi sticky Step 2 booking
+
+- Panel Step 2 “Pick a date”, termasuk kalender dan pilihan waktu, memakai `xl:sticky xl:top-25` pada layout desktop dua kolom.
+- Offset 100px memberi ruang untuk header 72px dan jarak 28px; sticky tetap dibatasi container grid sehingga tidak melewati summary bar.
+- Pada mobile panel tetap mengikuti alur scroll satu kolom.
+- Perubahan hanya utility Tailwind; class dan struktur parent diperiksa tanpa menjalankan build atau pengujian tambahan.
+
+## 2026-11-27 — Koreksi target sticky sesuai screenshot
+
+- Mengoreksi revisi sebelumnya: panel yang dimaksud adalah pilihan layanan “What do you need?” dan Preferred dentist, bukan kalender Step 2.
+- Layout dua kolom kini dimulai pada `md` (768px). Panel layanan sticky dengan offset 100px; kalender dan slot waktu mengikuti scroll halaman.
+- Tinggi panel layanan dibatasi viewport dikurangi 124px. Jika layar pendek, isi panel dapat di-scroll agar pilihan dokter tetap terjangkau.
+- Layar di bawah 768px tetap menggunakan satu kolom dengan scroll normal. Summary bar tetap berada setelah kedua kolom.
+- Perubahan utility Tailwind diperiksa pada struktur komponen; tidak menjalankan build atau pengujian tambahan.
+
+## 2026-11-27 — Persiapan My appointments, menunggu referensi visual
+
+- Struktur section Appointments berhasil diambil: My appointments `26:1176`, Appointment detail `26:1593`, Cancel appointment `26:1850`, dan Reschedule `29:2637`.
+- Metadata yang sudah diperoleh disimpan di `.doc/figma/appointments-metadata.xml` untuk dipakai ulang tanpa panggilan MCP tambahan.
+- Pengambilan konteks desain dan screenshot ditolak karena limit Figma MCP paket Starter sudah tercapai. Pemeriksaan akun mengonfirmasi paket Starter.
+- Browser interaktif juga belum tersedia dalam sesi ini, sehingga alternatif melihat Figma melalui browser belum dapat dilakukan.
+- Belum mengubah kode aplikasi atau membuat route My appointments agar tidak menebak desain. Lanjutkan setelah screenshot/desain tersedia atau akses Figma kembali dapat digunakan.
+
+## 2026-11-27 — My appointments dari referensi SVG
+
+Status: halaman daftar selesai di `/my-appointments`; melanjutkan persiapan yang sebelumnya tertahan limit MCP.
+
+### Referensi dan hasil
+
+- Menggunakan file pengguna `/Users/macbook/Downloads/3.1 My appointments.svg` (1440×900), tanpa panggilan Figma MCP tambahan. Salinan referensi disimpan di `.doc/figma/3-1-my-appointments.svg`.
+- SVG dirender untuk diperiksa, lalu tampilan dibangun sebagai komponen React/Tailwind, bukan menampilkan seluruh SVG sebagai gambar halaman.
+- `modules/appointments`: data kunjungan, filter status, appointment card, mini-calendar, informasi perubahan kunjungan, dialog ringkasan, dan ekspor riwayat.
+- `app/my-appointments/page.tsx` tetap tipis dengan menyusun `AppointmentsScreen`.
+- Desktop mengikuti padding konten 40px, kolom daftar 740px, aside 332px, gap 24px, heading Instrument Serif, kartu setinggi 102px, dan jarak kelompok 28px. Mobile menyusun kartu dan aside dalam satu kolom.
+- Memakai ulang shell portal, font, token warna/radius, Button, dan Badge. Ikon SVG download/clock/dentist/chevron/calendar/policy diekstrak tanpa mengubah path dari referensi dan disimpan di `public/appointments/`; ikon navigasi aktif disimpan di `public/portal/`.
+- Sidebar sekarang memiliki link My appointments dengan active state. Aksi `appointments` dari Home menuju route tersebut, menggantikan dialog sementara. Header halaman menyertakan tombol Book appointment sesuai referensi.
+
+### Interaksi dan batasan
+
+- Filter All, Upcoming, Past, Cancelled bekerja dengan jumlah 6/1/4/1 dan mendukung navigasi keyboard pada tab.
+- Mini-calendar dapat berpindah bulan dan memfilter berdasarkan tanggal; Show all dates menghapus filter tanggal. Tanggal 2 October dan kunjungan 14 October mengikuti fixture desain, bukan kalender live.
+- Judul kartu, chevron, dan View record membuka dialog ringkasan kunjungan terkait. Belum membuat screen detail penuh karena SVG yang diberikan hanya mencakup daftar; tidak mengarang catatan klinis.
+- Reschedule memakai dialog kontak klinik yang sudah ada; Book again menuju `/book-appointment`. Tidak melakukan pembatalan atau perubahan jadwal nyata.
+- Download history mengunduh seluruh enam kunjungan sebagai `appointment-history-preview.csv`; nilai yang tidak tersedia tetap kosong.
+- Lima kartu terlihat pada SVG. Nama/tanggal kunjungan keenam (Check-up & consultation, 7 June 2025) tersedia pada metadata frame yang sudah disimpan sebelumnya; waktu dan dokter tidak tersedia sehingga sengaja tidak diisi.
+- Semua data masih fixture frontend. Appointment preview yang dibuat pada flow booking belum disimpan ke daftar ini, dan belum ada API/autentikasi/persistence baru.
+
+### Validasi dan lanjutan
+
+- Lint terarah pada file yang berubah: lulus. Tidak menjalankan build penuh.
+- Route HTTP 200; filter status menampilkan 6/1/4/1 kartu sesuai kategori; dialog ringkasan dan download CSV berhasil.
+- Render desktop 1440×900 dibandingkan dengan SVG; render mobile 390×844 diperiksa tanpa horizontal overflow atau error JavaScript.
+- Semua aset yang terlihat dimuat dengan ukuran rendered sesuai ukuran SVG lokal.
+- Selanjutnya: tambahkan referensi screen detail/cancel/reschedule jika ingin slicing layar tersebut, lalu hubungkan daftar dan flow booking ke backend saat tersedia.
+
+## 2026-11-27 — Appointment detail dari referensi SVG
+
+Status: halaman detail selesai. Contoh utama: `/my-appointments/cleaning-oct-2026`.
+
+### Referensi dan hasil
+
+- Sumber visual: `/Users/macbook/Downloads/3.2 Appointment detail.svg` (1440×900). Salinan disimpan di `.doc/figma/3-2-appointment-detail.svg`. Tidak memakai Figma MCP.
+- Header jadwal, Visit details, Status timeline, dan Manage this visit disusun sebagai komponen React/Tailwind yang memakai shell dan design system proyek.
+- Bagian Before you come di bawah viewport SVG dilengkapi dari metadata frame yang sudah tersimpan, mengikuti pola persiapan kunjungan yang ada.
+- Route dinamis `app/my-appointments/[appointment-id]/page.tsx` membaca params secara async sesuai dokumentasi Next.js lokal, menyediakan `generateStaticParams` untuk fixture yang tersedia, dan menangani ID tidak dikenal dengan `notFound()`.
+- Komponen terpisah di `modules/appointments/components`: detail screen, visit header, overview, preparation, status, management, calendar button, dan ikon detail.
+- Data lengkap untuk Cleaning & polish tersimpan di `data/appointment-detail-data.ts`. Halaman kunjungan lain hanya memakai informasi yang tersedia dari daftar; biaya, durasi, room, timeline, dan informasi dokter tidak diterapkan sembarangan pada kunjungan lain.
+- Judul dan chevron kartu My appointments kini menuju route detail. View details di Home juga menuju detail Cleaning & polish. View record untuk kunjungan selesai tetap menggunakan dialog ringkasan yang sudah ada.
+- Sebelas aset ikon diekstrak dari SVG tanpa mengubah path dan disimpan di `public/appointment-detail/`; ikon serta badge yang sudah tersedia dipakai ulang.
+- Avatar shared mendukung ukuran `lg` 56px untuk dokter. Utilitas kalender dipindah ke `shared/lib/download-calendar.ts` agar booking dan appointment detail berbagi implementasi yang sama.
+- Desktop mengikuti header card 158px, date tile 92×100px, kolom utama 712px, aside 360px, serta gap 24px. Mobile memakai date tile yang lebih kecil, tombol bertumpuk, dan label dokter yang tidak menyempitkan nama.
+
+### Perilaku dan batasan
+
+- All appointments kembali ke daftar. Add to calendar mengunduh `.ics` berlabel preview dengan jadwal 10:30–11:15 AM dan zona waktu klinik Asia/Manila.
+- Get directions membuka pencarian alamat klinik pada Google Maps.
+- Reschedule tetap membuka dialog kontak yang sudah ada. Message the clinic dan Cancel appointment membuka dialog kontak lokal, dengan penjelasan bahwa tidak ada pesan terkirim atau appointment yang diubah.
+- Belum mengimplementasikan screen cancel/reschedule penuh tanpa referensi visualnya. Tidak mengarang email klinik atau mengirim pesan lewat layanan lain.
+- Status, reference, jadwal, dokter, dan kebijakan adalah fixture desain; tidak ada backend, pengiriman reminder, atau perubahan reservasi nyata.
+
+### Validasi dan lanjutan
+
+- Lint terarah pada file yang berubah: lulus; tidak menjalankan build penuh.
+- Detail merespons HTTP 200, dan navigasi daftar → detail berhasil.
+- Render desktop 1440×900 dibandingkan dengan SVG; mobile 390×844 diperiksa tanpa horizontal overflow atau error JavaScript.
+- Aset yang terlihat dimuat dengan ukuran rendered sesuai ukuran SVG lokal. Download kalender dan buka/tutup dialog Cancel appointment berhasil diperiksa.
+- Selanjutnya: gunakan referensi Cancel appointment dan Reschedule untuk mengganti dialog kontak sementara, lalu hubungkan mutasi appointment dengan API bila tersedia.
+
+## 2026-11-27 — Modal Cancel appointment dari SVG
+
+Status: modal cancel sesuai referensi telah menggantikan dialog kontak pembatalan sementara.
+
+### Implementasi
+
+- Referensi: `/Users/macbook/Downloads/3.3 Cancel appointment.svg`, disalin ke `.doc/figma/3-3-cancel-appointment.svg`. Tanpa Figma MCP.
+- Komponen terpisah `modules/appointments/components/cancel-appointment-modal.tsx`, dibuka dari Cancel appointment pada halaman detail.
+- Desktop: ukuran 520×494px, radius 24px, padding 32px dan bawah 28px, overlay inverse 50%, serta shadow sesuai filter SVG.
+- Menambahkan token `danger-subtle` (#FDECEC) dan `shadow-dialog`; menggunakan Button dan PortalButton yang sudah ada.
+- Tiga ikon asli calendar/close/reschedule diekstrak dari SVG ke `public/appointment-cancel/`, dengan ukuran native 24/20/18px dan eager loading saat modal dibuka.
+- Nama layanan, hari/tanggal, dan waktu dirangkai dari appointment aktif.
+- Alasan opsional: Schedule conflict, Feeling unwell, No longer needed, Cost, Other. Schedule conflict dipilih awal sesuai SVG; pilihan dapat diganti atau dilepas.
+- Tombol X, Escape, dan Keep appointment menutup modal. Native dialog menangani modal focus dan backdrop.
+- Reschedule instead menutup modal cancel dan membuka aksi reschedule yang sudah ada. PortalButton kini menjalankan callback `onClick` pemanggil sebelum aksi portal, serta menghormati `preventDefault()`.
+- Mobile membungkus pilihan alasan, menyusun banner reschedule dan tombol aksi agar tetap terbaca, serta membatasi tinggi modal dengan scroll internal bila diperlukan.
+
+### Batasan dan validasi
+
+- Yes, cancel it menyelesaikan preview lokal dan menampilkan feedback bahwa tidak ada appointment klinik yang benar-benar dibatalkan. Tidak mengubah status fixture, mengirim request, atau menyimpan alasan ke server.
+- Reschedule masih memakai dialog kontak sampai referensi/alur reschedule diimplementasikan. Message the clinic tetap memakai dialog kontak terpisah.
+- Lint terarah lulus. Ukuran desktop terukur 520×494px; mobile 390px menghasilkan modal selebar 358px tanpa overflow horizontal.
+- Pilih alasan, Keep appointment, perpindahan ke reschedule, dan konfirmasi preview diperiksa tanpa error JavaScript. Ketiga aset modal dimuat pada ukuran native.
+- Tidak menjalankan build penuh atau menambah suite pengujian.
+
+## 2026-11-27 — Reschedule dengan komponen booking reusable
+
+Status: halaman reschedule selesai di `/my-appointments/cleaning-oct-2026/reschedule`.
+
+### Referensi dan reuse
+
+- Referensi pengguna: `/Users/macbook/Downloads/3.4 Reschedule.svg`, disalin ke `.doc/figma/3-4-reschedule.svg`. Tanpa Figma MCP atau aset UI baru.
+- Memakai langsung `BookingSelect`, `ServicePicker`, `BookingCalendar`, `TimePicker`, `StepHeading`, summary bar, ikon, dan token booking yang sudah ada. Tidak membuat salinan scheduler untuk reschedule.
+- `useBooking` menerima initial values layanan/tanggal/waktu/dokter; pemanggilan booking biasa tetap memakai default sebelumnya.
+- `BookingSelect` menerima judul, label CTA, callback submit, disabled state tambahan, dan tanggal booking lama. Default tetap Review booking dan tahap review booking semula.
+- `BookingCalendar` menandai booking lama dengan outline serta legenda Current booking ketika dikonfigurasi untuk reschedule. Booking biasa tetap memakai penanda Today. Bulan awal mengikuti tanggal pilihan.
+- `PortalShell` menerima `showBookingAction` sehingga reschedule tetap mengaktifkan menu My appointments tanpa menampilkan tombol Book appointment di header, sesuai SVG.
+- Konfigurasi service ID tersimpan bersama detail kunjungan agar route tidak menghardcode layanan dalam UI reschedule.
+
+### Alur
+
+- Route dinamis `/my-appointments/[appointment-id]/reschedule` memakai appointment/detail yang tersedia dan menolak ID tidak dikenal atau kunjungan yang bukan upcoming.
+- Reschedule dari Home, kartu/list, detail, dan Reschedule instead pada modal cancel sekarang menuju route ini; dialog kontak reschedule sementara dihapus.
+- Snapshot awal sesuai SVG: booking lama 14 October 2026 pukul 10:30, pilihan baru 16 October pukul 10:30, Cleaning & polish, Any available dentist. Saran tanggal preview dimulai dua hari setelah booking lama lalu memakai aturan availability fixture.
+- Mengubah layanan/tanggal/dokter tetap mengosongkan pilihan waktu. Confirm new time nonaktif sampai waktu dipilih, serta saat pilihan kembali sama dengan booking lama tanpa perubahan layanan/dokter.
+- Confirm new time membuka ringkasan preview jadwal lama/baru. Keep editing kembali ke pilihan; Back to appointment menuju detail kunjungan asal.
+- Sticky panel layanan mulai `md`, batas tinggi viewport, serta layout mobile mengikuti revisi booking sebelumnya.
+
+### Batasan dan validasi
+
+- Availability, harga, tanggal acuan, dan kandidat jadwal adalah fixture. Konfirmasi tidak mengubah booking klinik, data Home/list/detail, atau mengirim email. Ringkasan menampilkan batasan preview secara eksplisit.
+- State hanya tersimpan selama halaman aktif; refresh meninggalkan pilihan baru.
+- Lint terarah pada file yang berubah: lulus. Tidak menjalankan build penuh.
+- Render desktop 1440×900 dibandingkan dengan SVG; mobile 390×844 tanpa horizontal overflow. Marker booking lama terukur memakai warna border #1C6C66; pilihan baru 16 October aktif.
+- Validasi pilihan waktu wajib dan pilihan tidak berubah berhasil. Konfirmasi pada render fresh setelah hydration berhasil tanpa error JavaScript.
+- Flow booking asli `/book-appointment` → Review your visit diperiksa dan tetap bekerja setelah penambahan props reusable.
+
+## 2026-11-27 — Dental record
+
+Status: halaman Dental record selesai di `/dental-record`.
+
+### Referensi dan implementasi
+
+- Referensi SVG pengguna `/Users/macbook/Downloads/4.1 Dental record.svg`, disalin ke `.doc/figma/4-1-dental-record.svg`. Menggunakan SVG lokal tanpa Figma MCP.
+- Module `modules/dental-record` memiliki data, tooth chart, panel detail, riwayat, ikon, dan screen. Route tetap tipis; memakai Tailwind, token, Button, Badge, dan PortalShell shared.
+- Bentuk gigi, ikon cetak/unduh/tip/chevron, dan ikon sidebar aktif diekstrak dari SVG asli.
+- Chart 32 gigi dengan enam kategori status, pilihan awal Tooth 36, legenda, dan panel detail yang mengikuti pilihan. Riwayat dan tip Tooth 36 sesuai referensi; gigi lainnya hanya menampilkan status yang tersedia.
+- Tab Treatments, X-rays & files, dan Prescriptions mendukung navigasi keyboard. Dua treatment yang tersedia mempunyai modal View berisi informasi dari SVG.
+- Sidebar Dental record menjadi link aktif; seluruh action record dari Home kini membuka halaman ini.
+- Mobile memakai scroll lokal untuk chart, tab, dan tabel, beserta petunjuk geser chart. Kontainer scroll diposisikan relatif agar konten berposisi absolut tidak memperlebar viewport.
+- Print menyembunyikan navigasi, header, CTA, dan dialog. Tampilan cetak mencakup identitas pasien, chart, detail gigi yang dipilih, dan treatment tersedia, terlepas dari tab aktif.
+- CTA PDF menjelaskan penggunaan Save as PDF melalui dialog cetak browser dan cakupan preview sebelum melanjutkan.
+
+### Batasan dan validasi
+
+- Frontend fixture tanpa backend rekam medis. Jumlah pada tab mengikuti desain (5/4/1), tetapi SVG hanya menyertakan dua treatment; keterangan preview ditampilkan. File X-ray dan isi resep tidak tersedia dan tidak dikarang.
+- Belum tersedia unduhan PDF rekam medis lengkap dari klinik; PDF menggunakan fitur cetak browser untuk konten preview yang tersedia.
+- Lint terarah lulus. Render desktop dibandingkan dengan SVG; pilihan gigi, perpindahan tab, modal treatment, dan instruksi PDF bekerja tanpa error JavaScript.
+- Render mobile 390×844 setelah perbaikan mempunyai lebar dokumen 390px, tanpa overflow halaman. Navigasi sidebar mobile diperiksa. Tampilan print diperiksa melalui emulasi media cetak.
+- Tidak menjalankan build penuh atau menambah suite pengujian. Integrasi backend, file klinis, dan unduhan PDF lengkap menjadi pekerjaan berikutnya saat sumber datanya tersedia.
+
+## 2026-11-27 — Visit summary
+
+Status: Visit summary selesai di `/dental-record/filling-may-2026`.
+
+### Referensi dan implementasi
+
+- Referensi `/Users/macbook/Downloads/4.2 Visit summary.svg` disalin ke `.doc/figma/4-2-visit-summary.svg`; tanpa Figma MCP.
+- Memperluas module `dental-record` dengan data kunjungan, konten summary, aside biaya/gambar/next step, dan screen. Route statis tipis untuk satu kunjungan yang referensinya tersedia.
+- Memakai ulang PortalShell, Badge, Button, font, token, dan ikon existing. Semua layout menggunakan Tailwind; desktop dua kolom dan mobile satu kolom.
+- Konten mengikuti SVG: Composite filling tooth 26, tanggal dan waktu, rincian tindakan/material/anesthetic, catatan Dr. Santos, tiga langkah aftercare, rincian biaya ₱1,800 dengan status Paid.
+- View pada treatment Composite filling di Dental record sekarang membuka summary. View record pada kunjungan filling di My appointments dan CTA View visit summary pada detail appointment juga menuju halaman yang sama. Kunjungan lain mempertahankan perilaku sebelumnya.
+- Link kembali menuju Dental record dan View appointment menuju booking cleaning yang sudah tersedia.
+- Thumbnail Before/After memakai ilustrasi placeholder asli dari SVG dan dapat dibuka dalam dialog; keterangan menjelaskan bahwa foto klinis tidak disertakan.
+- `RecordPdfButton` dipakai bersama oleh Dental record dan Visit summary. Download summary membuka instruksi Save as PDF melalui browser print. Download receipt mencetak hanya header identitas kunjungan dan payment breakdown preview, dengan penjelasan bahwa ini bukan receipt resmi.
+
+### Batasan dan validasi
+
+- Data klinis, status pembayaran, dan next appointment adalah fixture dari desain. Tidak mengirim data atau mengubah rekam medis klinik.
+- PDF memakai fitur cetak browser; belum terhubung dengan dokumen/receipt resmi klinik. Tidak membuat informasi receipt atau gambar klinis baru.
+- Lint terarah lulus. Desktop dibandingkan dengan SVG; mobile 390×844 mempunyai lebar dokumen 390px tanpa overflow halaman.
+- Navigasi Dental record → summary, My appointments → summary, dan next appointment diperiksa. Dialog gambar serta instruksi PDF bekerja; emulasi print mempertahankan konten summary, dan receipt preview menyembunyikan konten tindakan.
+- Peringatan prerender Next.js pada percobaan route dinamis diselesaikan dengan route statis untuk fixture yang tersedia. Render fresh terakhir tanpa error console maupun JavaScript.
+- Tidak menjalankan build penuh atau menambah suite pengujian. Summary kunjungan lain, backend, foto klinis, dan dokumen resmi menunggu sumber data berikutnya.
+
+## 2026-11-27 — Health profile
+
+Status: halaman Health profile selesai di `/health-profile`.
+
+### Referensi dan implementasi
+
+- Referensi SVG pengguna `/Users/macbook/Downloads/5.1 Health profile.svg`, disalin ke `.doc/figma/5-1-health-profile.svg`. Tanpa Figma MCP.
+- Module `modules/health-profile` memiliki fixture, ringkasan kesehatan, jawaban per bagian, aside, dialog edit, ikon, dan screen. Route tipis; Tailwind dan token/shared Button/Input/PortalShell tetap digunakan.
+- Tampilan mengikuti SVG: header Your health profile, ringkasan alergi Penicillin/kondisi High blood pressure/obat Losartan, General health, Medical conditions, progress 7/11 (64%), emergency contact, dan informasi privasi.
+- Ikon edit, shield, arrow, lock, dan sidebar aktif diekstrak langsung dari SVG.
+- Sidebar Health profile menjadi link dengan status aktif. Action profile dari Home dan avatar header kini menuju halaman ini. PortalActionsProvider memakai pemetaan route karena seluruh action sudah memiliki halaman.
+- Update my answers dan Edit membuka dialog aksesibel untuk bagian yang tersedia; form memakai kontrol berlabel, field wajib, dan validasi browser. Save preview memperbarui jawaban, highlight, dan kontak di halaman; Cancel/Escape membuang draft. Feedback menjelaskan bahwa profil klinik tidak berubah.
+- Finish health check membuka review jawaban yang tersedia dengan penjelasan eksplisit bahwa empat pertanyaan tersisa tidak disertakan SVG. Tidak mengarang pertanyaan baru atau menandai progress selesai.
+- Desktop memakai dua kolom; ringkasan dan konten bertumpuk pada mobile.
+
+### Batasan dan validasi
+
+- Data, tanggal acuan, progress, dan copy privasi merupakan fixture desain. Belum ada backend, autentikasi, penyimpanan medis, atau penerapan akses klinik.
+- Perubahan hanya React state pada halaman aktif; tidak dikirim ke server atau disimpan di browser. Refresh/meninggalkan halaman mengembalikan fixture. Catatan preview ditampilkan pada halaman dan dialog.
+- SVG hanya menyertakan General health dan Medical conditions. Bagian lain serta alur empat pertanyaan tersisa menunggu referensi berikutnya; progress tetap 7/11.
+- Lint terarah lulus. Render desktop dibandingkan dengan SVG; mobile 390×844 memiliki lebar dokumen 390px tanpa overflow halaman.
+- Edit kontak, Save preview, Cancel/discard, reset setelah refresh, dan pembukaan Finish health check diperiksa. Render dan interaksi tanpa error console atau JavaScript.
+- Tidak menjalankan build penuh atau menambah suite pengujian.
+
+## 2026-11-27 — Account settings
+
+Status: halaman Account settings selesai di `/settings`.
+
+### Referensi dan implementasi
+
+- Referensi `/Users/macbook/Downloads/5.2 Account settings.svg`, disalin ke `.doc/figma/5-2-account-settings.svg`. Tanpa Figma MCP.
+- Module `modules/settings` memisahkan fixture, navigasi section, form personal details, ikon, dan screen; route tetap tipis. Menggunakan Tailwind, token, shared Input/Button/Toggle/PortalShell.
+- Settings pada sidebar sekarang berupa link dan memiliki status aktif. Navigasi internal menuju Personal details, Reminders, Sign-in and security, serta Privacy and data; sticky pada desktop dan scroll horizontal lokal pada mobile.
+- Form mengikuti field SVG: first/last name, tanggal lahir, sex, email, mobile number, dan home address. Tanggal memakai date picker native sehingga format mengikuti browser.
+- Tombol Save changes nonaktif ketika tidak ada perubahan. Perubahan mengaktifkan tombol; submit memakai validasi browser, memperbarui identitas pada kartu personal dan email reminder, serta memberikan feedback preview lokal.
+- Change photo membuka pemilih JPG/PNG/WebP sampai 5 MB. Gambar didekode sebelum dipakai sebagai preview; file tidak valid mendapat pesan error. Object URL dibersihkan saat diganti atau halaman ditinggalkan. Tidak ada upload.
+- Reminders memakai Toggle shared untuk Email the day before yang awalnya aktif, sesuai SVG. Perubahan menampilkan feedback preview dan tidak mengirim pengaturan ke klinik.
+- Ikon navigasi dan field diekstrak dari SVG. Ukuran, jarak form, card, dan layout desktop disesuaikan dengan referensi; mobile bertumpuk satu kolom.
+
+### Batasan dan validasi
+
+- Seluruh perubahan hanya state pada halaman aktif dan reset saat refresh/meninggalkan halaman. Belum ada backend akun, penyimpanan foto, perubahan email terverifikasi, atau pengiriman reminder. Header portal dan data halaman lain tetap memakai fixture masing-masing.
+- SVG hanya menyertakan Personal details dan awal Reminders (satu toggle email). Konten lain tidak dikarang; Sign-in and security serta Privacy and data menampilkan penanda bahwa kontrol belum disertakan dalam preview.
+- Lint terarah lulus. Desktop dibandingkan dengan SVG dan mobile 390×844 mempunyai lebar dokumen 390px tanpa overflow halaman.
+- Save disabled awal, perubahan nama/email, save preview, email reminder mengikuti email yang disimpan, toggle off, preview foto, serta reset saat refresh diperiksa. Navigasi section dan menu Settings mobile bekerja.
+- Ketidaksesuaian hydration sementara dari render sidebar lama selama hot reload tidak muncul lagi pada render fresh terakhir; pemeriksaan console dan JavaScript terakhir bersih.
+- Tidak menjalankan build penuh atau menambah suite pengujian. Kontrol security/privacy dan reminder tambahan menunggu referensi berikutnya.
+
+## 2026-11-27 — Settings lengkap dan navigasi mengikuti scroll
+
+Status: isi `/settings` disesuaikan dengan referensi tambahan `/Users/macbook/Downloads/Main.svg`, disalin ke `.doc/figma/settings-main.svg`.
+
+### Perubahan
+
+- Placeholder diganti konten lengkap: lima reminder, Password, Two-step sign-in, Google sign-in, Clinic agreement, Download my data, Log out, dan Close my account. Urutan, status awal toggle, copy, ikon, dan jarak mengikuti Main.svg.
+- Reminder email/SMS mengikuti detail kontak yang disimpan pada form preview. Seluruh toggle bekerja secara lokal, termasuk two-step sign-in dengan feedback bahwa keamanan akun asli tidak berubah.
+- Tombol akun membuka dialog preview yang menjelaskan cakupannya. Request data, logout, dan penutupan akun mempunyai langkah konfirmasi preview; tidak mengirim request, menghubungkan Google, mengganti password, menutup akun, atau menghapus data.
+- Isi dokumen clinic agreement tidak disertakan SVG; dialog menampilkan tanggal fixture dan menjelaskan dokumen belum tersedia, tanpa mengarang perjanjian.
+- `useSettingsNavigation` mengubah highlight berdasarkan bagian pada titik fokus viewport; mengakomodasi header serta navigasi mobile yang sticky. Update scroll dibatasi requestAnimationFrame dan listener dibersihkan saat unmount.
+- Klik navigasi mengatur posisi section pada titik fokus dan memperbarui hash. Pilihan klik dipertahankan jika section pendek mencapai batas scroll; pergerakan scroll berikutnya mengaktifkan kembali penentuan otomatis.
+- Perbaikan spesifik: klik Sign-in and security tidak lagi langsung berubah ke Privacy and data akibat tinggi section yang pendek. Highlight mobile otomatis digeser horizontal agar item aktif tetap terlihat, tanpa menggulir halaman secara tidak sengaja.
+
+### Validasi dan batasan
+
+- Lint module Settings lulus. Klik keempat section diperiksa pada desktop 1440px dan mobile 390px: highlight cocok dengan masing-masing tujuan.
+- Viewport tinggi 1440×1200: klik Sign-in tetap aktif; scroll manual ke atas mengaktifkan Personal details dan ke bawah mengaktifkan Privacy and data.
+- Dialog konfirmasi preview Close account diperiksa; akun dan data tetap tidak berubah. Render/interaksi terakhir tanpa error console/JavaScript; mobile tetap tanpa overflow halaman.
+- Seluruh pengaturan tetap fixture/React state lokal dan reset setelah halaman ditinggalkan atau refresh. Belum ada integrasi autentikasi, Google, dokumen perjanjian, export data, atau mutasi akun backend.
+- Tidak menjalankan build penuh atau menambah suite pengujian.
+
+## 2026-11-28 — Login, forgot password, dan check your email
+
+Status: slicing auth selesai di `/login`, `/forgot-password`, dan `/check-your-email`.
+
+### Referensi dan implementasi
+
+- Referensi SVG pengguna 0.1 Log in, 0.5 Forgot password, dan 0.6 Check your email disalin ke `.doc/figma/0-1-log-in.svg`, `0-5-forgot-password.svg`, dan `0-6-check-your-email.svg`. Tanpa Figma MCP.
+- Module `modules/auth` memiliki shell, ikon, screen, dan context preview. Route tipis berada dalam route group `(auth)`; layout bersama mempertahankan email reset selama perpindahan antarhalaman auth.
+- Memakai Tailwind, token, font, logo, Input/Button, ikon lokal dari SVG, card terpusat, lingkaran dekoratif, nomor bantuan, serta footer sesuai referensi. Responsif pada mobile.
+- Login sementara: email harus berformat valid dan password minimal 8 karakter. Submit valid langsung mengganti route ke Home `/`, sesuai permintaan pengguna; tidak memeriksa kredensial server. Ada tampilkan/sembunyikan password dan checkbox Keep me logged in.
+- Log out di sidebar desktop/mobile dan Settings sekarang membuka `/login`, menggantikan tombol disabled/dialog logout sementara sebelumnya.
+- Forgot password menerima email valid lalu menuju Check your email dengan alamat yang dimasukkan. Back to log in kembali ke login. Send again memberikan feedback preview tanpa mengirim email.
+- Google sign-in, registrasi, Privacy, dan Terms membuka informasi preview karena referensi/alur backend/dokumen tersebut belum tersedia. Tidak mengarang kebijakan atau membuat integrasi OAuth.
+
+### Batasan dan validasi
+
+- Belum ada autentikasi, session, route guard, penyimpanan kredensial, atau pengiriman email. Semua halaman portal tetap dapat diakses langsung. Checkbox Keep me logged in belum membuat sesi persisten.
+- Password tidak disimpan, tidak dicatat, dan tidak dikirim. Email reset hanya context React; kunjungan langsung/refresh Check your email memakai email fixture. Copy demo dan keterangan bahwa email tidak dikirim ditampilkan.
+- Lint file terkait lulus. Login kosong/password pendek tertahan validasi, show password bekerja, login valid menuju Home, dan logout sidebar kembali ke login diperiksa.
+- Forgot password setelah hydration meneruskan email yang dimasukkan ke Check your email; Send again bekerja. Halaman sebelumnya dapat tetap berada dalam DOM tersembunyi melalui mekanisme navigasi Next.js.
+- Render desktop dibandingkan SVG; mobile 390×844 tanpa overflow horizontal. Pemeriksaan console/JavaScript terakhir bersih.
+- Tidak menjalankan build penuh atau menambah suite pengujian. Autentikasi/session asli, registrasi, reset password backend, OAuth, serta dokumen legal menunggu implementasi berikutnya.
+
+## 2026-11-28 — Registration: account, agreement, dan health check
+
+Status: alur `/create-account` → `/clinic-agreement` → `/health-check` → Home selesai.
+
+### Referensi dan struktur
+
+- Referensi SVG pengguna 0.2 Create account, 0.3 Clinic agreement, dan 0.4 Health check disalin ke `.doc/figma/0-2-create-account.svg`, `0-3-clinic-agreement.svg`, dan `0-4-health-check.svg`. Tanpa Figma MCP.
+- Memperluas module auth dengan data registration, provider draft lokal, shell/stepper, tiga screen, dan kontrol health check reusable. Route tetap tipis dalam group `(auth)`.
+- `AuthPageFrame` dipakai bersama oleh login/reset dan registration untuk background, bantuan, footer, serta dialog legal preview. Token, Tailwind, Input/Textarea/Button, logo, dan ikon existing dipakai ulang.
+- Create an account pada login sekarang menuju tahap registrasi.
+
+### Perilaku
+
+- Create account memuat nama, tanggal lahir, mobile, email, dan password. Indikator password mengikuti tiga syarat SVG: minimal 8 karakter, satu angka, dan satu simbol. Validasi browser menahan form tidak valid; password hanya state lokal dan dikosongkan sebelum lanjut.
+- Clinic agreement menampilkan empat ringkasan dan tiga paragraf lengkap yang tersedia di SVG, termasuk paragraf privasi di dalam area scroll. Copy legal berasal dari referensi, bukan perjanjian baru yang dibuat sendiri.
+- Dua checkbox wajib dimulai tidak tercentang agar pengguna memilih sendiri. Agree and continue membutuhkan keduanya serta nama penanda tangan minimal tiga karakter. Reminder opt-in tetap opsional. Tanda tangan visual mengikuti input; tanggal 2 October 2026 adalah fixture desain.
+- Download PDF memakai dialog cetak browser/Save as PDF untuk preview agreement; area full agreement dibuka seluruhnya saat print.
+- Health check memuat 11 pertanyaan dalam empat kelompok: General health, Medical conditions, Lifestyle, dan Your teeth and gums. Pilihan, bantuan, dan detail kondisional mengikuti SVG.
+- Snapshot awal 7/11 terjawab sesuai referensi. Progress, hitungan per bagian, dan sisa pertanyaan mengikuti pilihan. No known allergies/None of these eksklusif terhadap pilihan lain. Jawaban Yes/No bisa dibatalkan kembali; pertanyaan dapat dilewati sesuai petunjuk desain.
+- Finish and go to my portal menuju Home, termasuk ketika pengguna melewati pertanyaan. Back mempertahankan draft antarhalaman dalam flow auth. Save and exit menuju login; draft hanya bertahan selama layout auth aktif, tanpa klaim penyimpanan server.
+- Sesuai revisi pengguna, aside kanan pada Clinic agreement dan Health check sticky di desktop (`top: 24px`), dengan tinggi maksimum viewport dan scroll internal bila diperlukan; mobile kembali ke layout satu kolom.
+- Frame memakai `overflow-clip` agar dekorasi terpotong tanpa membuat scrolling ancestor yang menghalangi sticky.
+
+### Validasi dan batasan
+
+- Lint module auth dan route auth lulus. Password tanpa simbol tertahan, persetujuan wajib menahan CTA, alur tiga tahap menuju Home berjalan tanpa error console/JavaScript.
+- Progress awal 7 menjadi 11 setelah menjawab empat pertanyaan tersisa; pemilihan No known allergies menghapus Penicillin sesuai aturan eksklusif.
+- Aside kedua halaman diukur tetap pada posisi 24px setelah scroll 500px. Desktop dibandingkan dengan SVG; ketiga halaman pada viewport mobile 390×844 memiliki lebar dokumen 390px tanpa overflow horizontal.
+- Ini tetap preview frontend: tidak membuat akun, menyimpan consent/tanda tangan ke klinik, mengubah Health profile portal, mengirim data kesehatan, atau membuat session. Tidak ada localStorage/database. Refresh mengembalikan fixture; draft hilang ketika keluar dari layout auth menuju portal. Login/Google/backend authentication tetap mengikuti batasan sebelumnya.
+- Registrasi menggunakan fixture pasien dan contoh jawaban dari desain. Dokumen agreement, opt-in, dan tanggal belum menjadi dokumen hukum yang ditandatangani atau preferensi akun sungguhan.
+- Tidak menjalankan build penuh atau menambah suite pengujian. Penyimpanan draft persisten, akun asli, verifikasi email, consent backend, serta sinkronisasi profil menunggu integrasi berikutnya.
+
+## 2026-11-28 — Header registration sticky
+
+- Header atas registration (logo, Preview draft/Save and exit, serta stepper) sekarang sticky di atas viewport dengan background dan z-index agar konten tidak menimpa navigasi.
+- Berlaku untuk Create account, Clinic agreement, dan Health check melalui shell reusable. Header login/reset tidak berubah.
+- Offset sticky aside kanan disesuaikan menjadi 192px di desktop, di bawah header setinggi 169px; tinggi maksimum tetap mengikuti viewport. Anchor section Health check mendapat scroll margin yang sama agar judul tidak tertutup header.
+- Lint file terkait lulus. Pada Clinic agreement dan Health check setelah scroll 600px, header tetap di posisi 0 dan aside di 192px. Mobile 390×844: header tetap di atas dan lebar dokumen 390px tanpa overflow.
+- Tidak menjalankan build penuh atau menambah pengujian baru.
+
+## 2026-11-28 — Header registration transparan
+
+- Menghapus border bawah, background, dan backdrop blur dari header registration sesuai revisi screenshot pengguna.
+- Header tetap sticky; grafis lingkaran background dari AuthPageFrame terlihat utuh dari atas, tanpa tertutup bidang header.
+- Perubahan terbatas pada kelas presentasi shell bersama; offset aside dan perilaku navigasi tidak berubah. Tidak menjalankan build atau pengujian tambahan untuk revisi visual kecil ini.
+
+## 2026-11-28 — Background auth tetap dan header menyatu
+
+- Grafis lingkaran auth dipindahkan ke dua background SVG dengan posisi tetap terhadap viewport (`background-attachment: fixed`), sehingga tidak ikut bergeser saat halaman di-scroll.
+- Header registrasi memakai warna dasar dan background yang sama, dengan ukuran/koordinat viewport identik. Konten form tertutup saat melewati header, sementara grafis tetap menyambung dari bagian atas tanpa border bawah atau blur.
+- Style background dipakai bersama melalui `auth-background-style.ts`; sticky header dan offset aside tetap dipertahankan.
+- Lint file terkait lulus. Tampilan sebelum/sesudah scroll diperiksa; header tetap pada posisi 0, border bawah 0px, dan kedua background tetap fixed. Tidak menjalankan build penuh.
+
+## 2026-11-28 — Modal Notifications
+
+- Referensi pengguna `/Users/macbook/Downloads/1.2 Notifications.svg` disalin ke `.doc/figma/1-2-notifications.svg`. Empat ikon notifikasi diekstrak ke `public/notifications`; tanpa Figma MCP.
+- Tombol lonceng pada Home membuka modal sesuai SVG: lebar desktop 420px, dekat tombol lonceng, backdrop redup, dua notifikasi unread, dan footer Reminder settings. Komponen dipasang pada PortalShell sehingga juga tersedia konsisten di halaman portal lain.
+- Data dipisahkan ke `modules/portal/data/notifications-data.ts`; UI menggunakan token/Tailwind dan ikon shared. Modal native dialog mendukung focus trap, Escape, klik backdrop, dan pengembalian fokus ke lonceng.
+- Mark all as read menghapus status unread dan menonaktifkan tombol setelah semua terbaca. Klik notifikasi menuju appointment, Health profile, visit summary, atau rincian biaya pada visit summary. Reminder settings menuju `/settings#reminders`.
+- Anchor `visit-summary-cost` ditambahkan pada card biaya agar notifikasi Receipt ready menuju bagian terkait.
+- Status baca hanya state lokal selama PortalShell aktif; data/timestamp tetap fixture. Tidak terhubung dengan backend notifikasi atau sinkronisasi status baca lintas halaman/perangkat.
+- Lint terarah lulus. Desktop terukur 420×380px pada posisi sekitar x872/y64, sesuai referensi. Mobile 390px: modal selebar 358px dengan margin 16px dan konten tidak keluar viewport.
+- Mark all as read, Escape, fokus kembali ke lonceng, klik luar, dan navigasi appointment diperiksa tanpa error console/JavaScript. Tidak menjalankan build penuh atau menambah suite pengujian.
+
+## 2026-11-28 — Sticky summary pada review booking
+
+- Panel kanan Your visit, informasi batas pembatalan, dan catatan preview pada tahap Review booking kini sticky ketika layout dua kolom aktif (`xl`).
+- Offset 100px menjaga jarak dari header portal 72px. Tinggi panel dibatasi viewport dengan scroll internal agar Confirm booking tetap terjangkau pada layar pendek. Mobile tetap mengikuti alur satu kolom.
+- Lint file terkait lulus. Render tahap Review booking diperiksa pada desktop: posisi sticky, top 100px, dan overflow internal auto. Tidak menjalankan build penuh.
+
+## 2026-11-28 — Animasi sukses booking
+
+- Indikator sukses pada konfirmasi booking sekarang memakai `BookingSuccessMark`: halo muncul dan mengembang halus, lingkaran memantul ringan, lalu tanda centang tergambar bertahap.
+- Animasi berjalan sekali saat komponen muncul, selesai dalam sekitar 800ms. Ukuran, warna token, dan bentuk path centang asli dipertahankan; layout tetap Tailwind.
+- Motion CSS disimpan bersama komponen dengan nama selector/keyframe khusus booking. Tidak menambah dependency. CSS biasa dipakai agar kompatibel dengan loader CSS Tailwind proyek.
+- `prefers-reduced-motion: reduce` menonaktifkan seluruh animasi dan langsung menampilkan tanda sukses utuh.
+- Lint komponen lulus. Render konfirmasi diperiksa: animation name `booking-check-draw` pada mode normal dan `none` pada reduced motion. Tidak menjalankan build penuh.
+
+## 2026-11-28 — Fix instant navigation pada detail appointment
+
+- Menambahkan `loading.tsx` pada segment `/my-appointments/[appointment-id]` agar Next.js otomatis membungkus page yang mengakses `params` dengan Suspense boundary. Tidak menonaktifkan instant navigation atau menghapus generateStaticParams.
+- Reschedule mempunyai loading boundary sendiri karena page turunannya memakai pola akses params yang sama.
+- Loading screen reusable berada di module appointments, mempertahankan PortalShell dan menampilkan skeleton serta status aksesibel. Animasi skeleton menghormati reduced motion; route files tetap tipis.
+- Mengikuti dokumentasi lokal Next.js 16.4.6 untuk loading.js dan instant navigation.
+- Lint terarah lulus. Direct load URL yang dilaporkan, navigasi My appointments → detail cleaning, serta detail → reschedule diperiksa tanpa error console/JavaScript. Tidak menjalankan build penuh.
