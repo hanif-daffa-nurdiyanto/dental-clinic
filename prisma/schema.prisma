@@ -14,16 +14,17 @@ enum OnboardingStatus {
 }
 
 model User {
-  id            String    @id
-  name          String
-  email         String    @unique
-  emailVerified Boolean   @default(false)
-  image         String?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @default(now()) @updatedAt
-  sessions      Session[]
-  accounts      Account[]
-  patient       Patient?
+  id                String             @id
+  name              String
+  email             String             @unique
+  emailVerified     Boolean            @default(false)
+  image             String?
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @default(now()) @updatedAt
+  sessions          Session[]
+  accounts          Account[]
+  patient           Patient?
+  appointmentEvents AppointmentEvent[]
 
   @@map("user")
 }
@@ -79,14 +80,19 @@ model Verification {
 }
 
 model Clinic {
-  id        String    @id @default(cuid())
-  slug      String    @unique
-  name      String
-  timezone  String    @default("Asia/Manila")
-  isActive  Boolean   @default(true)
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
-  patients  Patient[]
+  id                        String              @id @default(cuid())
+  slug                      String              @unique
+  name                      String
+  timezone                  String              @default("Asia/Manila")
+  isActive                  Boolean             @default(true)
+  createdAt                 DateTime            @default(now())
+  updatedAt                 DateTime            @updatedAt
+  patients                  Patient[]
+  dentists                  Dentist[]
+  services                  Service[]
+  appointments              Appointment[]
+  scheduleExceptions        ScheduleException[]
+  cancellationNoticeMinutes Int                 @default(1440)
 
   @@map("clinic")
 }
@@ -98,7 +104,7 @@ model Patient {
   patientNumber    String
   firstName        String
   lastName         String
-  dateOfBirth      DateTime?         @db.Date
+  dateOfBirth      DateTime?        @db.Date
   mobile           String?
   onboardingStatus OnboardingStatus @default(ACCOUNT_CREATED)
   isActive         Boolean          @default(true)
@@ -107,7 +113,203 @@ model Patient {
   user             User             @relation(fields: [userId], references: [id], onDelete: Restrict)
   clinic           Clinic           @relation(fields: [clinicId], references: [id], onDelete: Restrict)
 
+  appointments Appointment[]
+
+  @@unique([id, clinicId])
   @@unique([clinicId, patientNumber])
   @@index([clinicId])
   @@map("patient")
+}
+
+enum PriceType {
+  FIXED
+  FROM
+  FREE
+  QUOTE
+}
+
+enum AppointmentStatus {
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
+enum AppointmentEventType {
+  CREATED
+  RESCHEDULED
+  CANCELLED
+  COMPLETED
+  NO_SHOW
+}
+
+enum ScheduleExceptionType {
+  BLOCKED
+  AVAILABLE
+}
+
+model Dentist {
+  id                 String              @id @default(cuid())
+  clinicId           String
+  slug               String
+  name               String
+  imageUrl           String?
+  isActive           Boolean             @default(true)
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  clinic             Clinic              @relation(fields: [clinicId], references: [id], onDelete: Restrict)
+  services           DentistService[]
+  availabilityRules  AvailabilityRule[]
+  scheduleExceptions ScheduleException[]
+  appointments       Appointment[]
+
+  @@unique([id, clinicId])
+  @@unique([clinicId, slug])
+  @@index([clinicId, isActive])
+  @@map("dentist")
+}
+
+model Service {
+  id                  String           @id @default(cuid())
+  clinicId            String
+  slug                String
+  name                String
+  description         String?
+  iconKey             String?
+  durationMinutes     Int
+  bufferBeforeMinutes Int              @default(0)
+  bufferAfterMinutes  Int              @default(0)
+  priceType           PriceType        @default(FIXED)
+  priceMinor          Int?
+  currency            String           @default("PHP") @db.VarChar(3)
+  isActive            Boolean          @default(true)
+  createdAt           DateTime         @default(now())
+  updatedAt           DateTime         @updatedAt
+  clinic              Clinic           @relation(fields: [clinicId], references: [id], onDelete: Restrict)
+  dentists            DentistService[]
+  appointments        Appointment[]
+
+  @@unique([id, clinicId])
+  @@unique([clinicId, slug])
+  @@index([clinicId, isActive])
+  @@map("service")
+}
+
+model DentistService {
+  clinicId     String
+  dentistId    String
+  serviceId    String
+  createdAt    DateTime      @default(now())
+  dentist      Dentist       @relation(fields: [dentistId, clinicId], references: [id, clinicId], onDelete: Restrict)
+  service      Service       @relation(fields: [serviceId, clinicId], references: [id, clinicId], onDelete: Restrict)
+  appointments Appointment[]
+
+  @@id([clinicId, dentistId, serviceId])
+  @@index([serviceId, clinicId])
+  @@map("dentist_service")
+}
+
+model AvailabilityRule {
+  id                  String   @id @default(cuid())
+  clinicId            String
+  dentistId           String
+  dayOfWeek           Int
+  startMinute         Int
+  endMinute           Int
+  slotIntervalMinutes Int      @default(30)
+  isActive            Boolean  @default(true)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+  dentist             Dentist  @relation(fields: [dentistId, clinicId], references: [id, clinicId], onDelete: Restrict)
+
+  @@unique([clinicId, dentistId, dayOfWeek, startMinute, endMinute])
+  @@index([clinicId, dentistId, dayOfWeek, isActive])
+  @@map("availability_rule")
+}
+
+model ScheduleException {
+  id        String                @id @default(cuid())
+  clinicId  String
+  dentistId String?
+  type      ScheduleExceptionType @default(BLOCKED)
+  startsAt  DateTime              @db.Timestamptz(3)
+  endsAt    DateTime              @db.Timestamptz(3)
+  reason    String?               @db.VarChar(1000)
+  createdAt DateTime              @default(now())
+  updatedAt DateTime              @updatedAt
+  clinic    Clinic                @relation(fields: [clinicId], references: [id], onDelete: Restrict)
+  dentist   Dentist?              @relation(fields: [dentistId, clinicId], references: [id, clinicId], onDelete: Restrict)
+
+  @@index([clinicId, startsAt, endsAt])
+  @@index([dentistId, startsAt, endsAt])
+  @@map("schedule_exception")
+}
+
+model Appointment {
+  id                  String             @id @default(cuid())
+  clinicId            String
+  patientId           String
+  dentistId           String
+  serviceId           String
+  reference           String             @unique
+  idempotencyKey      String             @db.VarChar(128)
+  requestHash         String             @db.VarChar(64)
+  version             Int                @default(1)
+  status              AppointmentStatus  @default(CONFIRMED)
+  anyAvailableDentist Boolean            @default(false)
+  startsAt            DateTime           @db.Timestamptz(3)
+  endsAt              DateTime           @db.Timestamptz(3)
+  blockedStartsAt     DateTime           @db.Timestamptz(3)
+  blockedEndsAt       DateTime           @db.Timestamptz(3)
+  durationMinutes     Int
+  bufferBeforeMinutes Int                @default(0)
+  bufferAfterMinutes  Int                @default(0)
+  serviceName         String
+  priceType           PriceType
+  estimatedCostMinor  Int?
+  currency            String             @default("PHP") @db.VarChar(3)
+  notes               String?            @db.VarChar(2000)
+  emailReminder       Boolean            @default(true)
+  smsReminder         Boolean            @default(true)
+  cancelledAt         DateTime?          @db.Timestamptz(3)
+  cancellationReason  String?            @db.VarChar(1000)
+  completedAt         DateTime?          @db.Timestamptz(3)
+  noShowAt            DateTime?          @db.Timestamptz(3)
+  createdAt           DateTime           @default(now())
+  updatedAt           DateTime           @updatedAt
+  clinic              Clinic             @relation(fields: [clinicId], references: [id], onDelete: Restrict)
+  patient             Patient            @relation(fields: [patientId, clinicId], references: [id, clinicId], onDelete: Restrict)
+  dentist             Dentist            @relation(fields: [dentistId, clinicId], references: [id, clinicId], onDelete: Restrict)
+  service             Service            @relation(fields: [serviceId, clinicId], references: [id, clinicId], onDelete: Restrict)
+  eligibility         DentistService     @relation(fields: [clinicId, dentistId, serviceId], references: [clinicId, dentistId, serviceId], onDelete: Restrict)
+  events              AppointmentEvent[]
+
+  @@unique([id, clinicId])
+  @@unique([patientId, idempotencyKey])
+  @@index([clinicId, status, startsAt])
+  @@index([patientId, startsAt])
+  @@index([dentistId, startsAt, endsAt])
+  @@map("appointment")
+}
+
+model AppointmentEvent {
+  id            String               @id @default(cuid())
+  clinicId      String
+  appointmentId String
+  actorUserId   String?
+  version       Int
+  type          AppointmentEventType
+  fromStatus    AppointmentStatus?
+  toStatus      AppointmentStatus
+  previousData  Json?
+  nextData      Json?
+  reason        String?              @db.VarChar(1000)
+  createdAt     DateTime             @default(now()) @db.Timestamptz(3)
+  appointment   Appointment          @relation(fields: [appointmentId, clinicId], references: [id, clinicId], onDelete: Restrict)
+  actor         User?                @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@unique([appointmentId, version])
+  @@index([clinicId, createdAt])
+  @@index([actorUserId])
+  @@map("appointment_event")
 }

@@ -116,14 +116,14 @@ Dependensi: M02.
 - [x] Buat query `/api/me` untuk membuktikan integrasi; gunakan Suspense/loading yang sesuai.
 - [x] Selesai bila data `/me` tercache dalam sesi dan cache terhapus saat session diganti/logout.
 
-### [ ] M04 — Schema scheduling
+### [x] M04 — Schema scheduling
 
 Dependensi: M02.
 
-- [ ] Tambahkan Dentist, Service, aturan ketersediaan, pengecualian jadwal, Appointment, dan AppointmentEvent.
-- [ ] Definisikan durasi, buffer bila diperlukan, lifecycle appointment, idempotency key, serta constraint/index untuk penjadwalan.
-- [ ] Rancang pencegahan overlap interval per dokter di database, termasuk transaksi untuk layanan berdurasi berbeda.
-- [ ] Selesai bila migration valid dan model mendukung availability, cancel, serta reschedule tanpa duplikasi resource.
+- [x] Tambahkan Dentist, Service, aturan ketersediaan, pengecualian jadwal, Appointment, dan AppointmentEvent.
+- [x] Definisikan durasi, buffer bila diperlukan, lifecycle appointment, idempotency key, serta constraint/index untuk penjadwalan.
+- [x] Rancang pencegahan overlap interval per dokter di database, termasuk transaksi untuk layanan berdurasi berbeda.
+- [x] Selesai bila migration valid dan model mendukung availability, cancel, serta reschedule tanpa duplikasi resource.
 
 ### [ ] M05 — Schema onboarding dan kesehatan
 

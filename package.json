@@ -14,7 +14,8 @@
     "test:config": "node --import tsx --test scripts/environment.test.ts",
     "db:migrate": "prisma migrate deploy",
     "test:auth": "node --conditions=react-server --import tsx scripts/check-auth.ts",
-    "test:query": "node --import tsx --test scripts/query.test.ts"
+    "test:query": "node --import tsx --test scripts/query.test.ts",
+    "test:scheduling": "node --conditions=react-server --import tsx scripts/check-scheduling.ts"
   },
   "dependencies": {
     "@better-auth/prisma-adapter": "1.7.28",

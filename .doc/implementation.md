@@ -636,3 +636,15 @@ Status: alur `/create-account` → `/clinic-agreement` → `/health-check` → H
 - HTTP aktual `/api/me` anonim: 401 UNAUTHENTICATED dengan private/no-store. Browser dengan akun sintetis: satu fetch `/me`, navigasi Home → My appointments tidak menambah fetch, logout mencabut session sehingga `/me` menjadi 401; tanpa page error. Akun browser-check dihapus setelah selesai.
 - Lint dan typecheck file terkait lulus. Tidak menjalankan build penuh atau migration/seed baru. Dokumentasi tersedia di `.doc/query-api.md`; checklist M03 selesai, M04 belum dikerjakan.
 - Saran commit: `feat(query): add session-scoped caching and me API`.
+
+## 2026-11-28 — M04 selesai: schema scheduling
+
+- Menambahkan Dentist, Service, DentistService eligibility, AvailabilityRule, ScheduleException, Appointment, dan AppointmentEvent. Composite FK memastikan resource appointment berasal dari klinik sama; patient/idempotency key dan reference unik.
+- Snapshot appointment mencakup durasi, buffer, nama layanan, price type, estimasi integer minor units/currency, dan interval UTC. Any available dentist tetap membutuhkan alokasi dokter nyata saat disimpan. Clinic mempunyai cancellation notice default 24 jam sesuai desain.
+- Menetapkan enum status/event, version untuk optimistic concurrency, timestamp status, dan event sebelum/sesudah; kontrak transaksi create/cancel/reschedule didokumentasikan untuk milestone service berikutnya.
+- Migration `20261128020000_scheduling` ditinjau tanpa operasi drop/delete/reset dan diterapkan dengan guard target development. Extension btree_gist, exclusion interval setengah terbuka per dokter, dan CHECK pricing/durasi/buffer/status/availability/event dipasang dalam transaksi SQL.
+- Integration check `test:scheduling` lulus: durasi berbeda, overlap, buffer, boundary berurutan, dokter berbeda, cancel melepas slot, key duplikat, satu pemenang pada concurrent booking, serta reschedule gagal yang mempertahankan jadwal dan event lama. Reschedule valid menyimpan keduanya.
+- Pemeriksaan tambahan lulus untuk cross-clinic FK, eligibility, snapshot/status/harga invalid, weekday, dan exception. Seluruh record uji sementara dibersihkan; tidak membuat seed showcase atau mengubah UI booking.
+- Prisma format/validate/generate, lint dan typecheck script terkait lulus. Tidak menjalankan build penuh. Dokumentasi `.doc/scheduling-schema.md` menjelaskan jaminan DB dan batas tanggung jawab service M14–M18.
+- M04 dicentang selesai di plan; M05 belum dikerjakan.
+- Saran commit: `feat(scheduling): add booking schema and database overlap protection`.
