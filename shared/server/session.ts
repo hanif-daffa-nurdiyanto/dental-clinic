@@ -25,4 +25,10 @@ const requirePatient = async (requestHeaders?: Headers) => {
   return { userId: session.user.id, sessionId: session.session.id, workspaceId, patientId: patient.id, clinicId: patient.clinicId, timezone: patient.clinic.timezone, onboardingStatus: patient.onboardingStatus };
 };
 
-export { requireSession, requirePatient, AuthorizationError };
+const requirePortalPatient = async (requestHeaders?: Headers) => {
+  const patient = await requirePatient(requestHeaders);
+  if (patient.onboardingStatus !== "COMPLETED") throw new AuthorizationError(403, "ONBOARDING_REQUIRED");
+  return patient;
+};
+
+export { requireSession, requirePatient, requirePortalPatient, AuthorizationError };

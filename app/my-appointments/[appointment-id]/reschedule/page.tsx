@@ -1,3 +1,4 @@
+import { PortalPage } from "@/modules/auth/server-ui";
 import { notFound } from "next/navigation";
 import { appointments, visitDetails } from "@/modules/appointments";
 import { RescheduleScreen } from "@/modules/booking";
@@ -10,7 +11,7 @@ const ReschedulePage = async ({ params }: { params: Promise<{ "appointment-id": 
   const details = visitDetails[appointmentId];
   if (!appointment || appointment.status !== "upcoming" || !details) notFound();
 
-  return <RescheduleScreen appointment={{ id: appointment.id, title: appointment.title, serviceId: details.serviceId, date: appointment.date, time: details.startTime }} />;
+  return <PortalPage path={`/my-appointments/${appointmentId}/reschedule`}><RescheduleScreen appointment={{ id: appointment.id, title: appointment.title, serviceId: details.serviceId, date: appointment.date, time: details.startTime }} /></PortalPage>;
 };
 
 export { generateStaticParams };

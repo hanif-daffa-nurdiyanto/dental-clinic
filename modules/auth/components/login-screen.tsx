@@ -12,8 +12,12 @@ import { authClient } from "../auth-client";
 import { Button, Input } from "@/shared/ui";
 import { AuthShell } from "./auth-shell";
 import { AuthIcon } from "./auth-icon";
+import { z } from "zod";
+import { ApiError } from "@/shared/api/contracts";
+import { LogoutButton } from "./logout-button";
 
-const LoginScreen = () => {
+const destinationSchema = z.object({ path: z.string() });
+const LoginScreen = ({ returnTo = "/" }: { returnTo?: string }) => {
   const router = useRouter();
   const [visible, setVisible] = useState(false);
   const [notice, setNotice] = useState("");
@@ -24,6 +28,11 @@ const LoginScreen = () => {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const credentials = demo.entry && !demo.entry.active ? demo.entry.credentials : null;
+  const continueSession = async () => {
+    const { path } = await fetchApi(`/api/auth/destination?returnTo=${encodeURIComponent(returnTo)}`, { schema: destinationSchema });
+    refreshWorkspace();
+    router.replace(path); router.refresh();
+  };
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (busy) return;
@@ -34,9 +43,11 @@ const LoginScreen = () => {
       const result = await authClient.signIn.email({ email: String(fields.get("email")), password: String(fields.get("password")), rememberMe: fields.get("remember") === "on" });
       if (result.error) { setError("Email or password is incorrect. Please try again."); return; }
       if (demo.enabled) await fetchApi("/api/demo/activate", { method: "POST", body: { kind: "login" }, schema: demoWorkspaceSchema });
-      refreshWorkspace();
-      router.replace("/"); router.refresh();
-    } catch { setError("Could not finish logging in. Please try again."); }
+      await continueSession();
+    } catch (failure) {
+      if (failure instanceof ApiError && failure.status === 403) { router.replace("/access-unavailable"); return; }
+      setError("Could not finish logging in. Please try again.");
+    }
     finally { setBusy(false); }
   };
 
@@ -44,7 +55,7 @@ const LoginScreen = () => {
     <AuthShell login>
       <div className="text-center"><h1 className="font-editorial text-[36px] leading-[44px] tracking-[-0.02em]">Welcome back</h1><p className="mt-2 text-body-l text-secondary">Log in to book visits and see your dental record.</p></div>
       {demo.enabled && <p aria-live="polite" className="mt-4 rounded-control bg-brand-subtle p-3 text-caption text-brand-foreground">{demo.loading ? "Preparing your private demo…" : demo.entry?.active ? "You already have an active session. Continue to the portal below." : "Demo credentials are filled in for you. Click Log in to explore your private sample data. No messages are sent by demo entry."}</p>}
-      {demo.entry?.active && <Button className="mt-4 w-full" onClick={() => router.replace("/")}>Continue to portal</Button>}
+      {demo.entry?.active && <div className="mt-4 space-y-3"><Button disabled={busy} className="w-full" onClick={() => { setBusy(true); void continueSession().catch(() => router.replace("/access-unavailable")).finally(() => setBusy(false)); }}>Continue to portal</Button><LogoutButton className="text-brand-foreground hover:underline">Log out of current account</LogoutButton></div>}
       {(error || demo.error) && <p role="alert" className="mt-3 text-body-s text-danger-foreground">{error || demo.error}</p>}
       <form key={credentials?.email ?? "normal"} className="mt-6" onSubmit={(event) => { void submit(event); }}>
         <div className="relative"><Input label="Email address" type="email" name="email" autoComplete={credentials ? "off" : "username"} required defaultValue={credentials?.email ?? ""} className="pl-10.5" /><span className="pointer-events-none absolute bottom-3.5 left-3.5"><AuthIcon name="email" /></span></div>

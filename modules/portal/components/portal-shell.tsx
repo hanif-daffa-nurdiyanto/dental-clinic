@@ -6,6 +6,7 @@ import { PortalIcon } from "@/shared/ui/portal-icon";
 import { PortalActionsProvider, PortalAction, PortalButton } from "./portal-actions";
 import { PortalSidebar } from "./portal-sidebar";
 import { NotificationsMenu } from "./notifications-menu";
+import { usePortalIdentity } from "@/modules/auth/components/portal-session-provider";
 
 type PortalShellProps = {
   children: ReactNode;
@@ -17,6 +18,9 @@ type PortalShellProps = {
 
 const PortalShell = ({ children, active = "home", title = "Home", subtitle = "Friday, 2 October 2026", showBookingAction = active !== "booking" }: PortalShellProps) => {
   const menu = useRef<HTMLDialogElement>(null);
+  const identity = usePortalIdentity();
+  const name = identity?.patient ? `${identity.patient.firstName} ${identity.patient.lastName}` : identity?.user.name ?? "Patient";
+  const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
 
   return (
     <PortalActionsProvider>
@@ -33,7 +37,7 @@ const PortalShell = ({ children, active = "home", title = "Home", subtitle = "Fr
           {showBookingAction && <div className="hidden sm:block"><PortalButton action="booking"><PortalIcon name="plus" />Book appointment</PortalButton></div>}
           <NotificationsMenu />
           <div className="hidden h-7 w-px bg-line sm:block" />
-          <PortalAction action="profile" className="flex shrink-0 items-center gap-2.5 text-left" aria-label="Andrea Reyes, patient profile"><Avatar /><span className="hidden sm:block"><span className="block font-medium">Andrea Reyes</span><span className="block text-caption text-tertiary">Patient · TT-20418</span></span><span className="hidden sm:block"><PortalIcon name="chevron-down" /></span></PortalAction>
+          <PortalAction action="profile" className="flex shrink-0 items-center gap-2.5 text-left" aria-label={`${name}, patient profile`}><Avatar initials={initials} /><span className="hidden sm:block"><span className="block font-medium">{name}</span><span className="block text-caption text-tertiary">Patient{identity?.patient && ` · ${identity.patient.patientNumber}`}</span></span><span className="hidden sm:block"><PortalIcon name="chevron-down" /></span></PortalAction>
         </header>
         {children}
       </div>

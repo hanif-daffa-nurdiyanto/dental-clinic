@@ -163,14 +163,14 @@ Dependensi: M07.
 
 ## Milestone auth dan onboarding
 
-### [ ] M09 — Login, logout, dan proteksi portal
+### [x] M09 — Login, logout, dan proteksi portal
 
 Dependensi: M02–M03, M08.
 
-- [ ] Ganti submit login sementara dengan sign-in sesungguhnya dan error kredensial yang jelas.
-- [ ] Hubungkan Keep me logged in, logout sidebar/Settings, `/me`, dan identitas pada shell.
-- [ ] Lindungi route/API pasien; session/headers pada server memakai boundary yang sesuai instant navigation.
-- [ ] Selesai bila login invalid ditolak, login valid menuju tujuan yang benar, dan logout membersihkan cache serta memutus akses privat.
+- [x] Ganti submit login sementara dengan sign-in sesungguhnya dan error kredensial yang jelas.
+- [x] Hubungkan Keep me logged in, logout sidebar/Settings, `/me`, dan identitas pada shell.
+- [x] Lindungi route/API pasien; session/headers pada server memakai boundary yang sesuai instant navigation.
+- [x] Selesai bila login invalid ditolak, login valid menuju tujuan yang benar, dan logout membersihkan cache serta memutus akses privat.
 
 ### [ ] M10 — Create account dan draft onboarding
 

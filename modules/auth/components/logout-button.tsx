@@ -12,6 +12,7 @@ const LogoutButton = ({ children, className = "", onLoggedOut }: { children: Rea
   const [pending, setPending] = useState(false);
   const [failed, setFailed] = useState(false);
   const signOut = async () => {
+    if (pending) return;
     setPending(true);
     setFailed(false);
     try {
