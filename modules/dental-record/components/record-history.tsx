@@ -19,7 +19,7 @@ const TreatmentTable = ({
   onView: RecordHistoryProps["onView"];
 }) => (
   <div className="relative overflow-x-auto">
-    <table className="w-full min-w-[750px] text-left print:min-w-0">
+    <table className="w-full min-w-187.5 text-left print:min-w-0">
       <caption className="sr-only">Available treatment history</caption>
       <thead className="border-b border-line text-caption text-tertiary">
         <tr>

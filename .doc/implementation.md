@@ -584,3 +584,41 @@ Status: alur `/create-account` → `/clinic-agreement` → `/health-check` → H
 - Loading screen reusable berada di module appointments, mempertahankan PortalShell dan menampilkan skeleton serta status aksesibel. Animasi skeleton menghormati reduced motion; route files tetap tipis.
 - Mengikuti dokumentasi lokal Next.js 16.4.6 untuk loading.js dan instant navigation.
 - Lint terarah lulus. Direct load URL yang dilaporkan, navigasi My appointments → detail cleaning, serta detail → reschedule diperiksa tanpa error console/JavaScript. Tidak menjalankan build penuh.
+
+## 2026-11-28 — Rencana implementasi aplikasi berfungsi
+
+- Menulis `.doc/plan.md` berdasarkan UI/modul yang sudah tersedia dan inventaris nama env. Hanya nama variabel/protokol PostgreSQL yang diperiksa; tidak mencetak nilai rahasia atau menghubungi database.
+- Rencana berisi 34 milestone terurut dengan checklist, dependensi, scope satu alur per prompt Sol 6 medium, dan kriteria selesai. Semua milestone tetap belum dicentang karena belum diimplementasikan.
+- Mencakup PostgreSQL/Prisma, Better Auth, TanStack Query/cache isolation/invalidation, seeder idempotent, Pexels asset seed opsional, serta MODE_DEMO dengan prefill dan workspace terisolasi.
+- Alur auth/onboarding, booking transaksional, rekam medis, health/settings, notifikasi, dokumen, serta prasyarat email/SMS/OAuth/storage dipetakan ke milestone terpisah. Dashboard admin/dokter dan payment gateway dinyatakan di luar lingkup portal pasien.
+- Dokumentasi resmi TanStack Query, Better Auth, dan Pexels diperiksa untuk acuan rencana. Tidak menginstal dependency, mengubah runtime, menjalankan migration/seeder, atau melakukan build/test aplikasi pada tugas dokumentasi ini.
+
+## 2026-11-28 — M01 selesai: env dan akses database
+
+- M01 ditandai selesai di `.doc/plan.md`; M02 dan milestone berikutnya belum dikerjakan.
+- Menambahkan parser Zod untuk DATABASE_URL/DIRECT_URL PostgreSQL, pool, klasifikasi target, flag maintenance/demo, app/auth URL, auth secret opsional, dan Pexels key opsional. Boolean menerima true/false tanpa membedakan kapitalisasi; format lain ditolak. Error hanya menyebut field, tanpa nilai input.
+- `.env.example` berisi placeholder, dibolehkan oleh gitignore. File `.env.local` pengguna tidak diubah. Kontrak auth secret disiapkan dan akan diwajibkan saat auth di M02.
+- Prisma client, CLI, dan adapter-pg dipin tepat pada 7.10.1; ditambahkan pg, server-only, Zod, @next/env, tsx, dan tipe pg. Next.js tidak di-upgrade. Prisma 8 release candidate tidak dipakai.
+- Schema M01 hanya generator/datasource tanpa model domain. Prisma Client berhasil digenerate ke folder ignored `shared/generated/prisma`. Client aplikasi server-only memakai singleton development, pool default 5, serta timeout koneksi/statement terbatas.
+- Script `env:check`, `db:generate`, `db:validate`, `db:check`, dan `test:config` tersedia. CLI memuat env memakai @next/env, mengikuti konvensi Next.js.
+- `db:check` berhasil ke DB existing melalui transaksi READ ONLY (SELECT 1 dan hitung tabel publik); hasil 0 tabel publik. Tidak menjalankan migration, schema write, seeder, atau request Pexels.
+- Guard maintenance menolak target unclassified/production, opt-in yang belum aktif, serta mismatch nama database pada koneksi aplikasi/direct. Prisma config menerapkannya pada command tulis CLI. Default target tetap unclassified dan maintenance disabled; klasifikasi untuk migration M02 harus diverifikasi dahulu.
+- Dokumentasi setup, batasan guard, perintah aman, dan prasyarat berikutnya tersedia di `.doc/database-setup.md`, ditautkan dari README.
+- Validasi: env existing valid; prisma generate/validate lulus; koneksi read-only berhasil; lima pengujian env/redaction/maintenance lulus; lint dan typecheck file M01 lulus. Import Prisma config dengan simulasi argumen migrate dev menolak target default tanpa menjalankan command database.
+- Tidak melakukan build penuh atau perubahan fitur/UI. Perubahan pengguna yang sudah ada di record-history.tsx tidak disentuh.
+
+## 2026-11-28 — M02 selesai: schema identity dan autentikasi
+
+- Menyelesaikan M02 saja; checklist `.doc/plan.md` diperbarui. M03/TanStack Query dan integrasi UI login M09 belum dikerjakan.
+- Menambahkan Better Auth dan Prisma adapter versi 1.7.28 yang dipin. Model User/Session/Account/Verification mengikuti core schema library; Clinic/Patient terpisah dengan FK, unique/index, status aktif dan onboarding.
+- Database aktif diverifikasi localhost/loopback, koneksi aplikasi/direct konsisten, serta 0 tabel publik sebelum migration. Migration pertama dibuat sebagai SQL terulas, lalu diterapkan tanpa reset/db push atau pembuatan shadow database.
+- Menambahkan env auth/target lokal yang belum tersedia, termasuk secret acak berentropi tinggi; credential DB/Pexels serta MODE_DEMO existing tidak diubah atau dicetak. DB_MAINTENANCE_ENABLED tetap false di file, opt-in hanya pada command migration/check yang diperlukan.
+- Handler `/api/auth/[...all]` menggunakan Better Auth, trusted origins eksplisit, email/password, cookie HttpOnly/SameSite=Lax/Secure production, session DB tanpa cookie cache, rate limit dasar, dan nextCookies plugin.
+- Server-only helpers `requireSession` dan `requirePatient` membedakan session invalid, profil belum tersedia, serta akses pasien/klinik nonaktif. Patient/clinic scope diturunkan dari session; onboarding belum lengkap tidak disamakan dengan session invalid.
+- Tidak menambahkan runtime export pada Route Handler karena Cache Components versi Next.js proyek memakai Node.js default dan menolak konfigurasi runtime tersebut. API HTTP berhasil dikompilasi setelah penyesuaian.
+- Integration check `test:auth` berhasil: hash password, sign-in valid/password salah, session tanpa cookie/tampered/expired, patient scope, pasien nonaktif, serta revocation setelah signout. Semua data uji sintetis dibersihkan; tidak membuat seed user permanen.
+- Pemeriksaan HTTP actual dev server: get-session anonim mengembalikan 200/null dengan Cache-Control no-store; Origin tidak dipercaya ditolak 403.
+- Enam pengujian env/guard lulus termasuk auth secret wajib; Prisma generate/validate, lint serta typecheck file server/API terkait lulus. Tidak menjalankan build penuh.
+- `.doc/database-setup.md` diperbarui dengan command maintenance/auth checks dan batasan M02. UI tetap preview; provisioning pasien, seeder, route guard portal, reset email dan OAuth mengikuti milestone masing-masing.
+- Preferensi pengguna: setiap run implementasi menyertakan saran pesan commit, tanpa melakukan git commit otomatis.
+- Saran commit run ini: `feat(auth): add identity schema and server session authorization`.

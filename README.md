@@ -34,3 +34,9 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Database foundation
+
+Environment and PostgreSQL setup are documented in [.doc/database-setup.md](.doc/database-setup.md).
+
+After installing dependencies, run `bun run db:generate`. Use `bun run env:check`, `bun run db:validate`, and `bun run db:check` for safe configuration/schema/read-only connection checks. No migrations or seed data exist until their planned milestones.

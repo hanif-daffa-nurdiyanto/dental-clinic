@@ -1,0 +1,113 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../shared/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum OnboardingStatus {
+  ACCOUNT_CREATED
+  AGREEMENT_ACCEPTED
+  COMPLETED
+}
+
+model User {
+  id            String    @id
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @default(now()) @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+  patient       Patient?
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @default(now()) @updatedAt
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([providerId, accountId])
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @default(now()) @updatedAt
+
+  @@index([identifier])
+  @@index([expiresAt])
+  @@map("verification")
+}
+
+model Clinic {
+  id        String    @id @default(cuid())
+  slug      String    @unique
+  name      String
+  timezone  String    @default("Asia/Manila")
+  isActive  Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  patients  Patient[]
+
+  @@map("clinic")
+}
+
+model Patient {
+  id               String           @id @default(cuid())
+  userId           String           @unique
+  clinicId         String
+  patientNumber    String
+  firstName        String
+  lastName         String
+  dateOfBirth      DateTime?         @db.Date
+  mobile           String?
+  onboardingStatus OnboardingStatus @default(ACCOUNT_CREATED)
+  isActive         Boolean          @default(true)
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+  user             User             @relation(fields: [userId], references: [id], onDelete: Restrict)
+  clinic           Clinic           @relation(fields: [clinicId], references: [id], onDelete: Restrict)
+
+  @@unique([clinicId, patientNumber])
+  @@index([clinicId])
+  @@map("patient")
+}

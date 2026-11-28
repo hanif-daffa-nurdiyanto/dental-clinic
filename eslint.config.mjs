@@ -12,6 +12,7 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    "shared/generated/prisma/**",
     // Legacy generated copies; Next.js generates current route types in .next.
     "types/routes.d.ts",
     "types/validator.ts",
