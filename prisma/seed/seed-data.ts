@@ -1,7 +1,8 @@
 import { healthAnswersSchema } from "../../modules/onboarding/contracts";
+import { demoTemplateClinicId } from "../../shared/config/demo";
 
 const seedId = (key: string) => `seed-core-${key}`;
-const seedClinicId = seedId("clinic");
+const seedClinicId = demoTemplateClinicId;
 const seedPeople = [
   { key: "andrea", firstName: "Andrea", lastName: "Reyes", email: "andrea.demo@example.invalid", mobile: "+63 917 555 0142", status: "COMPLETED" },
   { key: "alex", firstName: "Alex", lastName: "Demo", email: "alex.demo@example.invalid", mobile: "+63 900 000 0001", status: "ACCOUNT_CREATED" },

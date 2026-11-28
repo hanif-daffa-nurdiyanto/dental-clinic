@@ -8,6 +8,19 @@ import { queryKeys } from "../shared/query/query-keys";
 
 const scope = { userId: "patient-a", sessionId: "session-a", workspaceId: null };
 
+test("workspace replacement isolates resource caches and discovery from strict me queries", () => {
+  const first = { ...scope, workspaceId: "workspace-a" };
+  const second = { ...scope, workspaceId: "workspace-b" };
+  const client = createQueryClient();
+  try {
+    const key = queryKeys.resource(first, "patient-a", "appointments");
+    client.setQueryData(key, ["private appointment"]);
+    assert.equal(client.getQueryData(queryKeys.resource(second, "patient-a", "appointments")), undefined);
+    assert.notDeepEqual(queryKeys.workspace(first), queryKeys.me(first));
+    assert.notDeepEqual(queryKeys.workspace(first), queryKeys.workspace(second));
+  } finally { client.clear(); }
+});
+
 test("fresh data is reused, but another request/client never inherits it", async () => {
   const client = createQueryClient();
   const other = createQueryClient();

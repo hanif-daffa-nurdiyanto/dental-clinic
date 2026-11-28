@@ -5,11 +5,11 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 import { createQueryClient, clearSessionCache } from "./query-client";
 import type { QueryScope } from "./query-keys";
 
-type QueryProviderProps = { scope: QueryScope | null; onUnauthorized: () => void; children: ReactNode };
+type QueryProviderProps = { scope: QueryScope | null; scopeReady?: boolean; onUnauthorized: () => void; children: ReactNode };
 const QueryScopeContext = createContext<QueryScope | null>(null);
 const useQueryScope = () => useContext(QueryScopeContext);
 
-const SessionQueryProvider = ({ scope, onUnauthorized, children }: QueryProviderProps) => {
+const SessionQueryProvider = ({ scope, scopeReady = true, onUnauthorized, children }: QueryProviderProps) => {
   const [client] = useState(() => createQueryClient({ onUnauthorized }));
   const mountGeneration = useRef(0);
   useEffect(() => {
@@ -22,7 +22,7 @@ const SessionQueryProvider = ({ scope, onUnauthorized, children }: QueryProvider
       });
     };
   }, [client]);
-  return <QueryClientProvider client={client}><QueryScopeContext value={scope}>{children}</QueryScopeContext></QueryClientProvider>;
+  return <QueryClientProvider client={client}><QueryScopeContext value={scopeReady ? scope : null}>{children}</QueryScopeContext></QueryClientProvider>;
 };
 const QueryProvider = (props: QueryProviderProps) => <SessionQueryProvider key={props.scope ? JSON.stringify(props.scope) : "anonymous"} {...props} />;
 

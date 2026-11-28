@@ -26,6 +26,8 @@ model User {
   patient           Patient?
   appointmentEvents AppointmentEvent[]
   onboardingDraft   OnboardingDraft?
+  isDemo            Boolean            @default(false)
+  demoWorkspace     DemoWorkspace?
 
   @@map("user")
 }
@@ -40,6 +42,7 @@ model Session {
   userAgent String?
   userId    String
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  demoWorkspace DemoWorkspace?
 
   @@index([userId])
   @@index([expiresAt])
@@ -94,6 +97,8 @@ model Clinic {
   appointments              Appointment[]
   scheduleExceptions        ScheduleException[]
   cancellationNoticeMinutes Int                 @default(1440)
+  isDemoTemplate            Boolean             @default(false)
+  demoWorkspace             DemoWorkspace?
 
   onboardingDrafts  OnboardingDraft[]
   agreementVersions AgreementVersion[]
@@ -481,4 +486,20 @@ model EmergencyContact {
   @@unique([patientId, clinicId])
   @@index([clinicId])
   @@map("emergency_contact")
+}
+
+model DemoWorkspace {
+  id          String   @id @default(cuid())
+  ownerUserId String   @unique
+  sessionId   String?  @unique
+  clinicId    String   @unique
+  expiresAt   DateTime @db.Timestamptz(3)
+  lastResetAt DateTime? @db.Timestamptz(3)
+  createdAt   DateTime @default(now())
+  owner       User     @relation(fields: [ownerUserId], references: [id], onDelete: Restrict)
+  session     Session? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  clinic      Clinic   @relation(fields: [clinicId], references: [id], onDelete: Restrict)
+
+  @@index([expiresAt])
+  @@map("demo_workspace")
 }

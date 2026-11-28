@@ -143,14 +143,14 @@ Dependensi: M04–M05.
 - [x] Stable key, tanggal relatif, dan guard target DB; seed ulang tidak menduplikasi data atau menghapus data live.
 - [x] Selesai bila dua kali menjalankan seed menghasilkan dataset konsisten yang dapat dipakai milestone berikutnya.
 
-### [ ] M07 — Isolasi workspace demo
+### [x] M07 — Isolasi workspace demo
 
 Dependensi: M03, M06.
 
-- [ ] Tambahkan model/scope demo dan service membuat workspace pengunjung dari template seed inti.
-- [ ] Bind workspace ke principal/session server; enforce scope pada repository dan helper authorization.
-- [ ] Definisikan reset milik sesi, expiry, dan cleanup; template bersama tidak bisa dimutasi pasien.
-- [ ] Selesai bila dua sesi demo memiliki data independen dan tidak dapat mengakses resource satu sama lain.
+- [x] Tambahkan model/scope demo dan service membuat workspace pengunjung dari template seed inti.
+- [x] Bind workspace ke principal/session server; enforce scope pada repository dan helper authorization.
+- [x] Definisikan reset milik sesi, expiry, dan cleanup; template bersama tidak bisa dimutasi pasien.
+- [x] Selesai bila dua sesi demo memiliki data independen dan tidak dapat mengakses resource satu sama lain.
 
 ### [ ] M08 — Prefill dan entry demo
 

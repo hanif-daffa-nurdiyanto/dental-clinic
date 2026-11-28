@@ -68,3 +68,7 @@ DB_MAINTENANCE_ENABLED=true bun run test:auth
 Pemeriksaan browser M03: satu completed fetch `/me` saat session aktif; navigasi Home → My appointments memakai cache tanpa fetch tambahan. Log out menuju login dan akses `/me` kemudian ditolak 401. Tidak ada error JavaScript; record uji dibersihkan.
 
 Referensi: [TanStack Advanced SSR](https://tanstack.com/query/latest/docs/framework/react/guides/advanced-ssr), [Query keys](https://tanstack.com/query/latest/docs/framework/react/guides/query-keys), dokumentasi Next.js lokal untuk Server/Client Components dan Route Handlers.
+
+## Perubahan M07
+
+`/me` kini mengembalikan workspace demo aktual. Bootstrap memakai `queryKeys.workspace(scope)` untuk discovery terpisah dari key `me`, dengan validasi identitas user/session; context query fitur tetap null sampai discovery selesai. Pergantian workspace meremount client scope sehingga data lama dibatalkan/dibersihkan. Query `me` biasa tetap memvalidasi workspace penuh. Panduan reset dan batas integrasi tersedia di [demo-workspaces.md](demo-workspaces.md).

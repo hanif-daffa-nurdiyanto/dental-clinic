@@ -13,7 +13,7 @@ const seedCore = async (database: PrismaClient, env: ServerEnv) => {
   const password = env.SEED_DEMO_PASSWORD;
   return database.$transaction(async (transaction) => {
     await transaction.$executeRaw`SELECT pg_advisory_xact_lock(90420261128::bigint)`;
-    const clinic = await transaction.clinic.upsert({ where: { id: seedClinicId }, create: { id: seedClinicId, slug: "seed-toothtrackr-demo", name: "ToothTrackr Demo Clinic", timezone: "Asia/Manila" }, update: {} });
+    const clinic = await transaction.clinic.upsert({ where: { id: seedClinicId }, create: { id: seedClinicId, slug: "seed-toothtrackr-demo", name: "ToothTrackr Demo Clinic", timezone: "Asia/Manila", isDemoTemplate: true }, update: {} });
     if (clinic.slug !== "seed-toothtrackr-demo" || clinic.timezone !== "Asia/Manila") throw new Error("Seed clinic identity/timezone differs; no overwrite performed.");
     await seedIdentity(transaction, clinic.createdAt, password);
     await seedCatalog(transaction, clinic.createdAt);

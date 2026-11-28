@@ -4,6 +4,7 @@ import { database } from "@/shared/server/database/client";
 import { requireSession, AuthorizationError } from "@/shared/server/session";
 import { parseInput } from "@/shared/server/api-response";
 import { saveDraftSchema } from "../contracts";
+import { requireClinicAccess } from "@/shared/server/clinic-access";
 
 class DraftConflictError extends Error {
   readonly status = 409;
@@ -15,6 +16,7 @@ const loadOnboardingDraft = async (requestHeaders: Headers) => {
   const session = await requireSession(requestHeaders);
   const draft = await database.onboardingDraft.findUnique({ where: { userId: session.user.id }, include: { clinic: { select: { isActive: true } } } });
   if (!draft) return null;
+  await requireClinicAccess({ userId: session.user.id, sessionId: session.session.id }, draft.clinicId);
   const patient = await database.patient.findUnique({ where: { userId: session.user.id }, select: { clinicId: true, isActive: true } });
   if (!draft.clinic.isActive || (patient && (!patient.isActive || patient.clinicId !== draft.clinicId))) throw new AuthorizationError(403, "PATIENT_ACCESS_DISABLED");
   const { clinic, ...snapshot } = draft;
@@ -24,6 +26,7 @@ const loadOnboardingDraft = async (requestHeaders: Headers) => {
 const saveOnboardingDraft = async (input: unknown, requestHeaders: Headers) => {
   const session = await requireSession(requestHeaders);
   const parsed = parseInput(saveDraftSchema, input);
+  await requireClinicAccess({ userId: session.user.id, sessionId: session.session.id }, parsed.clinicId);
   try {
     return await database.$transaction(async (transaction) => {
       const clinic = await transaction.clinic.findUnique({ where: { id: parsed.clinicId }, select: { isActive: true } });

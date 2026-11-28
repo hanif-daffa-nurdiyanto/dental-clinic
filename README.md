@@ -39,4 +39,4 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 Environment and PostgreSQL setup are documented in [.doc/database-setup.md](.doc/database-setup.md).
 
-After installing dependencies, run `bun run db:generate`. Use `bun run env:check`, `bun run db:validate`, and `bun run db:check` for safe configuration/schema/read-only connection checks. No migrations or seed data exist until their planned milestones.
+After installing dependencies, run `bun run db:generate`. Use `bun run env:check`, `bun run db:validate`, and `bun run db:check` for configuration/schema/read-only connection checks. Guarded migrations and core seeding are available; follow [.doc/seeding.md](.doc/seeding.md). Demo workspace provisioning, reset, expiry, and cleanup are documented in [.doc/demo-workspaces.md](.doc/demo-workspaces.md).
