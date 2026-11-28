@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LogoutButton } from "@/modules/auth/client";
 import { PortalIcon } from "@/shared/ui/portal-icon";
 const PortalSidebar = ({ onNavigate, active = "home" }: { onNavigate?: () => void; active?: "home" | "booking" | "appointments" | "record" | "profile" | "settings" }) => (
   <aside className="flex h-full w-66 shrink-0 flex-col gap-6 border-r border-line bg-surface px-4 pt-6 pb-4">
@@ -22,7 +23,7 @@ const PortalSidebar = ({ onNavigate, active = "home" }: { onNavigate?: () => voi
     </div>
     <div className="space-y-1">
       <Link href="/settings" aria-current={active === "settings" ? "page" : undefined} onClick={onNavigate} className={`flex h-10 w-full items-center gap-3 rounded-control px-3 ${active === "settings" ? "bg-brand-subtle font-medium text-brand-foreground" : "text-secondary hover:bg-subtle"}`}><PortalIcon name="settings" />Settings</Link>
-      <Link href="/login" onClick={onNavigate} className="flex h-10 w-full items-center gap-3 rounded-control px-3 text-secondary hover:bg-subtle"><PortalIcon name="logout" />Log out</Link>
+      <LogoutButton onLoggedOut={onNavigate} className="flex h-10 w-full items-center gap-3 rounded-control px-3 text-secondary hover:bg-subtle"><PortalIcon name="logout" />Log out</LogoutButton>
     </div>
   </aside>
 );

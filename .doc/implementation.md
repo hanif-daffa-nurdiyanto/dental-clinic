@@ -622,3 +622,17 @@ Status: alur `/create-account` → `/clinic-agreement` → `/health-check` → H
 - `.doc/database-setup.md` diperbarui dengan command maintenance/auth checks dan batasan M02. UI tetap preview; provisioning pasien, seeder, route guard portal, reset email dan OAuth mengikuti milestone masing-masing.
 - Preferensi pengguna: setiap run implementasi menyertakan saran pesan commit, tanpa melakukan git commit otomatis.
 - Saran commit run ini: `feat(auth): add identity schema and server session authorization`.
+
+## 2026-11-28 — M03 selesai: TanStack Query dan kontrak API
+
+- Menambahkan TanStack Query v5 (5.108.4 dipin), QueryClient browser stabil per scope user/session, key factory berscope, cache policy, dan client server per request RSC. Tidak memakai persisted query cache atau singleton server global.
+- Root layout memakai auth-aware provider; `/me` di-bootstrap hanya untuk session aktif. Provider shared tetap domain-neutral dan entry client/server auth dipisahkan.
+- API `/api/me` memakai session DB dan DTO Zod terbatas; profil dapat null sebelum onboarding. Patient scope berasal dari session, pasien/klinik nonaktif ditolak, token/password tidak dikembalikan. Response private/no-store.
+- Menambahkan typed fetcher, kontrak envelope, mapper authorization/validation/internal error, AbortSignal, retry GET terbatas, dan mutation tanpa retry otomatis. 401 membersihkan cache dan memperbarui session tanpa redirect loop.
+- `useMe`/query options tersedia. Key mencakup user/session/workspace; workspace masih null hingga M07. Response dari identitas yang berubah tidak diterima pada key session sebelumnya.
+- Logout sidebar/mobile dan Settings kini benar-benar memanggil Better Auth dan clear/cancel cache sebelum/sesudah signout, kemudian refresh ke login. Ini bagian minimal M03; login/register UI serta proteksi portal penuh tetap M09/milestone terkait.
+- Lifecycle cleanup diperbaiki untuk React Strict Mode: generation guard mencegah cleanup development menghapus query awal yang masih aktif, sambil membersihkan client ketika scope benar-benar berubah/unmount.
+- Lima pengujian query/fetcher lulus: fresh cache reuse, client isolation, in-flight cancellation/cache clearing, 401, retry, dan kontrak payload. Integration auth check juga mencakup `/me` anonim/valid/null profile/ownership/inactive profile serta DTO tanpa token/hash; data uji dibersihkan.
+- HTTP aktual `/api/me` anonim: 401 UNAUTHENTICATED dengan private/no-store. Browser dengan akun sintetis: satu fetch `/me`, navigasi Home → My appointments tidak menambah fetch, logout mencabut session sehingga `/me` menjadi 401; tanpa page error. Akun browser-check dihapus setelah selesai.
+- Lint dan typecheck file terkait lulus. Tidak menjalankan build penuh atau migration/seed baru. Dokumentasi tersedia di `.doc/query-api.md`; checklist M03 selesai, M04 belum dikerjakan.
+- Saran commit: `feat(query): add session-scoped caching and me API`.

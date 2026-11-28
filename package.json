@@ -13,13 +13,15 @@
     "db:check": "node --conditions=react-server --import tsx scripts/check-database.ts",
     "test:config": "node --import tsx --test scripts/environment.test.ts",
     "db:migrate": "prisma migrate deploy",
-    "test:auth": "node --conditions=react-server --import tsx scripts/check-auth.ts"
+    "test:auth": "node --conditions=react-server --import tsx scripts/check-auth.ts",
+    "test:query": "node --import tsx --test scripts/query.test.ts"
   },
   "dependencies": {
     "@better-auth/prisma-adapter": "1.7.28",
     "@next/env": "16.4.6",
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",
+    "@tanstack/react-query": "5",
     "better-auth": "1.7.28",
     "next": "16.4.6",
     "pg": "^8.23.1",

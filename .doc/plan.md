@@ -107,14 +107,14 @@ Dependensi: M01.
 - [x] Definisikan pemisahan session auth vs profil pasien; status onboarding tersedia pada Patient.
 - [x] Selesai bila service dapat mengenali session valid/invalid dan schema berhasil dimigrasikan pada target development.
 
-### [ ] M03 — TanStack Query dan kontrak API
+### [x] M03 — TanStack Query dan kontrak API
 
 Dependensi: M02.
 
-- [ ] Pasang Query v5, provider browser stabil, QueryClient server per request, dan query key factory berscope.
-- [ ] Buat fetcher typed, kontrak error/validasi, penanganan 401, serta kebijakan retry/stale time awal.
-- [ ] Buat query `/api/me` untuk membuktikan integrasi; gunakan Suspense/loading yang sesuai.
-- [ ] Selesai bila data `/me` tercache dalam sesi dan cache terhapus saat session diganti/logout.
+- [x] Pasang Query v5, provider browser stabil, QueryClient server per request, dan query key factory berscope.
+- [x] Buat fetcher typed, kontrak error/validasi, penanganan 401, serta kebijakan retry/stale time awal.
+- [x] Buat query `/api/me` untuk membuktikan integrasi; gunakan Suspense/loading yang sesuai.
+- [x] Selesai bila data `/me` tercache dalam sesi dan cache terhapus saat session diganti/logout.
 
 ### [ ] M04 — Schema scheduling
 
