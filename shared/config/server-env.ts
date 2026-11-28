@@ -31,6 +31,7 @@ const serverEnvSchema = z.object({
   BETTER_AUTH_URL: httpUrl.optional(),
   BETTER_AUTH_SECRET: z.string().min(32).optional(),
   PEXELS_API_KEY: z.string().min(1).optional(),
+  SEED_DEMO_PASSWORD: z.string().min(12).max(128).optional(),
 });
 
 class EnvironmentError extends Error {

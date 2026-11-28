@@ -12,6 +12,6 @@ if (writesDatabase) assertDevelopmentMaintenanceTarget(env);
 
 export default defineConfig({
   schema: "prisma/schema.prisma",
-  migrations: { path: "prisma/migrations" },
+  migrations: { path: "prisma/migrations", seed: "node --conditions=react-server --import tsx prisma/seed.ts" },
   datasource: { url: env.DIRECT_URL ?? env.DATABASE_URL },
 });

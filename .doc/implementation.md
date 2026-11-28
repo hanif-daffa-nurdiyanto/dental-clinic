@@ -660,3 +660,14 @@ Status: alur `/create-account` → `/clinic-agreement` → `/health-check` → H
 - Prisma format/generate, typecheck dan lint file terkait lulus. Tidak menjalankan build penuh atau membuat seed permanen. `.doc/onboarding-schema.md` menjelaskan kontrak serta batas tanggung jawab M10–M12/M19/M30.
 - M05 dicentang selesai; M06 belum dikerjakan. UI registration dan Health profile masih memakai fixture/context sampai milestone integrasi terkait.
 - Saran commit: `feat(onboarding): add persistent drafts and versioned health consent schema`.
+
+## 2026-11-28 — M06 selesai: seeder inti idempotent
+
+- Menambahkan `db:seed` melalui konfigurasi Prisma dan modul seed identity, catalog/jadwal, onboarding, serta booking. Dataset baru berisi 81 record: 1 klinik, 3 user/account/pasien, 2 dokter, 6 layanan, 12 eligibility, 24 aturan jadwal, 2 exception, agreement/health/draft/contact, 6 appointment dan 10 event.
+- Credential sintetis di-hash dengan hasher resmi Better Auth. `SEED_DEMO_PASSWORD` bersifat server-only, opsional untuk aplikasi dan wajib untuk seeder. Credential acak ditambahkan ke `.env.local` yang ignored tanpa mencetak nilainya; konfigurasi DB/Pexels existing dipertahankan.
+- Stable IDs dan create-only upsert mempertahankan record existing, termasuk timestamp, hash credential dan histori. Konflik identitas/ownership/password membatalkan transaksi tanpa overwrite. Satu transaksi dengan advisory lock melindungi seed konkuren.
+- Tanggal appointment dan riwayat relatif terhadap tanggal lokal Asia/Manila pada anchor seed pertama. Anchor tetap pada seed ulang agar booking tidak bergeser; hari Minggu digeser ke Senin. Dataset mencakup confirmed, completed, cancelled, dan no-show.
+- Seed dijalankan pada DB development yang lolos guard, tanpa reset/drop/delete. Flag maintenance hanya diaktifkan per-command, bukan disimpan aktif di env. Tidak ada request Pexels atau migration baru.
+- Validasi: scoped lint dan TypeScript lulus; `db:seed` berhasil; `test:seed` menjalankan seed dua kali dan memastikan semua 81 record, credential, timestamp, status serta tanggal konsisten. Tidak menjalankan build penuh.
+- Panduan credential, perintah, idempotensi dan batasan tersedia di `.doc/seeding.md`. M06 dicentang selesai; berikutnya M07 untuk workspace pengunjung terisolasi dan proteksi template. UI masih memakai fixture sampai milestone integrasi terkait; akun template belum menjadi entry demo publik.
+- Saran commit: `feat(seed): add idempotent core demo dataset`.

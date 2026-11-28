@@ -13,6 +13,8 @@
     "db:check": "node --conditions=react-server --import tsx scripts/check-database.ts",
     "test:config": "node --import tsx --test scripts/environment.test.ts",
     "db:migrate": "prisma migrate deploy",
+    "db:seed": "prisma db seed",
+    "test:seed": "node --conditions=react-server --import tsx scripts/check-seed.ts",
     "test:auth": "node --conditions=react-server --import tsx scripts/check-auth.ts",
     "test:query": "node --import tsx --test scripts/query.test.ts",
     "test:scheduling": "node --conditions=react-server --import tsx scripts/check-scheduling.ts",

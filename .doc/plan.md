@@ -134,14 +134,14 @@ Dependensi: M02.
 - [x] Catat versi agreement, timestamp, dan nama tanda tangan tanpa menimpa acceptance lama.
 - [x] Selesai bila schema mencakup 11 pertanyaan yang ada dan draft bisa dilanjutkan setelah login.
 
-### [ ] M06 — Seeder inti yang dapat diulang
+### [x] M06 — Seeder inti yang dapat diulang
 
 Dependensi: M04–M05.
 
-- [ ] Buat `db:seed` dengan seed clinic, dokter, layanan, jadwal, pasien sintetis, onboarding, serta booking lintas status.
-- [ ] Gunakan auth API/hasher resmi untuk password seed; jangan menyimpan plaintext sebagai credential DB.
-- [ ] Stable key, tanggal relatif, dan guard target DB; seed ulang tidak menduplikasi data atau menghapus data live.
-- [ ] Selesai bila dua kali menjalankan seed menghasilkan dataset konsisten yang dapat dipakai milestone berikutnya.
+- [x] Buat `db:seed` dengan seed clinic, dokter, layanan, jadwal, pasien sintetis, onboarding, serta booking lintas status.
+- [x] Gunakan auth API/hasher resmi untuk password seed; jangan menyimpan plaintext sebagai credential DB.
+- [x] Stable key, tanggal relatif, dan guard target DB; seed ulang tidak menduplikasi data atau menghapus data live.
+- [x] Selesai bila dua kali menjalankan seed menghasilkan dataset konsisten yang dapat dipakai milestone berikutnya.
 
 ### [ ] M07 — Isolasi workspace demo
 
