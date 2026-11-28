@@ -11,10 +11,10 @@ const withoutMetadata = <T extends { id: string; createdAt?: Date; updatedAt?: D
 };
 const localDate = (date: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Manila", year: "numeric", month: "2-digit", day: "2-digit" }).format(date);
 
-const cloneTemplate = async (tx: Prisma.TransactionClient, userId: string, now: Date) => {
+const cloneTemplate = async (tx: Prisma.TransactionClient, userId: string, now: Date, scenario: "PORTAL" | "REGISTRATION" = "PORTAL") => {
   const source = await tx.clinic.findUniqueOrThrow({ where: { id: demoTemplateClinicId } });
   if (!source.isDemoTemplate || !source.isActive || source.timezone !== "Asia/Manila") throw new Error("Demo template is unavailable.");
-  const patient = await tx.patient.findUniqueOrThrow({ where: { clinicId_patientNumber: { clinicId: source.id, patientNumber: "DEMO-ANDREA" } } });
+  const patient = await tx.patient.findUniqueOrThrow({ where: { clinicId_patientNumber: { clinicId: source.id, patientNumber: scenario === "REGISTRATION" ? "DEMO-ALEX" : "DEMO-ANDREA" } } });
   const clinicId = newId();
   const patientId = newId();
   // Move the frozen seed anchor to today's clinic-local calendar date.
@@ -63,6 +63,15 @@ const cloneTemplate = async (tx: Prisma.TransactionClient, userId: string, now: 
   if (health) await tx.healthProfile.create({ data: { ...withoutMetadata(health), id: newId(), clinicId, patientId, submittedAt: shiftNullable(health.submittedAt) } });
   const contact = await tx.emergencyContact.findUnique({ where: { patientId: patient.id } });
   if (contact) await tx.emergencyContact.create({ data: { ...withoutMetadata(contact), id: newId(), clinicId, patientId } });
+  const draft = await tx.onboardingDraft.findUnique({ where: { userId: patient.userId } });
+  if (draft) {
+    const user = await tx.user.findUniqueOrThrow({ where: { id: userId } });
+    const agreementData = draft.agreementData as Record<string, Prisma.InputJsonValue>;
+    await tx.onboardingDraft.create({ data: { ...withoutMetadata(draft), id: newId(), userId, clinicId,
+      accountData: { firstName: patient.firstName, lastName: patient.lastName, email: user.email, mobile: patient.mobile ?? "", dateOfBirth: patient.dateOfBirth?.toISOString().slice(0, 10) ?? "" },
+      agreementData: { ...agreementData, agreementVersionId: mapped(agreementIds, String(agreementData.agreementVersionId)) }, healthData: draft.healthData as Prisma.InputJsonValue,
+    } });
+  }
   for (const row of await tx.appointment.findMany({ where: { patientId: patient.id }, include: { events: { orderBy: { version: "asc" } } } })) {
     const { events, ...booking } = row;
     const id = newId();

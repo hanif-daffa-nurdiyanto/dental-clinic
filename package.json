@@ -17,6 +17,7 @@
     "test:seed": "node --conditions=react-server --import tsx scripts/check-seed.ts",
     "demo:cleanup": "node --conditions=react-server --import tsx scripts/cleanup-demo.ts",
     "test:demo": "node --conditions=react-server --import tsx scripts/check-demo.ts",
+    "test:demo:entry": "node --conditions=react-server --import tsx scripts/check-demo-entry.ts",
     "test:auth": "node --conditions=react-server --import tsx scripts/check-auth.ts",
     "test:query": "node --import tsx --test scripts/query.test.ts",
     "test:scheduling": "node --conditions=react-server --import tsx scripts/check-scheduling.ts",

@@ -36,11 +36,13 @@ const checkDemo = async () => {
     return { id: user.id, email, headers: cookieHeaders(response) };
   };
   const templateFingerprint = async () => {
-    const data = await database.clinic.findUniqueOrThrow({ where: { id: demoTemplateClinicId }, include: {
-      patients: { orderBy: { id: "asc" }, include: { healthProfile: true, emergencyContact: true, agreementAcceptances: { orderBy: { id: "asc" } } } },
-      dentists: { orderBy: { id: "asc" } }, services: { orderBy: { id: "asc" } },
-      appointments: { orderBy: { id: "asc" }, include: { events: { orderBy: { id: "asc" } } } },
-    } });
+    const data = await database.clinic.findUniqueOrThrow({
+      where: { id: demoTemplateClinicId }, include: {
+        patients: { orderBy: { id: "asc" }, include: { healthProfile: true, emergencyContact: true, agreementAcceptances: { orderBy: { id: "asc" } } } },
+        dentists: { orderBy: { id: "asc" } }, services: { orderBy: { id: "asc" } },
+        appointments: { orderBy: { id: "asc" }, include: { events: { orderBy: { id: "asc" } } } },
+      }
+    });
     return createHash("sha256").update(JSON.stringify(data)).digest("hex");
   };
   try {
@@ -122,7 +124,6 @@ const checkDemo = async () => {
     await database.$disconnect();
   }
 };
-
 checkDemo().catch((error: unknown) => {
   // Assertion messages contain only fixed labels/statuses; database errors remain hidden.
   console.error(error instanceof assert.AssertionError ? `Demo check failed: ${error.message}` : "Demo check failed; sensitive details are hidden.");

@@ -1,6 +1,7 @@
 import "server-only";
 import { database } from "@/shared/server/database/client";
 import { deleteWorkspaceData } from "./delete-workspace";
+import { demoWorkspaceLifetimeMs } from "@/shared/config/demo";
 
 // Internal maintenance service only; do not expose this as a public route.
 const cleanupDemoWorkspaces = async (limit = 25) => {
@@ -24,7 +25,17 @@ const cleanupDemoWorkspaces = async (limit = 25) => {
     }, { maxWait: 5_000, timeout: 30_000 });
     if (deleted) removed += 1;
   }
-  return { removed, scanned: candidates.length };
+  const pending = await database.user.findMany({ where: {
+    isDemo: true, createdAt: { lte: new Date(now.getTime() - demoWorkspaceLifetimeMs) }, demoWorkspace: null, patient: null, onboardingDraft: null,
+    sessions: { none: { expiresAt: { gt: now } } },
+  }, select: { id: true }, take: Math.max(1, Math.min(100, Math.floor(limit))) });
+  let pendingRemoved = 0;
+  for (const user of pending) {
+    pendingRemoved += await database.user.deleteMany({ where: { id: user.id, isDemo: true, demoWorkspace: null, patient: null, onboardingDraft: null, sessions: { none: { expiresAt: { gt: new Date() } } } } }).then((result) => result.count);
+  }
+  const expiredRates = await database.verification.findMany({ where: { identifier: "demo-entry-rate", expiresAt: { lte: now } }, select: { id: true }, take: 100 });
+  await database.verification.deleteMany({ where: { id: { in: expiredRates.map((row) => row.id) }, identifier: "demo-entry-rate", expiresAt: { lte: now } } });
+  return { removed, pendingRemoved, scanned: candidates.length };
 };
 
 export { cleanupDemoWorkspaces };

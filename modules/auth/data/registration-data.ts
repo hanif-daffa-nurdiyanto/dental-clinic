@@ -3,9 +3,9 @@ type YesNo = "Yes" | "No" | null;
 type HealthDraft = { care: YesNo; surgery: YesNo; surgeryDetails: string; medication: YesNo; medicationDetails: string; allergies: string[]; conditions: string[]; smoking: YesNo; alcohol: string; pregnancy: YesNo; lastVisit: string; bleeding: YesNo; nervous: YesNo };
 type AgreementDraft = { agreement: boolean; examination: boolean; reminders: boolean; signature: string };
 
-const initialAccount: AccountDraft = { firstName: "Andrea", lastName: "Reyes", dateOfBirth: "1994-03-14", mobile: "+63 917 555 0142", email: "andrea.reyes@gmail.com" };
-const initialAgreement: AgreementDraft = { agreement: false, examination: false, reminders: false, signature: "Andrea M. Reyes" };
-const initialHealth: HealthDraft = { care: "No", surgery: "Yes", surgeryDetails: "Appendectomy, June 2023. No complications.", medication: "Yes", medicationDetails: "Losartan 50 mg, once daily", allergies: ["Penicillin"], conditions: ["High blood pressure"], smoking: "No", alcohol: "Occasionally", pregnancy: null, lastVisit: "", bleeding: null, nervous: null };
+const initialAccount: AccountDraft = { firstName: "", lastName: "", dateOfBirth: "", mobile: "", email: "" };
+const initialAgreement: AgreementDraft = { agreement: false, examination: false, reminders: false, signature: "" };
+const initialHealth: HealthDraft = { care: null, surgery: null, surgeryDetails: "", medication: null, medicationDetails: "", allergies: [], conditions: [], smoking: null, alcohol: "", pregnancy: null, lastVisit: "", bleeding: null, nervous: null };
 const agreementSummary = [
   { title: "Give 24 hours’ notice", description: "Cancel or reschedule at least a day ahead so another patient can take the slot.", icon: "clock" },
   { title: "You consent to exams", description: "Check-ups, X-rays and cleaning. Anything further is explained and agreed first.", icon: "reference" },

@@ -6,6 +6,7 @@ import { QueryProvider } from "@/shared/query/query-provider";
 import type { QueryScope } from "@/shared/query/query-keys";
 import { authClient } from "../auth-client";
 import { meQueryOptions } from "../queries/me-query";
+import { useDemoSession } from "@/modules/demo/components/demo-provider";
 
 const MeBootstrap = ({ scope, onWorkspace }: { scope: QueryScope; onWorkspace: (id: string | null) => void }) => {
   const { data } = useQuery(meQueryOptions(scope, true));
@@ -18,10 +19,11 @@ const AuthenticatedQueries = ({ identity, onUnauthorized, children }: { identity
   return <QueryProvider scope={scope} scopeReady={workspaceId !== undefined} onUnauthorized={onUnauthorized}><MeBootstrap scope={scope} onWorkspace={setWorkspaceId} />{children}</QueryProvider>;
 };
 const AuthQueryProvider = ({ children }: { children: ReactNode }) => {
+  const { revision } = useDemoSession();
   const { data, isPending, error, refetch } = authClient.useSession();
   const scope: QueryScope | null = data && !isPending && !error ? { userId: data.user.id, sessionId: data.session.id, workspaceId: null } : null;
   const onUnauthorized = () => { void refetch({ query: { disableCookieCache: true } }); };
-  if (scope) return <AuthenticatedQueries key={`${scope.userId}:${scope.sessionId}`} identity={scope} onUnauthorized={onUnauthorized}>{children}</AuthenticatedQueries>;
+  if (scope) return <AuthenticatedQueries key={`${scope.userId}:${scope.sessionId}:${revision}`} identity={scope} onUnauthorized={onUnauthorized}>{children}</AuthenticatedQueries>;
   return <QueryProvider scope={null} onUnauthorized={onUnauthorized}>{children}</QueryProvider>;
 };
 

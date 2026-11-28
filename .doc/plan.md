@@ -152,14 +152,14 @@ Dependensi: M03, M06.
 - [x] Definisikan reset milik sesi, expiry, dan cleanup; template bersama tidak bisa dimutasi pasien.
 - [x] Selesai bila dua sesi demo memiliki data independen dan tidak dapat mengakses resource satu sama lain.
 
-### [ ] M08 — Prefill dan entry demo
+### [x] M08 — Prefill dan entry demo
 
 Dependensi: M07.
 
-- [ ] Hubungkan `MODE_DEMO` ke UI auth/onboarding; isi login dan register memakai data sintetis yang sesuai workspace.
-- [ ] Tambahkan badge demo, instruksi singkat, serta reset workspace dengan konfirmasi.
-- [ ] Mode normal tidak memuat data/credential demo; endpoint demo menolak request saat flag mati.
-- [ ] Selesai bila calon klien bisa masuk dan mencoba form tanpa menyiapkan akun manual, dengan session normal tetap berlaku.
+- [x] Hubungkan `MODE_DEMO` ke UI auth/onboarding; isi login dan register memakai data sintetis yang sesuai workspace.
+- [x] Tambahkan badge demo, instruksi singkat, serta reset workspace dengan konfirmasi.
+- [x] Mode normal tidak memuat data/credential demo; endpoint demo menolak request saat flag mati.
+- [x] Selesai bila calon klien bisa masuk dan mencoba form tanpa menyiapkan akun manual, dengan session normal tetap berlaku.
 
 ## Milestone auth dan onboarding
 

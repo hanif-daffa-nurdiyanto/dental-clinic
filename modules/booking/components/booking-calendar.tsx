@@ -33,8 +33,8 @@ const BookingCalendar = ({ value, onChange, currentBookingDate }: BookingCalenda
             const selected = key === value;
             const outlined = key === (currentBookingDate ?? referenceDate);
             return (
-              <button key={key} type="button" disabled={unavailable} aria-pressed={selected} aria-label={formatDate(key, { weekday: "long", day: "numeric", month: "long", year: "numeric" })} onClick={() => onChange(key)} className={`flex aspect-square w-full max-w-14 flex-col items-center justify-center gap-[3px] rounded-control border text-body-m focus-visible:shadow-focus focus-visible:outline-line-brand ${selected ? "border-brand bg-brand font-medium text-on-brand" : unavailable ? "border-transparent text-disabled" : outlined ? "border-line-brand bg-surface font-medium text-brand-foreground" : "border-line-subtle bg-surface font-medium hover:bg-brand-subtle"} ${outside ? "opacity-50" : ""}`}>
-                <span>{day.getUTCDate()}</span>{unavailable ? <span className="size-[5px]" /> : <BookingIcon name={selected ? "day-selected" : "day-open"} />}
+              <button key={key} type="button" disabled={unavailable} aria-pressed={selected} aria-label={formatDate(key, { weekday: "long", day: "numeric", month: "long", year: "numeric" })} onClick={() => onChange(key)} className={`flex aspect-square w-full max-w-14 flex-col items-center justify-center gap-0.75 rounded-control border text-body-m focus-visible:shadow-focus focus-visible:outline-line-brand ${selected ? "border-brand bg-brand font-medium text-on-brand" : unavailable ? "border-transparent text-disabled" : outlined ? "border-line-brand bg-surface font-medium text-brand-foreground" : "border-line-subtle bg-surface font-medium hover:bg-brand-subtle"} ${outside ? "opacity-50" : ""}`}>
+                <span>{day.getUTCDate()}</span>{unavailable ? <span className="size-1.25" /> : <BookingIcon name={selected ? "day-selected" : "day-open"} />}
               </button>
             );
           })}

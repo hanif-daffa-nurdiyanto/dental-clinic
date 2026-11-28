@@ -21,7 +21,7 @@ const RegistrationShell = ({ step, children }: { step: number; children: ReactNo
     <main id="main-content" className="mx-auto w-full max-w-[1152px] px-4 pb-12 print:p-0">
 
       {children}
-      <p className="mt-6 text-center text-caption text-tertiary">Registration preview only. Drafts stay in this flow until refresh or leaving for the portal; no account, consent or health record is saved to a clinic.</p>
+      <p className="mt-6 text-center text-caption text-tertiary">Agreement and health answers in this preview stay in this flow until refresh or leaving for the portal. These answers are not saved to your record.</p>
     </main>
   </AuthPageFrame>
 );

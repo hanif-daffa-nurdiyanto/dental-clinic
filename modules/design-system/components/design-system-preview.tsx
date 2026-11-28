@@ -34,7 +34,7 @@ const DesignSystemPreview = () => (
         {typographySamples.map((sample) => (
           <div key={sample.name} className="grid gap-3 py-4 sm:grid-cols-3 sm:items-center">
             <div><p className="text-label-m">{sample.name}</p><p className="text-caption text-tertiary">{sample.detail}</p></div>
-            <p className={`break-words ${sample.className}`}>{sample.name === "Number / L" ? "28" : "Your smile, in good hands."}</p>
+            <p className={`wrap-break-word ${sample.className}`}>{sample.name === "Number / L" ? "28" : "Your smile, in good hands."}</p>
             <code className="break-all text-caption text-tertiary sm:text-right">{sample.className}</code>
           </div>
         ))}

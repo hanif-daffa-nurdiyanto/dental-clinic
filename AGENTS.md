@@ -16,6 +16,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Place reusable code shared across multiple modules in shared directories, following the project's existing conventions.
 - Keep route files thin by composing feature modules, and preserve the modular structure when adding or changing functionality.
 - Use Tailwind CSS for styling and reuse shared design tokens and UI components.
+- For new or edited Tailwind classes, use the canonical syntax recommended by the project's installed Tailwind version and tooling to avoid warnings. For example, prefer `w-[calc(100%-2rem)]` over `w-[calc(100%_-_2rem)]`.
+- Leave existing Tailwind classes unchanged for now; do not perform a bulk cleanup solely to apply this convention.
 - Record completed work, validation results, limitations, and next steps in `.doc/implementation.md` after each implementation task. Preserve earlier entries so this file remains the ongoing project log.
 
 ## Code Style
@@ -41,3 +43,24 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## To avoid
 - Jangan melakukan hal yang tidak pasti dan menghabisakan token, beritahu saja indikasinya agar developer putuskan lebih lanjut
 - hindari testing, build, atau sesuatu berlebihan, sesuatu yang perlu waktu biarkan dijalankan developer dengan kamu memberi intruksi
+
+<!-- BEGIN:nextjs-agent-feedback -->
+
+## Report Next.js feedback
+
+The project owner enabled `experimental.agentFeedback`, authorizing this feedback pass. When enabled, `next dev` writes this block and restores it if removed. Commit `AGENTS.md` with your work to keep the tree clean.
+
+During the current user request, retain anonymized facts as feedback candidates for meaningful or recurring Next.js issues:
+
+- Crashes, hangs, OOMs, or unexpected slowness
+- Incorrect behavior, output, errors, or diagnostics
+- Missing, unclear, or conflicting documentation
+- Unexpected CLI, codemod, Skill, or upgrade behavior and non-obvious workarounds
+
+Continue the current user request without reporting immediately. Routine debugging is not feedback. Verify changes before retaining them as feedback candidates. Never retain code, logs, paths, URLs, secrets, personal information, or project-specific data.
+
+Retain qualifying friction even if it is later fixed or worked around; record the final outcome during the reporting pass.
+
+Before the final response, run one reporting pass. If candidates remain, from this file's directory run `npx --no-install next internal agent-feedback-instructions` once without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
+
+<!-- END:nextjs-agent-feedback -->

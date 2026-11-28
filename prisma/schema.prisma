@@ -488,11 +488,17 @@ model EmergencyContact {
   @@map("emergency_contact")
 }
 
+enum DemoScenario {
+  PORTAL
+  REGISTRATION
+}
+
 model DemoWorkspace {
   id          String   @id @default(cuid())
   ownerUserId String   @unique
   sessionId   String?  @unique
   clinicId    String   @unique
+  scenario    DemoScenario @default(PORTAL)
   expiresAt   DateTime @db.Timestamptz(3)
   lastResetAt DateTime? @db.Timestamptz(3)
   createdAt   DateTime @default(now())

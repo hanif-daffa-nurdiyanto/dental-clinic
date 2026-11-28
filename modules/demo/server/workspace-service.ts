@@ -13,7 +13,7 @@ const workspaceDto = (workspace: { id: string; expiresAt: Date }) => ({ workspac
 
 // M08 will provision a new isDemo principal/session, then call this service.
 // Normal users, template accounts, and a second session for the same demo user are denied.
-const createDemoWorkspace = async (requestHeaders: Headers, reset = false) => {
+const createDemoWorkspace = async (requestHeaders: Headers, reset = false, scenario: "PORTAL" | "REGISTRATION" = "PORTAL") => {
   if (!serverEnv.MODE_DEMO) throw new AuthorizationError(403, "DEMO_DISABLED");
   const session = await requireSession(requestHeaders);
   return database.$transaction(async (tx) => {
@@ -32,9 +32,10 @@ const createDemoWorkspace = async (requestHeaders: Headers, reset = false) => {
       if (reset) throw new DemoWorkspaceError("DEMO_WORKSPACE_REQUIRED", 409);
       if (await tx.patient.findUnique({ where: { userId: user.id } }) || await tx.onboardingDraft.findUnique({ where: { userId: user.id } })) throw new AuthorizationError(403, "DEMO_PRINCIPAL_REQUIRED");
     }
-    const { clinicId } = await cloneTemplate(tx, user.id, now);
+    const selectedScenario = existing?.scenario ?? scenario;
+    const { clinicId } = await cloneTemplate(tx, user.id, now, selectedScenario);
     const workspace = await tx.demoWorkspace.create({ data: {
-      ownerUserId: user.id, sessionId: activeSession.id, clinicId,
+      ownerUserId: user.id, sessionId: activeSession.id, clinicId, scenario: selectedScenario,
       expiresAt: existing?.expiresAt ?? new Date(Math.min(now.getTime() + demoWorkspaceLifetimeMs, activeSession.expiresAt.getTime())),
       lastResetAt: reset ? now : null,
     } });

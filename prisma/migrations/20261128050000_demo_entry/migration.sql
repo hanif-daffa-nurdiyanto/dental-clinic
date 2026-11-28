@@ -1,0 +1,4 @@
+BEGIN;
+CREATE TYPE "DemoScenario" AS ENUM ('PORTAL', 'REGISTRATION');
+ALTER TABLE "demo_workspace" ADD COLUMN "scenario" "DemoScenario" NOT NULL DEFAULT 'PORTAL';
+COMMIT;

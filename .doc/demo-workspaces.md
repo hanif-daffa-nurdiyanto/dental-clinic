@@ -58,3 +58,29 @@ bun run test:query
 Check DB memakai principal sintetis sementara dan membersihkannya. Memeriksa dua sesi, resource silang, provisioning konkuren, template, principal normal/session kedua, scope `/me`, reset/confirmation/Origin/cooldown, mode nonaktif, expiry, dan logout cleanup. Pemeriksaan cache mencakup key workspace berbeda dan pembatalan/clear client. Tidak ada browser/build penuh pada M07.
 
 M07 belum menyediakan entry demo publik, prefill login/register, indikator/tombol reset UI, atau integrasi semua halaman ke DB. Hal tersebut mengikuti M08 dan milestone fitur selanjutnya.
+
+## M08 — Entry dan prefill tersedia
+
+Root layout kini hanya mengirim boolean aman `MODE_DEMO` ke provider client. Pada mode aktif, `/login` dan `/create-account` memanggil `POST /api/demo/entry` dengan `{kind:"login"}` atau `{kind:"register"}`. Field normal diawali kosong; ketika mode mati, form tidak meminta atau memuat credential demo. Perubahan env membutuhkan restart dev server.
+
+Entry membutuhkan Origin aplikasi/auth tepercaya. Server membuat principal sintetis unik dan credential resmi Better Auth, tanpa mengubah session yang sudah aktif. Session normal/demo existing menghasilkan `{active:true,kind}` tanpa credential atau Set-Cookie baru. Form menyediakan jalan melanjutkan session yang ada, bukan menggantinya saat page load.
+
+Credential hanya diterbitkan oleh endpoint, dengan response private/no-store. Password unik diturunkan memakai HMAC ber-domain terpisah dari auth secret dan ID acak principal; DB menyimpan hash Better Auth. Cookie entry ditandatangani, HttpOnly, SameSite=Lax, Secure production, maksimal 24 jam; isinya identitas/kind/expiry, bukan password. HMAC secret atau seed password tidak dikirim. Password respons hanya ada di memori/form; tidak masuk TanStack cache, local/session storage, URL atau log. Rotasi auth secret membatalkan cookie entry lama; principal pending kemudian dibersihkan.
+
+Cookie valid dapat memakai ulang account pending sehingga refresh biasa tidak menambah akun. Ada admission limit global 120 request prepare/menit melalui DB lock/counter dan kapasitas maksimal 500 principal demo. Batas ini lintas proses; endpoint auth tetap memakai rate limit Better Auth. Origin/kind/input scope yang tidak sesuai ditolak. Entry tidak memanggil email/SMS provider.
+
+Submit login memakai sign-in Better Auth sesungguhnya; password salah tetap ditolak. Setelah itu `POST /api/demo/activate` memvalidasi session serta cookie entry milik principal yang sama, lalu membuat workspace. Login demo memakai scenario PORTAL (Andrea dan enam appointment), registrasi memakai REGISTRATION (Alex, profile ACCOUNT_CREATED, draft agreement/health kosong, tanpa appointment/acceptance). Model workspace menyimpan scenario, dan reset mempertahankannya. Migration M08 additive: `20261128050000_demo_entry`.
+
+Registrasi demo memakai account sintetis yang sudah disiapkan server saat prefill. Untuk mencoba flow ini, pertahankan email/password generated dan klik Continue. Ini bukan implementasi signup custom/finalisasi onboarding: M10–M12 akan menghubungkan pembuatan account normal, penyimpanan perubahan account, consent dan health form. Saat ini perubahan consent/health tetap preview lokal dan UI menjelaskannya; tidak mengklaim consent telah tersimpan. Signature demo berasal dari identitas patient, checkbox consent tetap tidak dicentang otomatis.
+
+Badge tersedia saat mode aktif, dengan reset hanya jika scope memiliki workspace. Pada mobile badge berada dalam alur dokumen agar tidak menutupi input; pada desktop tampil di kanan bawah. Reset memakai dialog, tombol batal/konfirmasi, busy/error state, dan cooldown server M07. Setelah berhasil, revision provider diperbarui, client session lama dibersihkan dan scope ditemukan ulang sebelum query fitur aktif. Client tidak mengisi ID workspace dari input. Panduan invalidate discovery M07 di atas tetap relevan untuk konsumen lain; UI M08 memakai remount provider berbasis revision.
+
+Cleanup M08 juga membersihkan principal pending berusia lebih dari 24 jam tanpa workspace/profile/draft/session aktif, serta maksimal 100 counter entry expired per run. Command tetap `DB_MAINTENANCE_ENABLED=true bun run demo:cleanup`.
+
+### Validasi M08
+
+```sh
+DB_MAINTENANCE_ENABLED=true bun run test:demo:entry
+```
+
+Check DB/Route Handler memverifikasi credential unik/reuse, hash bukan plaintext, auth valid/invalid, binding cookie dan kind, workspace portal/registration, reset scenario, session normal tetap utuh, Origin asing serta mode nonaktif. Data principal uji dibersihkan. Browser desktop/mobile memverifikasi prefill, submit kedua form, workspace berbeda, reset batal/konfirmasi, consent belum dicentang, tanpa overflow horizontal atau page error. Lint dan scoped TypeScript lulus; tidak menjalankan full build. Dev server dimulai ulang setelah generate Prisma agar tidak mempertahankan instance client lama.
