@@ -2,6 +2,8 @@ import "server-only";
 import { betterAuth } from "better-auth/minimal";
 import { prismaAdapter } from "@better-auth/prisma-adapter";
 import { nextCookies } from "better-auth/next-js";
+import { APIError, createAuthMiddleware } from "better-auth/api";
+import { registrationPasswordSchema } from "../../modules/onboarding/account-contracts";
 import { requireAuthEnv } from "../config/server-env";
 import { database } from "./database/client";
 import { serverEnv } from "./env";
@@ -22,6 +24,9 @@ const auth = betterAuth({
   },
   rateLimit: { enabled: true, window: 60, max: 30, customRules: { "/sign-in/email": { window: 60, max: 10 }, "/sign-up/email": { window: 60, max: 5 } } },
   logger: { disabled: true },
+  hooks: { before: createAuthMiddleware(async (context) => {
+    if (context.path === "/sign-up/email" && !registrationPasswordSchema.safeParse(context.body?.password).success) throw new APIError("BAD_REQUEST", { message: "Use 8–128 characters, one number and one symbol." });
+  }) },
   plugins: [nextCookies()],
 });
 

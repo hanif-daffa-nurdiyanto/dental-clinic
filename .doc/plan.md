@@ -172,14 +172,14 @@ Dependensi: M02–M03, M08.
 - [x] Lindungi route/API pasien; session/headers pada server memakai boundary yang sesuai instant navigation.
 - [x] Selesai bila login invalid ditolak, login valid menuju tujuan yang benar, dan logout membersihkan cache serta memutus akses privat.
 
-### [ ] M10 — Create account dan draft onboarding
+### [x] M10 — Create account dan draft onboarding
 
 Dependensi: M05, M09.
 
-- [ ] Simpan akun/profil tahap pertama melalui auth library; validasi server dan tangani email duplikat.
-- [ ] Persist draft non-password dan tahap onboarding; tentukan resume ke agreement/health saat login ulang.
-- [ ] Normalisasi email/mobile, tanggal lahir, dan syarat password pada server maupun UI.
-- [ ] Selesai bila akun baru bisa melanjutkan tahap kedua setelah refresh tanpa menyimpan password draft.
+- [x] Simpan akun/profil tahap pertama melalui auth library; validasi server dan tangani email duplikat.
+- [x] Persist draft non-password dan tahap onboarding; tentukan resume ke agreement/health saat login ulang.
+- [x] Normalisasi email/mobile, tanggal lahir, dan syarat password pada server maupun UI.
+- [x] Selesai bila akun baru bisa melanjutkan tahap kedua setelah refresh tanpa menyimpan password draft.
 
 ### [ ] M11 — Clinic agreement persisten
 

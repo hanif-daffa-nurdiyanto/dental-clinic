@@ -20,6 +20,7 @@
     "test:demo:entry": "node --conditions=react-server --import tsx scripts/check-demo-entry.ts",
     "test:auth": "node --conditions=react-server --import tsx scripts/check-auth.ts",
     "test:auth:navigation": "node --import tsx --test scripts/auth-navigation.test.ts",
+    "test:registration": "node --conditions=react-server --import tsx scripts/check-registration.ts",
     "test:query": "node --import tsx --test scripts/query.test.ts",
     "test:scheduling": "node --conditions=react-server --import tsx scripts/check-scheduling.ts",
     "test:onboarding": "node --import tsx --test scripts/onboarding.test.ts",
