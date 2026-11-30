@@ -30,7 +30,8 @@
     "test:scheduling": "node --conditions=react-server --import tsx scripts/check-scheduling.ts",
     "test:onboarding": "node --import tsx --test scripts/onboarding.test.ts",
     "test:onboarding:db": "node --conditions=react-server --import tsx scripts/check-onboarding.ts",
-    "test:appointments:cancel": "node --conditions=react-server --import tsx scripts/check-cancel-appointment.ts"
+    "test:appointments:cancel": "node --conditions=react-server --import tsx scripts/check-cancel-appointment.ts",
+    "test:appointments:reschedule": "node --conditions=react-server --import tsx scripts/check-reschedule-appointment.ts"
   },
   "dependencies": {
     "@better-auth/prisma-adapter": "1.7.28",

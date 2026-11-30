@@ -248,14 +248,14 @@ Dependensi: M16.
 - [x] Invalidasi slot/list/detail/Home setelah sukses; tampilkan error server tanpa mengubah status palsu di UI.
 - [x] Selesai bila pembatalan bertahan setelah refresh dan slot kembali tersedia sesuai policy.
 
-### [ ] M18 — Reschedule appointment
+### [x] M18 — Reschedule appointment
 
 Dependensi: M17.
 
-- [ ] Pakai komponen booking reusable dan availability DB dengan exclusion appointment asal yang benar.
-- [ ] Mutasi jadwal lama/baru dan event dalam transaksi; bila slot baru gagal, booking lama tetap utuh.
-- [ ] Validasi cutoff, status, perubahan layanan bila diperbolehkan, durasi, dan konflik interval.
-- [ ] Selesai bila jadwal baru tersimpan konsisten pada list/detail/Home dan race slot ditangani dengan pesan yang dapat ditindaklanjuti.
+- [x] Pakai komponen booking reusable dan availability DB dengan exclusion appointment asal yang benar.
+- [x] Mutasi jadwal lama/baru dan event dalam transaksi; bila slot baru gagal, booking lama tetap utuh.
+- [x] Validasi cutoff, status, perubahan layanan bila diperbolehkan, durasi, dan konflik interval.
+- [x] Selesai bila jadwal baru tersimpan konsisten pada list/detail/Home dan race slot ditangani dengan pesan yang dapat ditindaklanjuti.
 
 ## Milestone kesehatan dan klinis
 

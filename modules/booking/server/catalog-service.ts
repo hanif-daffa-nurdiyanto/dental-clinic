@@ -28,7 +28,7 @@ const getBookingAvailability = async (input: unknown, headers: Headers) => {
   return availabilitySchema.parse({ date: parsed.date, timezone: scope.timezone, slots: await readAvailability(database, scope.clinicId, scope.timezone, service, parsed.date, parsed.dentistId, now) });
 };
 
-const readAvailability = async (tx: Prisma.TransactionClient, clinicId: string, timezone: string, service: { id: string; durationMinutes: number; bufferBeforeMinutes: number; bufferAfterMinutes: number }, date: string, dentistId: string | undefined, now: Date) => {
+const readAvailability = async (tx: Prisma.TransactionClient, clinicId: string, timezone: string, service: { id: string; durationMinutes: number; bufferBeforeMinutes: number; bufferAfterMinutes: number }, date: string, dentistId: string | undefined, now: Date, excludeAppointmentId?: string) => {
   const dentists = await tx.dentist.findMany({ where: { clinicId: clinicId, isActive: true, ...(dentistId && { id: dentistId }), services: { some: { serviceId: service.id, clinicId: clinicId } } }, select: { id: true }, orderBy: { id: "asc" } });
   if (dentistId && dentists.length === 0) throw new AuthorizationError(403, "DENTIST_UNAVAILABLE");
   const start = clinicInstant(date, 0, timezone);
@@ -37,7 +37,7 @@ const readAvailability = async (tx: Prisma.TransactionClient, clinicId: string, 
   const ids = dentists.map((row) => row.id);
   const rules = await tx.availabilityRule.findMany({ where: { clinicId: clinicId, dentistId: { in: ids }, isActive: true, dayOfWeek: new Date(`${date}T12:00:00Z`).getUTCDay() } });
   const exceptions = await tx.scheduleException.findMany({ where: { clinicId: clinicId, OR: [{ dentistId: null }, { dentistId: { in: ids } }], startsAt: { lt: end }, endsAt: { gt: start } } });
-  const appointments = await tx.appointment.findMany({ where: { clinicId: clinicId, dentistId: { in: ids }, status: { not: "CANCELLED" }, blockedStartsAt: { lt: end }, blockedEndsAt: { gt: start } }, select: { dentistId: true, blockedStartsAt: true, blockedEndsAt: true } });
+  const appointments = await tx.appointment.findMany({ where: { clinicId: clinicId, dentistId: { in: ids }, status: { not: "CANCELLED" }, ...(excludeAppointmentId && { id: { not: excludeAppointmentId } }), blockedStartsAt: { lt: end }, blockedEndsAt: { gt: start } }, select: { dentistId: true, blockedStartsAt: true, blockedEndsAt: true } });
   return calculateAvailability({ date: date, timezone: timezone, now, duration: service.durationMinutes, before: service.bufferBeforeMinutes, after: service.bufferAfterMinutes, dentists, rules, exceptions, appointments });
 };
 
