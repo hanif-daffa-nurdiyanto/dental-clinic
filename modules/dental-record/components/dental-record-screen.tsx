@@ -1,117 +1,212 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { PortalShell } from "@/modules/portal";
+import { PortalContentSkeleton } from "@/modules/portal/components/portal-content-skeleton";
 import { Button } from "@/shared/ui";
-import {
-  teeth,
-  type RecordTab,
-  type Treatment,
-} from "../data/dental-record-data";
+import { useQueryScope } from "@/shared/query/query-provider";
+import { usePortalIdentity } from "@/modules/auth/components/portal-session-provider";
+import { overviewOptions } from "../queries/record-queries";
+import type { RecordItem, RecordTab } from "../contracts";
 import { ToothChart } from "./tooth-chart";
 import { ToothDetail } from "./tooth-detail";
 import { RecordHistory } from "./record-history";
 import { RecordIcon } from "./record-icon";
-import { RecordPdfButton } from "./record-pdf-button";
 
+const RecordItemDialog = ({
+  item,
+  timezone,
+  onClose,
+}: {
+  item: RecordItem;
+  timezone: string;
+  onClose: () => void;
+}) => {
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    dialog.current?.showModal();
+  }, []);
+  const date = new Intl.DateTimeFormat("en-GB", {
+    timeZone: timezone,
+    dateStyle: "long",
+  }).format(
+    new Date(
+      item.kind === "files"
+        ? item.recordedAt
+        : item.kind === "prescriptions"
+          ? item.issuedAt
+          : item.occurredAt,
+    ),
+  );
+  return (
+    <dialog
+      ref={dialog}
+      onClose={onClose}
+      aria-labelledby="record-detail-title"
+      className="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg space-y-5 overflow-y-auto rounded-card border border-line bg-surface p-7 text-foreground shadow-dialog backdrop:bg-inverse/40 print:hidden"
+    >
+      <h2 id="record-detail-title" className="text-heading-2">
+        {item.kind === "treatments" ? item.title : item.label}
+      </h2>
+      <p className="text-secondary">
+        {date} · {item.authorName}
+      </p>
+      {item.isSynthetic && (
+        <p
+          role="status"
+          className="rounded-control bg-brand-subtle p-3 text-body-s"
+        >
+          Synthetic demo example. This does not represent a real patient record.
+        </p>
+      )}
+      {item.kind === "treatments" && (
+        <>
+          <p className="whitespace-pre-wrap wrap-break-word">
+            {item.description}
+          </p>
+          <p>
+            {item.toothNumber ? `Tooth ${item.toothNumber}` : "Whole visit"} ·
+            Quantity {item.quantity}
+          </p>
+          <p>
+            {new Intl.NumberFormat("en-PH", {
+              style: "currency",
+              currency: item.currency,
+            }).format(item.amountMinor / 100)}
+          </p>
+        </>
+      )}
+      {item.kind === "files" && (
+        <>
+          <p>
+            {item.category} · {item.mimeType}
+          </p>
+          {item.byteSize !== null && <p>{item.byteSize} bytes</p>}
+          <p className="text-secondary">
+            {item.hasStoredFile
+              ? "File metadata is recorded. Download access will be connected separately."
+              : "Metadata only. No file is available to download."}
+          </p>
+        </>
+      )}
+      {item.kind === "prescriptions" && (
+        <p className="whitespace-pre-wrap wrap-break-word">
+          {item.instructions}
+        </p>
+      )}
+      <Button variant="secondary" onClick={() => dialog.current?.close()}>
+        Close
+      </Button>
+    </dialog>
+  );
+};
 const DentalRecordScreen = () => {
+  const scope = useQueryScope();
+  const identity = usePortalIdentity();
+  const query = useQuery(
+    overviewOptions(scope, identity?.patient?.id ?? "self"),
+  );
   const [selectedTooth, setSelectedTooth] = useState(36);
-  const [tab, setTab] = useState<RecordTab>("treatments");
-  const [treatment, setTreatment] = useState<Treatment | null>(null);
-  const detailDialog = useRef<HTMLDialogElement>(null);
-
+  const [selection, setSelection] = useState<{ tab: RecordTab; page: number }>({
+    tab: "treatments",
+    page: 1,
+  });
+  const [item, setItem] = useState<RecordItem | null>(null);
+  const data = query.data;
   return (
     <PortalShell
       active="record"
       title="Dental record"
       subtitle="Everything your dentist has recorded, in plain language."
     >
-      <main
-        id="main-content"
-        className="mx-auto max-w-[1600px] space-y-6 px-4 py-7 sm:px-6 xl:px-10 print:px-0 print:py-0"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-5">
-          <div>
-            <h1 className="font-editorial text-[36px] leading-11 tracking-[-0.02em]">
-              Your dental record
-            </h1>
-            <p className="mt-1 text-secondary">
-              Last updated 4 May 2026 by Dr. Maria Santos
-            </p>
-            <p className="hidden print:block">
-              Andrea Reyes · Patient TT-20418 · Design preview
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2.5 print:hidden">
-            <Button variant="secondary" onClick={() => window.print()}>
-              <RecordIcon name="print" />
-              Print
+      {!data ? (
+        query.isError ? (
+          <main id="main-content" className="p-6">
+            <p role="alert">Could not load your dental record.</p>
+            <Button variant="secondary" onClick={() => void query.refetch()}>
+              Try again
             </Button>
-            <RecordPdfButton
-              label="Download full record (PDF)"
-              title="Save your record as PDF"
-              description="This preview includes the tooth chart, selected tooth, and two available treatment entries. A complete clinic record is not connected yet."
-            />
-          </div>
-        </div>
-        <div className="grid min-w-0 items-start gap-6 min-[1440px]:grid-cols-[minmax(0,1fr)_340px] print:block">
-          <ToothChart
-            selectedTooth={selectedTooth}
-            onSelect={setSelectedTooth}
-          />
-          <div className="print:mt-6">
-            <ToothDetail
-              tooth={teeth.find((tooth) => tooth.number === selectedTooth)!}
-            />
-          </div>
-        </div>
-        <RecordHistory
-          tab={tab}
-          onTabChange={setTab}
-          onView={(item) => {
-            setTreatment(item);
-            detailDialog.current?.showModal();
-          }}
-        />
-      </main>
-      <dialog
-        ref={detailDialog}
-        aria-labelledby="treatment-title"
-        className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-lg rounded-card border border-line bg-surface p-7 text-foreground shadow-dialog backdrop:bg-inverse/40 print:hidden"
-      >
-        {treatment && (
-          <div className="space-y-5">
+          </main>
+        ) : (
+          <PortalContentSkeleton />
+        )
+      ) : (
+        <main
+          id="main-content"
+          className="mx-auto max-w-[1600px] space-y-6 px-4 py-7 sm:px-6 xl:px-10 print:px-0 print:py-0"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-5">
             <div>
-              <h2 id="treatment-title" className="text-heading-2">
-                {treatment.title}
-              </h2>
-              <p className="mt-2 text-secondary">{treatment.description}</p>
+              <h1 className="font-editorial text-[36px] leading-11 tracking-[-0.02em]">
+                Your dental record
+              </h1>
+              <p className="mt-1 text-secondary">
+                {data.latestVisit
+                  ? `Latest visit ${new Intl.DateTimeFormat("en-GB", { timeZone: data.timezone, dateStyle: "long" }).format(new Date(data.latestVisit.occurredAt))} · ${data.latestVisit.authorName}`
+                  : "No visits recorded yet."}
+              </p>
+              <p className="hidden print:block">
+                {identity?.patient?.firstName} {identity?.patient?.lastName} ·
+                Patient {identity?.patient?.patientNumber}
+              </p>
             </div>
-            <dl className="divide-y divide-line">
-              {[
-                ["Date", treatment.date],
-                ["Tooth", treatment.tooth],
-                ["Dentist", treatment.dentist],
-                ["Cost", treatment.cost],
-              ].map(([label, value]) => (
-                <div key={label} className="flex justify-between gap-4 py-3">
-                  <dt className="text-secondary">{label}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="text-body-s text-tertiary">
-              Only the information supplied in this preview is available.
-            </p>
             <Button
               variant="secondary"
-              onClick={() => detailDialog.current?.close()}
+              onClick={() => window.print()}
+              className="print:hidden"
             >
-              Close
+              <RecordIcon name="print" />
+              Print current view
             </Button>
           </div>
-        )}
-      </dialog>
+          {query.isError && (
+            <p role="alert" className="text-danger-foreground">
+              Could not refresh this record. Showing the last loaded data.
+            </p>
+          )}
+          {data.isSynthetic && (
+            <p
+              role="status"
+              className="rounded-control bg-brand-subtle p-4 text-secondary"
+            >
+              Synthetic demo record. These examples do not represent real
+              patient treatment, prescriptions or files.
+            </p>
+          )}
+          {data.teeth.length === 0 && (
+            <p className="rounded-card border border-line bg-surface p-5 text-secondary">
+              No teeth recorded yet. Unrecorded teeth are not assessed as
+              healthy.
+            </p>
+          )}
+          <div className="grid min-w-0 items-start gap-6 min-[90rem]:grid-cols-[minmax(0,1fr)_340px] print:block">
+            <ToothChart
+              data={data}
+              selectedTooth={selectedTooth}
+              onSelect={setSelectedTooth}
+            />
+            <ToothDetail key={selectedTooth} number={selectedTooth} />
+          </div>
+          <RecordHistory
+            selection={selection}
+            totals={data.totals}
+            onChange={setSelection}
+            onView={setItem}
+          />
+          <p className="text-caption text-tertiary print:hidden">
+            Printing includes the current view. Full-record PDF export and file
+            downloads will be connected separately.
+          </p>
+          {item && (
+            <RecordItemDialog
+              item={item}
+              timezone={data.timezone}
+              onClose={() => setItem(null)}
+            />
+          )}
+        </main>
+      )}
     </PortalShell>
   );
 };

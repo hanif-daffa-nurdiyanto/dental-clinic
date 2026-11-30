@@ -856,3 +856,15 @@ Status: alur `/create-account` → `/clinic-agreement` → `/health-check` → H
 - TypeScript, scoped lint dan diff check lulus. Browser localhost:3000 pengguna lulus untuk shell DOM persisten, delayed-content skeleton, active navigation, cached return, booking/detail, mobile navigation serta logout/private revisit. Tidak menjalankan full build atau membuat/merestart server; workspace sintetis dibersihkan.
 - Tidak ada kandidat feedback framework baru: perilaku ini sesuai dokumentasi; boundary yang kurang telah diperbaiki. M21 masih milestone berikutnya, M13 tetap ditunda.
 - Saran commit: `fix(portal): isolate runtime pathname behind suspense`.
+
+## 2026-11-30 — M21 selesai: Dental record dan tooth chart DB
+
+- Menghubungkan overview/chart/legend/count, selected tooth/note/history, treatment list, pagination serta tab files/prescriptions ke graph klinis M20. Menghapus fixture aktif tanggal/nama/status-count/treatment dan riwayat khusus tooth 36; tampilan synthetic diberi penanda jelas.
+- Menambahkan API overview/history/tooth dan file/prescription metadata dengan requirePortalPatient, patient/clinic/workspace dari sesi, strict query, pagination terbatas/stable serta RepeatableRead private/no-store. Foreign/missing file/Rx mendapat 404 identik. DTO tidak menyertakan storage key/checksum atau URL publik.
+- Semua 32 posisi FDI tetap terlihat; yang tidak ada di DB berstatus null/Not recorded, bukan healthy. Status-count dan tab-count aktual; tooth/history kosong serta seluruh record kosong mempunyai empty state yang eksplisit. Visit date/author snapshot/timezone berasal dari DB.
+- TanStack key per scope/patient/tab/page/tooth, signal cancellation, skeleton/loading/error/retry serta cache 60 detik. Tab keyboard navigation dipertahankan, perpindahan tab/tooth mereset pagination. Treatment detail/modal, file metadata dan Rx instructions memakai record yang sama; tidak membuka summary fixture dari ID DB.
+- Print current view tetap tersedia. Full-record PDF mengikuti M24 dan actual file storage/download M23; metadata-only tidak ditawarkan sebagai unduhan tersedia. Visit summary DB akan dihubungkan M22; Home aggregate tetap M31.
+- `test:dental:record` lulus: chart/count/status, selected tooth/history, pagination unik/clamp, file/Rx metadata, auth/input limits, tanpa storage keys, foreign/missing 404, isolasi dua pasien dan empty/unrecorded states. Workspace/user sintetis dibersihkan.
+- Browser localhost:3000 pengguna lulus untuk chart32/legend, selected history/empty, empat treatment/modal, file/resep tabs/details, refresh, mobile overflow, foreign metadata 404 serta empty32-unrecorded. TypeScript, scoped lint dan diff check lulus. Tidak menjalankan full build, migration/seed ulang atau membuat/merestart server. Tidak ada kandidat feedback Next.js baru.
+- Dokumentasi `.doc/dental-record.md`; M21 dicentang selesai. Berikutnya M22 — Visit summary dan rincian pembayaran. M13 tetap ditunda. Perubahan formatter/skeleton dan direktori backups yang ada di workspace tidak dibersihkan atau ditimpa.
+- Saran commit: `feat(dental-record): load scoped chart history and clinical metadata`.

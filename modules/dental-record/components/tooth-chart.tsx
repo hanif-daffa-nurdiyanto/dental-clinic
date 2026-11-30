@@ -1,20 +1,20 @@
 import Image from "next/image";
 import { Badge } from "@/shared/ui";
+import type { RecordOverview } from "../contracts";
 import {
-  teeth,
   upperTeeth,
   lowerTeeth,
   toothStatuses,
-  type Tooth,
 } from "../data/dental-record-data";
 
 type ToothChartProps = {
+  data: RecordOverview;
   selectedTooth: number;
   onSelect: (number: number) => void;
 };
-
 const ToothRow = ({
   numbers,
+  data,
   selectedTooth,
   onSelect,
 }: ToothChartProps & { numbers: number[] }) => (
@@ -26,27 +26,30 @@ const ToothRow = ({
     {[numbers.slice(0, 8), numbers.slice(8)].map((half, index) => (
       <div key={index} className="flex items-center gap-0.5">
         {half.map((number) => {
-          const tooth = teeth.find((item) => item.number === number) as Tooth;
+          const status = data.teeth.find(
+            (item) => item.number === number,
+          )?.status;
+          const appearance = toothStatuses[status ?? "unrecorded"];
           const selected = selectedTooth === number;
           return (
             <button
               key={number}
               type="button"
-              aria-label={`Tooth ${number}, ${toothStatuses[tooth.status].label}`}
+              aria-label={`Tooth ${number}, ${appearance.label}`}
               aria-pressed={selected}
               onClick={() => onSelect(number)}
-              className={`flex shrink-0 flex-col items-center justify-center gap-1 rounded-control border outline-line-brand ${selected ? "h-17.25 w-10.25 border-warning bg-[#fff5df]" : "h-16.5 w-9.5 border-transparent hover:bg-brand-subtle"}`}
+              className={`flex shrink-0 flex-col items-center justify-center gap-1 rounded-control border outline-line-brand ${selected ? "h-17.25 w-10.25 border-line-brand bg-brand-subtle" : "h-16.5 w-9.5 border-transparent hover:bg-brand-subtle"}`}
             >
               <Image
-                src={`/dental-record/tooth-${tooth.status}.svg`}
+                src={`/dental-record/tooth-${status?.toLowerCase() ?? "healthy"}.svg`}
                 width={36}
                 height={36}
                 alt=""
                 aria-hidden="true"
-                className="shrink-0"
+                className={status ? "shrink-0" : "shrink-0 opacity-30"}
               />
               <span
-                className={`text-caption ${tooth.status === "missing" ? "text-disabled" : "text-secondary"}`}
+                className={`text-caption ${status === "MISSING" ? "text-disabled" : "text-secondary"}`}
               >
                 {number}
               </span>
@@ -57,8 +60,7 @@ const ToothRow = ({
     ))}
   </div>
 );
-
-const ToothChart = ({ selectedTooth, onSelect }: ToothChartProps) => (
+const ToothChart = (props: ToothChartProps) => (
   <section
     aria-labelledby="tooth-chart-title"
     className="min-w-0 rounded-card border border-line bg-surface p-5 sm:p-7 print:break-inside-avoid print:p-3"
@@ -69,34 +71,30 @@ const ToothChart = ({ selectedTooth, onSelect }: ToothChartProps) => (
           Tooth chart
         </h2>
         <p className="text-body-s text-secondary">
-          Tap a tooth to see its history
+          Tap a tooth to see its recorded history
         </p>
       </div>
-      <Badge>As of 4 May 2026</Badge>
+      <Badge>
+        {props.data.teeth.length} of {upperTeeth.length + lowerTeeth.length}{" "}
+        recorded
+      </Badge>
     </div>
     <div className="relative overflow-x-auto pb-1 print:overflow-visible">
       <div className="min-w-168.5">
-        <div className="mb-2 flex items-center justify-between text-caption text-tertiary">
-          <span>Your right</span>
-          <h3 className="text-overline">UPPER TEETH</h3>
-          <span>Your left</span>
-        </div>
-        <ToothRow
-          numbers={upperTeeth}
-          selectedTooth={selectedTooth}
-          onSelect={onSelect}
-        />
-        <hr className="my-5 border-line-subtle" />
-        <div className="mb-2 flex items-center justify-between text-caption text-tertiary">
-          <span>Your right</span>
-          <h3 className="text-overline">LOWER TEETH</h3>
-          <span>Your left</span>
-        </div>
-        <ToothRow
-          numbers={lowerTeeth}
-          selectedTooth={selectedTooth}
-          onSelect={onSelect}
-        />
+        {[
+          { label: "UPPER TEETH", numbers: upperTeeth },
+          { label: "LOWER TEETH", numbers: lowerTeeth },
+        ].map((row, index) => (
+          <div key={row.label}>
+            {index > 0 && <hr className="my-5 border-line-subtle" />}
+            <div className="mb-2 flex items-center justify-between text-caption text-tertiary">
+              <span>Your right</span>
+              <h3 className="text-overline">{row.label}</h3>
+              <span>Your left</span>
+            </div>
+            <ToothRow {...props} numbers={row.numbers} />
+          </div>
+        ))}
       </div>
     </div>
     <p className="mt-2 text-caption text-tertiary sm:hidden print:hidden">
@@ -110,7 +108,9 @@ const ToothChart = ({ selectedTooth, onSelect }: ToothChartProps) => (
         >
           <span className={`size-2.5 rounded-full ${status.dot}`} />
           <span>{status.label}</span>
-          <span className="text-tertiary">{status.count}</span>
+          <span className="text-tertiary">
+            {props.data.counts[key as keyof RecordOverview["counts"]]}
+          </span>
         </li>
       ))}
     </ul>

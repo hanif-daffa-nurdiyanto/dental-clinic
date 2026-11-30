@@ -1,94 +1,117 @@
-import Image from "next/image";
-import {
-  toothStatuses,
-  tooth36History,
-  type Tooth,
-} from "../data/dental-record-data";
-import { RecordIcon } from "./record-icon";
+"use client";
 
-const descriptions = {
-  healthy: "Marked healthy in the tooth chart.",
-  filling: "A filling is recorded for this tooth.",
-  watch: "Marked to keep an eye on in the tooth chart.",
-  cavity: "A cavity is recorded in the tooth chart.",
-  crown: "A crown is recorded for this tooth.",
-  missing: "Marked as missing or removed in the tooth chart.",
-} as const;
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Button } from "@/shared/ui";
+import { useQueryScope } from "@/shared/query/query-provider";
+import { usePortalIdentity } from "@/modules/auth/components/portal-session-provider";
+import { toothOptions } from "../queries/record-queries";
+import { toothStatuses } from "../data/dental-record-data";
 
-const ToothDetail = ({ tooth }: { tooth: Tooth }) => (
-  <aside
-    aria-labelledby="selected-tooth-title"
-    aria-live="polite"
-    className="min-w-0 space-y-4 rounded-card border border-line bg-surface p-6"
-  >
-    <div className="flex items-center gap-3.5">
-      <span className="flex size-14 shrink-0 items-center justify-center rounded-tile bg-[#fff5df]">
-        <Image
-          src={
-            tooth.status === "watch"
-              ? "/dental-record/tooth-watch-detail.svg"
-              : `/dental-record/tooth-${tooth.status}.svg`
-          }
-          width={tooth.status === "watch" ? 28 : 36}
-          height={tooth.status === "watch" ? 28 : 36}
-          alt=""
-          aria-hidden="true"
-        />
-      </span>
-      <div>
-        <h2
-          id="selected-tooth-title"
-          className="text-[22px] leading-7.5 font-semibold tracking-[-0.01em]"
-        >
-          Tooth {tooth.number}
-        </h2>
-        <p className="mt-0.5 text-body-s text-secondary">
-          {tooth.number === 36 ? "Lower left first molar" : tooth.quadrant}
-        </p>
-      </div>
-    </div>
-    <div className="inline-flex h-6 items-center gap-1.5 rounded-full border border-line px-2 text-label-s">
-      <span
-        className={`size-1.5 rounded-full ${toothStatuses[tooth.status].dot}`}
-      />
-      {toothStatuses[tooth.status].label}
-    </div>
-    <p>
-      {tooth.number === 36
-        ? "Early enamel wear on the chewing surface. No treatment needed yet; your dentist will re-check it at your next cleaning."
-        : descriptions[tooth.status]}
-    </p>
-    <section className="space-y-2">
-      <h3 className="text-overline text-tertiary">HISTORY</h3>
-      {tooth.number === 36 ? (
-        <dl className="divide-y divide-line-subtle">
-          {tooth36History.map((item) => (
-            <div
-              key={item.date}
-              className="flex items-start gap-4 py-2.5 first:pt-0"
+const ToothDetail = ({ number }: { number: number }) => {
+  const scope = useQueryScope();
+  const identity = usePortalIdentity();
+  const [page, setPage] = useState(1);
+  const query = useQuery(
+    toothOptions(scope, identity?.patient?.id ?? "self", number, page),
+  );
+  const data = query.data;
+  return (
+    <aside
+      aria-labelledby="selected-tooth-title"
+      className="min-w-0 space-y-4 rounded-card border border-line bg-surface p-6 min-[90rem]:sticky min-[90rem]:top-25"
+    >
+      <h2 id="selected-tooth-title" className="text-heading-3">
+        Tooth {number}
+      </h2>
+      {!data ? (
+        query.isError ? (
+          <p role="alert">
+            Could not load tooth history.{" "}
+            <button
+              type="button"
+              onClick={() => void query.refetch()}
+              className="text-brand-foreground underline"
             >
-              <dt className="w-18 shrink-0 text-caption text-tertiary">
-                {item.date}
-              </dt>
-              <dd className="text-body-s">{item.description}</dd>
-            </div>
-          ))}
-        </dl>
+              Try again
+            </button>
+          </p>
+        ) : (
+          <div aria-busy="true">
+            <span role="status" className="sr-only">
+              Loading tooth history…
+            </span>
+            <div
+              aria-hidden="true"
+              className="h-32 rounded-control bg-muted motion-safe:animate-pulse"
+            />
+          </div>
+        )
       ) : (
-        <p className="text-body-s text-tertiary">
-          No additional history is available in this preview.
-        </p>
+        <>
+          <p className="text-label-m">
+            {toothStatuses[data.status ?? "unrecorded"].label}
+          </p>
+          <p className="whitespace-pre-wrap wrap-break-word text-secondary">
+            {data.note ??
+              (data.status
+                ? "No additional note recorded."
+                : "Your dentist has not recorded this tooth yet.")}
+          </p>
+          <section aria-label={`History for tooth ${number}`}>
+            <h3 className="text-overline text-tertiary">HISTORY</h3>
+            {data.history.length === 0 && (
+              <p className="mt-2 text-body-s text-tertiary">
+                No history recorded for this tooth.
+              </p>
+            )}
+            <ol className="mt-2 divide-y divide-line-subtle">
+              {data.history.map((row) => (
+                <li key={row.id} className="space-y-1 py-3">
+                  <p className="text-caption text-tertiary">
+                    {new Intl.DateTimeFormat("en-GB", {
+                      timeZone: data.timezone,
+                      dateStyle: "medium",
+                    }).format(new Date(row.recordedAt))}{" "}
+                    · {row.authorName}
+                  </p>
+                  <p className="text-body-s">{row.description}</p>
+                  <p className="text-caption text-secondary">
+                    {toothStatuses[row.status].label}
+                    {row.isSynthetic && " · Synthetic demo"}
+                  </p>
+                </li>
+              ))}
+            </ol>
+            {data.pages > 1 && (
+              <nav
+                aria-label="Tooth history pages"
+                className="mt-3 flex flex-wrap gap-3"
+              >
+                <Button
+                  variant="secondary"
+                  disabled={data.page <= 1}
+                  onClick={() => setPage(data.page - 1)}
+                >
+                  Previous
+                </Button>
+                <p className="text-caption">
+                  {data.page} / {data.pages}
+                </p>
+                <Button
+                  variant="secondary"
+                  disabled={data.page >= data.pages}
+                  onClick={() => setPage(data.page + 1)}
+                >
+                  Next
+                </Button>
+              </nav>
+            )}
+          </section>
+        </>
       )}
-    </section>
-    {tooth.number === 36 && (
-      <div className="flex items-start gap-3 rounded-tile bg-accent-subtle px-3.5 py-3">
-        <RecordIcon name="tip" />
-        <p className="text-body-s text-secondary">
-          Tip: a soft brush and fluoride toothpaste help protect worn enamel.
-        </p>
-      </div>
-    )}
-  </aside>
-);
+    </aside>
+  );
+};
 
 export { ToothDetail };

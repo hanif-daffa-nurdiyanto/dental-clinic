@@ -1,164 +1,259 @@
-import Link from "next/link";
-import {
-  recordTabs,
-  treatments,
-  type RecordTab,
-  type Treatment,
-} from "../data/dental-record-data";
-import { RecordIcon } from "./record-icon";
+"use client";
+
+import { useQuery } from "@tanstack/react-query";
+import { Button } from "@/shared/ui";
+import { useQueryScope } from "@/shared/query/query-provider";
+import { usePortalIdentity } from "@/modules/auth/components/portal-session-provider";
+import type { RecordItem, RecordOverview, RecordTab } from "../contracts";
+import { historyOptions } from "../queries/record-queries";
+import { recordTabs } from "../data/dental-record-data";
 
 type RecordHistoryProps = {
-  tab: RecordTab;
-  onTabChange: (tab: RecordTab) => void;
-  onView: (treatment: Treatment) => void;
+  selection: { tab: RecordTab; page: number };
+  totals: RecordOverview["totals"];
+  onChange: (selection: { tab: RecordTab; page: number }) => void;
+  onView: (item: RecordItem) => void;
 };
-
-const TreatmentTable = ({
+const RecordHistory = ({
+  selection,
+  totals,
+  onChange,
   onView,
-}: {
-  onView: RecordHistoryProps["onView"];
-}) => (
-  <div className="relative overflow-x-auto">
-    <table className="w-full min-w-187.5 text-left print:min-w-0">
-      <caption className="sr-only">Available treatment history</caption>
-      <thead className="border-b border-line text-caption text-tertiary">
-        <tr>
-          {["Date", "What was done", "Tooth", "Dentist", "Cost", ""].map(
-            (label) => (
-              <th
-                key={label}
-                scope="col"
-                className="px-3 py-3 font-medium first:pl-0 last:pr-0"
-              >
-                {label || <span className="sr-only">Details</span>}
-              </th>
-            ),
-          )}
-        </tr>
-      </thead>
-      <tbody className="divide-y divide-line-subtle">
-        {treatments.map((item) => (
-          <tr key={item.id}>
-            <td className="py-5 pr-3 whitespace-nowrap">{item.date}</td>
-            <td className="px-3 py-5">
-              <p className="font-medium">{item.title}</p>
-              <p className="mt-0.5 text-body-s text-secondary">
-                {item.description}
-              </p>
-            </td>
-            <td className="px-3 py-5">
-              <span className="rounded-control-sm border border-line px-2 py-1 text-caption">
-                {item.tooth}
-              </span>
-            </td>
-            <td className="px-3 py-5 whitespace-nowrap">{item.dentist}</td>
-            <td className="px-3 py-5 whitespace-nowrap">{item.cost}</td>
-            <td className="py-5 pl-3">
-              {item.summaryHref ? (
-                <Link
-                  href={item.summaryHref}
-                  aria-label={`View ${item.title}, ${item.date}`}
-                  className="inline-flex items-center gap-1 text-label-m text-brand-foreground print:hidden"
-                >
-                  View
-                  <RecordIcon name="chevron" />
-                </Link>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => onView(item)}
-                  aria-label={`View ${item.title}, ${item.date}`}
-                  className="inline-flex items-center gap-1 text-label-m text-brand-foreground print:hidden"
-                >
-                  View
-                  <RecordIcon name="chevron" />
-                </button>
-              )}
-            </td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-    <p className="mt-3 text-caption text-tertiary">
-      2 entries available in this preview.
-    </p>
-  </div>
-);
-
-const RecordHistory = ({ tab, onTabChange, onView }: RecordHistoryProps) => (
-  <section
-    aria-label="Dental record history"
-    className="min-w-0 rounded-card border border-line bg-surface p-5 sm:p-7"
-  >
-    <div className="mb-4 flex flex-wrap items-center justify-between gap-4 print:hidden">
-      <div
-        role="tablist"
-        aria-label="Record categories"
-        className="relative flex max-w-full gap-1 overflow-x-auto"
-      >
-        {recordTabs.map((item, index) => (
-          <button
-            key={item.id}
-            id={`tab-${item.id}`}
-            role="tab"
-            type="button"
-            aria-selected={tab === item.id}
-            aria-controls="record-panel"
-            tabIndex={tab === item.id ? 0 : -1}
-            onClick={() => onTabChange(item.id)}
-            onKeyDown={(event) => {
-              const next =
-                event.key === "ArrowRight"
-                  ? (index + 1) % recordTabs.length
-                  : event.key === "ArrowLeft"
-                    ? (index + recordTabs.length - 1) % recordTabs.length
-                    : event.key === "Home"
-                      ? 0
-                      : event.key === "End"
-                        ? recordTabs.length - 1
-                        : -1;
-              if (next < 0) return;
-              event.preventDefault();
-              onTabChange(recordTabs[next].id);
-              document.getElementById(`tab-${recordTabs[next].id}`)?.focus();
-            }}
-            className={`flex h-9 shrink-0 items-center gap-2 rounded-control px-3 text-label-m ${tab === item.id ? "bg-brand-subtle text-brand-foreground" : "text-secondary hover:bg-subtle"}`}
-          >
-            {item.label}
-            <span className="text-caption text-tertiary">{item.count}</span>
-          </button>
-        ))}
-      </div>
-      <p className="text-body-s text-tertiary">5 visits since June 2025</p>
-    </div>
-    <h2 className="mb-3 hidden text-heading-3 print:block">
-      Available treatments
-    </h2>
-    <div
-      id="record-panel"
-      role="tabpanel"
-      aria-labelledby={`tab-${tab}`}
-      tabIndex={0}
-      className="outline-line-brand print:hidden"
+}: RecordHistoryProps) => {
+  const scope = useQueryScope();
+  const identity = usePortalIdentity();
+  const query = useQuery(
+    historyOptions(
+      scope,
+      identity?.patient?.id ?? "self",
+      selection.tab,
+      selection.page,
+    ),
+  );
+  const data = query.data;
+  const date = (value: string) =>
+    new Intl.DateTimeFormat("en-GB", {
+      timeZone: data?.timezone ?? "UTC",
+      dateStyle: "medium",
+    }).format(new Date(value));
+  return (
+    <section
+      aria-label="Dental record history"
+      className="min-w-0 rounded-card border border-line bg-surface p-5 sm:p-7"
     >
-      {tab === "treatments" && <TreatmentTable onView={onView} />}
-      {tab !== "treatments" && (
-        <div className="rounded-tile bg-app px-5 py-10 text-center">
-          <h3 className="text-heading-3">
-            {tab === "files" ? "X-rays & files" : "Prescriptions"}
-          </h3>
-          <p className="mx-auto mt-2 max-w-md text-secondary">
-            {tab === "files"
-              ? "File previews and downloads are not included in this design preview."
-              : "Prescription details are not included in this design preview."}
-          </p>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
+        <div
+          role="tablist"
+          aria-label="Record categories"
+          className="relative flex max-w-full gap-1 overflow-x-auto"
+        >
+          {recordTabs.map((item, index) => (
+            <button
+              key={item.id}
+              id={`tab-${item.id}`}
+              role="tab"
+              type="button"
+              aria-selected={selection.tab === item.id}
+              aria-controls="record-panel"
+              tabIndex={selection.tab === item.id ? 0 : -1}
+              onClick={() => onChange({ tab: item.id, page: 1 })}
+              onKeyDown={(event) => {
+                const next =
+                  event.key === "ArrowRight"
+                    ? (index + 1) % recordTabs.length
+                    : event.key === "ArrowLeft"
+                      ? (index + recordTabs.length - 1) % recordTabs.length
+                      : event.key === "Home"
+                        ? 0
+                        : event.key === "End"
+                          ? recordTabs.length - 1
+                          : -1;
+                if (next < 0) return;
+                event.preventDefault();
+                onChange({ tab: recordTabs[next].id, page: 1 });
+                document.getElementById(`tab-${recordTabs[next].id}`)?.focus();
+              }}
+              className={`flex h-9 shrink-0 items-center gap-2 rounded-control px-3 text-label-m ${selection.tab === item.id ? "bg-brand-subtle text-brand-foreground" : "text-secondary hover:bg-subtle"}`}
+            >
+              {item.label}
+              <span className="text-caption text-tertiary">
+                {totals[item.id]}
+              </span>
+            </button>
+          ))}
         </div>
-      )}
-    </div>
-    <div className="hidden print:block">
-      <TreatmentTable onView={onView} />
-    </div>
-  </section>
-);
+        <p className="text-body-s text-tertiary">
+          {totals.visits} recorded visits
+        </p>
+      </div>
+      <div
+        id="record-panel"
+        role="tabpanel"
+        aria-labelledby={`tab-${selection.tab}`}
+        tabIndex={0}
+        className="outline-line-brand"
+      >
+        {query.isError && (
+          <p role="alert" className="mb-3 text-danger-foreground">
+            Could not refresh this history.{" "}
+            <button
+              type="button"
+              onClick={() => void query.refetch()}
+              className="underline"
+            >
+              Try again
+            </button>
+          </p>
+        )}
+        {!data && !query.isError && (
+          <div aria-busy="true">
+            <p role="status" className="sr-only">
+              Loading record history…
+            </p>
+            <div
+              aria-hidden="true"
+              className="space-y-4 motion-safe:animate-pulse"
+            >
+              {[1, 2, 3].map((row) => (
+                <div key={row} className="h-20 rounded-control bg-muted" />
+              ))}
+            </div>
+          </div>
+        )}
+        {data && (
+          <>
+            {data.items.length === 0 && (
+              <div className="rounded-tile bg-app px-5 py-10 text-center">
+                <h3 className="text-heading-3">
+                  No {selection.tab === "files" ? "files" : selection.tab}{" "}
+                  recorded
+                </h3>
+                <p className="mt-2 text-secondary">
+                  Your clinic has not added any entries in this category.
+                </p>
+              </div>
+            )}
+            {data.items.length > 0 && (
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-160 text-left">
+                  <caption className="sr-only">
+                    {recordTabs.find((tab) => tab.id === selection.tab)?.label}{" "}
+                    history
+                  </caption>
+                  <thead className="border-b border-line text-caption text-tertiary">
+                    <tr>
+                      {["Date", "Record", "Dentist", "Details", ""].map(
+                        (label, index) => (
+                          <th
+                            key={index}
+                            scope="col"
+                            className="px-3 py-3 font-medium first:pl-0 last:pr-0"
+                          >
+                            {label || (
+                              <span className="sr-only">View record</span>
+                            )}
+                          </th>
+                        ),
+                      )}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-line-subtle">
+                    {data.items.map((item) => (
+                      <tr key={item.id}>
+                        <td className="py-5 pr-3 whitespace-nowrap">
+                          {date(
+                            item.kind === "files"
+                              ? item.recordedAt
+                              : item.kind === "prescriptions"
+                                ? item.issuedAt
+                                : item.occurredAt,
+                          )}
+                        </td>
+                        <td className="px-3 py-5">
+                          <p className="font-medium">
+                            {item.kind === "treatments"
+                              ? item.title
+                              : item.label}
+                          </p>
+                          {item.kind === "treatments" && (
+                            <p className="mt-0.5 text-body-s text-secondary">
+                              {item.description}
+                            </p>
+                          )}
+                          {item.isSynthetic && (
+                            <p className="mt-1 text-caption text-tertiary">
+                              Synthetic demo
+                            </p>
+                          )}
+                        </td>
+                        <td className="px-3 py-5">{item.authorName}</td>
+                        <td className="px-3 py-5 text-body-s">
+                          {item.kind === "treatments" ? (
+                            <>
+                              {item.toothNumber
+                                ? `Tooth ${item.toothNumber}`
+                                : "Whole visit"}
+                              <br />
+                              {new Intl.NumberFormat("en-PH", {
+                                style: "currency",
+                                currency: item.currency,
+                              }).format(item.amountMinor / 100)}
+                            </>
+                          ) : item.kind === "files" ? (
+                            <>
+                              {item.category}
+                              <br />
+                              {item.hasStoredFile
+                                ? "Download not connected yet"
+                                : "Metadata only"}
+                            </>
+                          ) : (
+                            "Prescription details"
+                          )}
+                        </td>
+                        <td className="py-5 pl-3">
+                          <button
+                            type="button"
+                            aria-label={`View ${item.kind === "treatments" ? item.title : item.label}`}
+                            onClick={() => onView(item)}
+                            className="text-label-m text-brand-foreground hover:underline"
+                          >
+                            View
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            <nav
+              aria-label="Record history pages"
+              className="mt-5 flex flex-wrap items-center justify-between gap-3"
+            >
+              <Button
+                variant="secondary"
+                disabled={data.page <= 1}
+                onClick={() => onChange({ ...selection, page: data.page - 1 })}
+              >
+                Previous
+              </Button>
+              <p className="text-caption text-secondary">
+                Page {data.page} of {data.pages} · {data.total} entries
+              </p>
+              <Button
+                variant="secondary"
+                disabled={data.page >= data.pages}
+                onClick={() => onChange({ ...selection, page: data.page + 1 })}
+              >
+                Next
+              </Button>
+            </nav>
+          </>
+        )}
+      </div>
+    </section>
+  );
+};
 
 export { RecordHistory };

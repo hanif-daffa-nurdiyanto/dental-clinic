@@ -277,14 +277,14 @@ Dependensi: M06, M16.
 - [x] Simpan versi/sumber consent dan audit pointer yang dibutuhkan; pasien tidak memiliki endpoint untuk mengubah catatan dokter.
 - [x] Selesai bila seed klinis idempotent, relasi valid, dan tidak ada file/prescription palsu yang diklaim berasal dari pasien nyata.
 
-### [ ] M21 — Dental record dan tooth chart
+### [x] M21 — Dental record dan tooth chart
 
 Dependensi: M20.
 
-- [ ] Hubungkan 32 gigi, legend, selected tooth/history, treatment list, pagination, dan tab file/resep ke DB.
-- [ ] Ganti angka fixture dengan aggregate aktual dan empty state untuk konten yang belum ada.
-- [ ] Terapkan ownership pada semua endpoint/read download metadata.
-- [ ] Selesai bila chart, jumlah status, riwayat, dan treatment berasal dari dataset pasien yang sama.
+- [x] Hubungkan 32 gigi, legend, selected tooth/history, treatment list, pagination, dan tab file/resep ke DB.
+- [x] Ganti angka fixture dengan aggregate aktual dan empty state untuk konten yang belum ada.
+- [x] Terapkan ownership pada semua endpoint/read download metadata.
+- [x] Selesai bila chart, jumlah status, riwayat, dan treatment berasal dari dataset pasien yang sama.
 
 ### [ ] M22 — Visit summary dan rincian pembayaran
 

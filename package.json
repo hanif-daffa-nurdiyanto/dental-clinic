@@ -34,7 +34,8 @@
     "test:appointments:reschedule": "node --conditions=react-server --import tsx scripts/check-reschedule-appointment.ts",
     "test:health:profile": "node --conditions=react-server --import tsx scripts/check-health-profile.ts",
     "db:seed:clinical": "node --conditions=react-server --import tsx scripts/seed-clinical.ts",
-    "test:clinical": "node --conditions=react-server --import tsx scripts/check-clinical.ts"
+    "test:clinical": "node --conditions=react-server --import tsx scripts/check-clinical.ts",
+    "test:dental:record": "node --conditions=react-server --import tsx scripts/check-dental-record.ts"
   },
   "dependencies": {
     "@better-auth/prisma-adapter": "1.7.28",
