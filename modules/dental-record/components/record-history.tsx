@@ -205,7 +205,7 @@ const RecordHistory = ({
                               {item.category}
                               <br />
                               {item.hasStoredFile
-                                ? "Download not connected yet"
+                                ? item.downloadable ? "Available to download" : "Download unavailable"
                                 : "Metadata only"}
                             </>
                           ) : (
@@ -221,8 +221,9 @@ const RecordHistory = ({
                           >
                             View
                           </button>
+                          {item.kind === "files" && item.downloadable && <a href={`/api/dental-record/files/${item.id}/download`} download className="mt-2 block text-body-s text-brand-foreground hover:underline">Download file</a>}
                           <Link href={`/dental-record/${item.visitId}`} className="mt-2 block text-body-s text-brand-foreground hover:underline">Visit summary</Link>
-                    </td>
+                        </td>
                       </tr>
                     ))}
                   </tbody>

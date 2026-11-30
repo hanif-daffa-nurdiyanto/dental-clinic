@@ -32,6 +32,14 @@ const serverEnvSchema = z.object({
   BETTER_AUTH_SECRET: z.string().min(32).optional(),
   PEXELS_API_KEY: z.string().min(1).optional(),
   SEED_DEMO_PASSWORD: z.string().min(12).max(128).optional(),
+  STORAGE_DRIVER: z.enum(["filesystem", "s3"]).optional(),
+  STORAGE_LOCAL_PATH: z.string().min(1).default(".data/private"),
+  S3_ENDPOINT: httpUrl.optional(),
+  S3_BUCKET: z.string().min(1).optional(),
+  S3_ACCESS_KEY_ID: z.string().min(1).optional(),
+  S3_SECRET_ACCESS_KEY: z.string().min(1).optional(),
+  S3_REGION: z.string().min(1).optional(),
+  S3_FORCE_PATH_STYLE: booleanFlag.default(true),
   REGISTRATION_CLINIC_ID: z.string().min(1).optional(),
 });
 

@@ -86,7 +86,7 @@ const RecordItemDialog = ({
           {item.byteSize !== null && <p>{item.byteSize} bytes</p>}
           <p className="text-secondary">
             {item.hasStoredFile
-              ? "File metadata is recorded. Download access will be connected separately."
+              ? "File is available to download."
               : "Metadata only. No file is available to download."}
           </p>
         </>
@@ -96,6 +96,7 @@ const RecordItemDialog = ({
           {item.instructions}
         </p>
       )}
+      {item.kind === "files" && item.downloadable && <a href={`/api/dental-record/files/${item.id}/download`} download className="inline-flex text-brand-foreground underline">Download file</a>}
       <Link href={`/dental-record/${item.visitId}`} className="inline-flex text-brand-foreground underline">View visit summary</Link>
       <Button variant="secondary" onClick={() => dialog.current?.close()}>
         Close

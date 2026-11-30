@@ -25,6 +25,7 @@ model User {
   accounts          Account[]
   patient           Patient?
   appointmentEvents AppointmentEvent[]
+  accountAvatar     AccountAvatar?
   onboardingDraft   OnboardingDraft?
   isDemo            Boolean            @default(false)
   demoWorkspace     DemoWorkspace?
@@ -125,12 +126,14 @@ model Patient {
   visits               VisitSummary[]
   toothRecords         ToothRecord[]
   appointments         Appointment[]
+  accountAvatars       AccountAvatar[]
   healthProfile        HealthProfile?
   healthProfileChanges HealthProfileChange[]
   emergencyContact     EmergencyContact?
   agreementAcceptances AgreementAcceptance[]
 
   @@unique([id, clinicId])
+  @@unique([id, userId, clinicId])
   @@unique([clinicId, patientNumber])
   @@index([clinicId])
   @@map("patient")
@@ -732,4 +735,29 @@ model ClinicalAudit {
   @@unique([visitId, version])
   @@index([clinicId])
   @@map("clinical_audit")
+}
+
+model AccountAvatar {
+  userId      String @id
+  clinicId    String
+  patientId   String
+  storageKey  String @unique
+  version     String @db.Uuid
+  byteSize    Int
+  checksum    String @db.VarChar(64)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  user        User @relation(fields: [userId], references: [id], onDelete: Restrict)
+  patient     Patient @relation(fields: [patientId, userId, clinicId], references: [id, userId, clinicId], onDelete: Restrict)
+
+  @@index([clinicId])
+  @@map("account_avatar")
+}
+
+model StorageDeletion {
+  id          String @id @default(cuid())
+  storageKey  String @unique
+  createdAt   DateTime @default(now())
+
+  @@map("storage_deletion")
 }

@@ -36,9 +36,13 @@
     "db:seed:clinical": "node --conditions=react-server --import tsx scripts/seed-clinical.ts",
     "test:clinical": "node --conditions=react-server --import tsx scripts/check-clinical.ts",
     "test:dental:record": "node --conditions=react-server --import tsx scripts/check-dental-record.ts",
-    "test:visit:summary": "node --conditions=react-server --import tsx scripts/check-visit-summary.ts"
+    "test:visit:summary": "node --conditions=react-server --import tsx scripts/check-visit-summary.ts",
+    "storage:cleanup": "node --conditions=react-server --import tsx scripts/cleanup-storage.ts",
+    "test:storage": "node --conditions=react-server --import tsx scripts/check-storage-adapter.ts",
+    "test:private:files": "node --conditions=react-server --import tsx scripts/check-private-files.ts"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1181.0",
     "@better-auth/prisma-adapter": "1.7.28",
     "@next/env": "16.4.6",
     "@prisma/adapter-pg": "7.10.1",
@@ -50,6 +54,7 @@
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "server-only": "^0.0.1",
+    "sharp": "^0.35.6",
     "zod": "^4.6.7"
   },
   "devDependencies": {

@@ -295,14 +295,14 @@ Dependensi: M21.
 - [x] Perlakukan receipt sebagai data pembayaran yang sah; jangan otomatis menandai semua visit Paid.
 - [x] Selesai bila beberapa kunjungan berbeda bisa dibuka dan total pembayaran konsisten dengan item biaya.
 
-### [ ] M23 — Storage file privat dan foto akun
+### [x] M23 — Storage file privat dan foto akun
 
 Dependensi: M22.
 
-- [ ] Buat adapter storage: filesystem privat untuk development dan S3-compatible untuk deployment melalui env tambahan.
-- [ ] Implementasikan upload avatar dengan validasi ukuran/tipe nyata, nama acak, dan penggantian file lama yang terkendali.
-- [ ] Download medical file memeriksa session/ownership dan memakai akses privat/signed URL berumur pendek; jangan taruh file pasien di `public/`.
-- [ ] Selesai bila foto tersimpan dan file pasien tidak bisa diunduh lewat URL publik atau ID milik pasien lain. Deployment menunggu storage yang sesuai platform.
+- [x] Buat adapter storage: filesystem privat untuk development dan S3-compatible untuk deployment melalui env tambahan.
+- [x] Implementasikan upload avatar dengan validasi ukuran/tipe nyata, nama acak, dan penggantian file lama yang terkendali.
+- [x] Download medical file memeriksa session/ownership dan memakai akses privat/signed URL berumur pendek; jangan taruh file pasien di `public/`.
+- [x] Selesai bila foto tersimpan dan file pasien tidak bisa diunduh lewat URL publik atau ID milik pasien lain. Deployment menunggu storage yang sesuai platform.
 
 ### [ ] M24 — PDF, receipt, dan agreement download
 

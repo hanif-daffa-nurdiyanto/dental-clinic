@@ -21,7 +21,7 @@ const SettingsScreen = () => {
           <PersonalDetailsForm onSave={setDetails} />
           <SettingsReminders details={details} />
           <SettingsAccountSections />
-          <p className="text-caption text-tertiary">Design preview. Changes and photos stay on this page until you leave or refresh; nothing is uploaded or saved to a clinic account.</p>
+          <p className="text-caption text-tertiary">Profile photos are saved to your account. Personal details, reminders and security controls on this page remain previews.</p>
         </div>
       </main>
     </PortalShell>

@@ -1,4 +1,5 @@
 import "server-only";
+import { ownsStorageKey } from "@/shared/server/storage/keys";
 import { z } from "zod";
 import { database } from "@/shared/server/database/client";
 import type { MedicalFile, Prescription, VisitSummary } from "@/shared/generated/prisma/client";
@@ -7,7 +8,7 @@ import { parseInput } from "@/shared/server/api-response";
 import { toothNumberSchema, toothInputSchema, historyInputSchema, overviewSchema, historySchema, toothDetailSchema, fileSchema, prescriptionSchema } from "../contracts";
 
 const visitDto = (visit: VisitSummary) => ({ visitId: visit.id, occurredAt: visit.occurredAt.toISOString(), authorName: visit.authorName, isSynthetic: visit.isSynthetic });
-const fileDto = (file: MedicalFile, visit: VisitSummary) => fileSchema.parse({ kind: "files", id: file.id, ...visitDto(visit), isSynthetic: file.isSynthetic || visit.isSynthetic, label: file.label, category: file.category, mimeType: file.mimeType, byteSize: file.byteSize, recordedAt: file.recordedAt.toISOString(), hasStoredFile: file.storageKey !== null, downloadable: false });
+const fileDto = (file: MedicalFile, visit: VisitSummary) => fileSchema.parse({ kind: "files", id: file.id, ...visitDto(visit), isSynthetic: file.isSynthetic || visit.isSynthetic, label: file.label, category: file.category, mimeType: file.mimeType, byteSize: file.byteSize, recordedAt: file.recordedAt.toISOString(), hasStoredFile: file.storageKey !== null, downloadable: Boolean(file.storageKey && file.byteSize && file.checksum && ownsStorageKey(file.storageKey, "medical", file.clinicId, file.patientId)) });
 const prescriptionDto = (row: Prescription, visit: VisitSummary) => prescriptionSchema.parse({ kind: "prescriptions", id: row.id, ...visitDto(visit), isSynthetic: row.isSynthetic || visit.isSynthetic, label: row.label, instructions: row.instructions, issuedAt: row.issuedAt.toISOString() });
 const getRecordOverview = async (input: unknown, headers: Headers) => {
   parseInput(z.object({}).strict(), input);
