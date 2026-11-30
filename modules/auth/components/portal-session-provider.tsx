@@ -1,12 +1,12 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
+import { PortalContentSkeleton } from "@/modules/portal/components/portal-content-skeleton";
 import { authClient } from "../auth-client";
 import type { Me } from "../schemas/me-schema";
 
-const PortalIdentityContext = createContext<Me | null>(null);
-const usePortalIdentity = () => useContext(PortalIdentityContext);
+import { PortalIdentityContext, usePortalIdentity } from "./portal-identity-context";
 const PortalSessionProvider = ({ identity, path, children }: { identity: Me; path: string; children: ReactNode }) => {
   const { data, isPending, error, refetch } = authClient.useSession();
   const router = useRouter();
@@ -23,7 +23,7 @@ const PortalSessionProvider = ({ identity, path, children }: { identity: Me; pat
       router.refresh();
     }
   }, [isPending, matches, expired, path, router]);
-  if (isPending || error || !matches || expired) return <div role="status" className="p-6 text-secondary">Checking your session…</div>;
+  if (isPending || error || !matches || expired) return <PortalContentSkeleton />;
   return <PortalIdentityContext value={identity}>{children}</PortalIdentityContext>;
 };
 

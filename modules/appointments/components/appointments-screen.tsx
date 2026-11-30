@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { PortalShell } from "@/modules/portal";
+import { PortalContentSkeleton } from "@/modules/portal/components/portal-content-skeleton";
 import { Button } from "@/shared/ui";
 import { useQueryScope } from "@/shared/query/query-provider";
 import { usePortalIdentity } from "@/modules/auth/components/portal-session-provider";
@@ -29,7 +30,7 @@ const AppointmentsScreen = () => {
     finally { setExporting(false); }
   };
   const data = query.data;
-  if (!data) return <PortalShell active="appointments" title="My appointments" subtitle="Your visits and booking history"><p role={query.isError ? "alert" : "status"} className="p-6">{query.isError ? "Could not load appointments. Refresh to try again." : "Loading appointments…"}</p></PortalShell>;
+  if (!data) return <PortalShell active="appointments" title="My appointments" subtitle="Your visits and booking history">{query.isError ? <p role="alert" className="p-6">Could not load appointments. Refresh to try again.</p> : <PortalContentSkeleton variant="list" />}</PortalShell>;
   const items = data.items.map((row) => appointmentView(row, data.asOf));
   const groups = [{ title: "Coming up", items: items.filter((row) => row.status === "upcoming") }, { title: selection.filter === "cancelled" ? "Cancelled visits" : "Visit history", items: items.filter((row) => row.status !== "upcoming") }];
   return <PortalShell active="appointments" title="My appointments" subtitle={`${data.counts.upcoming} upcoming · ${data.counts.completed} past · ${data.counts.cancelled} cancelled`}><main id="main-content" className="space-y-6 px-4 pt-7 pb-24 sm:px-6 xl:px-10"><h1 className="sr-only">My appointments</h1>

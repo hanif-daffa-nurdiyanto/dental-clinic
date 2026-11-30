@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 5,
+  "triggerReason": "non-obvious-workaround",
+  "title": "Added client exports rendered undefined on the server during development",
+  "setup": {
+    "mode": "development",
+    "bundler": "turbopack",
+    "relevantFeatures": [
+      "Client Components",
+      "Shared layouts",
+      "Hot reloading"
+    ]
+  },
+  "steps": [
+    "Keep a development server running with client modules already loaded.",
+    "Add named client exports and use them in a new shared layout while grouping existing routes.",
+    "Request the page through server rendering and open an authenticated browser page."
+  ],
+  "observed": [
+    "Server rendering repeatedly returned an invalid element type error for an undefined component.",
+    "The authenticated page displayed after client hydration."
+  ],
+  "expected": "New client exports should resolve consistently in server rendering and client hydration during development.",
+  "comparison": "Extracting the frame and identity context into new modules restored server rendering without restarting the server.",
+  "frequency": "reproduced",
+  "outcome": "worked-around",
+  "nextVersion": "16.4.6",
+  "agent": "Codex"
+}

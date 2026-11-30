@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { PortalShell } from "@/modules/portal";
+import { PortalContentSkeleton } from "@/modules/portal/components/portal-content-skeleton";
 import { useQuery } from "@tanstack/react-query";
 import { fetchApi } from "@/shared/api/fetch-api";
 import { useQueryScope } from "@/shared/query/query-provider";
@@ -17,7 +18,7 @@ import { BookingConfirmation } from "./booking-confirmation";
 const BookingScreen = () => {
   const scope = useQueryScope();
   const catalog = useQuery({ queryKey: scope ? [...queryKeys.session(scope), "booking-catalog"] : ["anonymous", "booking-catalog"], queryFn: ({ signal }) => fetchApi("/api/booking/catalog", { schema: catalogSchema, signal }), enabled: Boolean(scope), staleTime: 300_000 });
-  if (!catalog.data || catalog.data.services.length === 0) return <PortalShell active="booking" title="Book an appointment"><p role={catalog.isError ? "alert" : "status"} className="p-6">{catalog.isError ? "Could not load the clinic catalog. Refresh to try again." : catalog.data ? "No services are currently available." : "Loading clinic services…"}</p></PortalShell>;
+  if (!catalog.data || catalog.data.services.length === 0) return <PortalShell active="booking" title="Book an appointment">{!catalog.isError && !catalog.data ? <PortalContentSkeleton variant="booking" /> : <p role={catalog.isError ? "alert" : "status"} className="p-6">{catalog.isError ? "Could not load the clinic catalog. Refresh to try again." : "No services are currently available."}</p>}</PortalShell>;
   return <LiveBookingScreen key={JSON.stringify(catalog.data.services)} catalog={catalog.data} />;
 };
 const LiveBookingScreen = ({ catalog }: { catalog: z.infer<typeof catalogSchema> }) => {

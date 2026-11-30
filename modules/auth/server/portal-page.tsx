@@ -1,4 +1,5 @@
 import "server-only";
+import { PortalContentSkeleton } from "@/modules/portal/components/portal-content-skeleton";
 import { Suspense, type ReactNode } from "react";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
@@ -7,7 +8,7 @@ import { getMe } from "./get-me";
 import { postLoginPath, safePortalPath } from "../redirects";
 import { PortalSessionProvider } from "../components/portal-session-provider";
 
-const PortalLoading = () => <div role="status" className="p-6 text-secondary">Checking portal access…</div>;
+const PortalLoading = () => <PortalContentSkeleton />;
 const ProtectedPortal = async ({ path, children }: { path: string; children: ReactNode }) => {
   const identity = await getMe(await headers()).catch((error: unknown) => {
     if (error instanceof AuthorizationError) {

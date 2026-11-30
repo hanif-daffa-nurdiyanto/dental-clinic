@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Button } from "@/shared/ui";
 import { useQuery } from "@tanstack/react-query";
 import { PortalShell } from "@/modules/portal";
+import { PortalContentSkeleton } from "@/modules/portal/components/portal-content-skeleton";
 import { fetchApi } from "@/shared/api/fetch-api";
 import { useQueryScope } from "@/shared/query/query-provider";
 import { queryKeys } from "@/shared/query/query-keys";
@@ -38,7 +39,7 @@ const HealthProfileScreen = () => {
   const queryKey = scope ? [...queryKeys.session(scope), "health-profile"] : ["anonymous", "health-profile"];
   const query = useQuery({ queryKey, queryFn: ({ signal }) => fetchApi("/api/health-profile", { schema: healthProfileDtoSchema, signal }), enabled: Boolean(scope), staleTime: 60_000 });
   const data = query.data;
-  if (!data) return <PortalShell active="profile" title="Health profile" subtitle="What your dental team knows about your health."><p role={query.isError ? "alert" : "status"} className="p-6">{query.isError ? "Could not load your health profile. Refresh to try again." : "Loading health profile…"}</p></PortalShell>;
+  if (!data) return <PortalShell active="profile" title="Health profile" subtitle="What your dental team knows about your health.">{query.isError ? <p role="alert" className="p-6">Could not load your health profile. Refresh to try again.</p> : <PortalContentSkeleton variant="profile" />}</PortalShell>;
   const answers = data.answers;
   const progress = getHealthProgress(answers);
   const highlights = { doctorCare: answerText(answers, "DOCTOR_CARE"), surgery: answerText(answers, "SURGERY"), surgeryDetails: answers.surgeryDetails ?? "", medication: answerText(answers, "MEDICATION"), medicationName: answers.medicationDetails ?? "", medicationFrequency: "", allergies: answerText(answers, "ALLERGIES"), allergyNote: "", conditions: answerText(answers, "CONDITIONS"), conditionNote: "", contactName: data.contact?.name ?? "", contactRelationship: data.contact?.relationship ?? "", contactPhone: data.contact?.phone ?? "" };

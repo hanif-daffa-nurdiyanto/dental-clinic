@@ -837,3 +837,14 @@ Status: alur `/create-account` → `/clinic-agreement` → `/health-check` → H
 - TypeScript, scoped lint dan diff check lulus. Tidak menjalankan full build, browser UI atau membuat/merestart server; perubahan milestone ini hanya schema/seed/demo graph. Tidak ada kandidat feedback Next.js baru.
 - Dokumentasi `.doc/clinical-seed.md`; checklist M20 selesai. UI dental record/summary masih preview sampai M21/M22, file storage M23. Berikutnya M21 — Dental record dan tooth chart. M13 tetap ditunda.
 - Saran commit: `feat(clinical): add scoped records and idempotent synthetic seed`.
+
+## 2026-11-30 — Perbaikan navigasi portal dan skeleton sebelum M21
+
+- Memindahkan route portal ke grup `(portal)` dengan URL tetap dan layout PortalFrame persisten. Sidebar/header/mobile menu/notifications/action provider dimiliki layout; PortalShell screen hanya mengirim metadata dan merender konten. Active route mengikuti pathname sehingga highlight/header segera sesuai tujuan.
+- Mengganti Checking portal access/session dengan skeleton area konten. Loading awal appointment/profile/catalog memakai skeleton yang sesuai, availability booking skeleton slot lokal. Reduced motion dihormati dan status loading tersedia untuk screen reader; error/empty state tetap dibedakan.
+- Shell memakai cache query bootstrap identity yang sama. Per-page getMe/onboarding, session mismatch/expiry, server detail ownership dan auth/scope setiap API dipertahankan. Tidak mengandalkan layout sebagai satu-satunya authorization; logout/session/workspace change tetap membuang scope cache lama.
+- Browser localhost:3000 pengguna lulus untuk DOM sidebar/header persisten lintas navigasi, delayed-profile skeleton, active navigation, cached return tanpa repeat profile fetch, booking/detail, mobile menu tanpa overflow, logout/private revisit redirect login tanpa appointment reference. Bootstrap awal dapat mengganti cache scope; selector pengujian menunggu bootstrap dan memperhitungkan badge pada link.
+- SSR sempat menerima newly added client export sebagai undefined sementara halaman client bisa tampil. Pemisahan frame/identity context ke modul baru memulihkan SSR tanpa restart; root cause internal belum ditetapkan. Draft feedback Next.js disiapkan sesuai AGENTS, tidak dikirim otomatis.
+- next typegen, TypeScript, scoped lint dan diff check lulus. Tidak menjalankan full build/migration/seed atau membuat/merestart server. Workspace/user sintetis pengujian dibersihkan.
+- Dokumentasi `.doc/portal-navigation.md`. Perbaikan ini mendahului M21; checklist milestone fungsional tidak dimajukan. M13 tetap ditunda.
+- Saran commit: `fix(portal): preserve navigation shell and add content skeletons`.
