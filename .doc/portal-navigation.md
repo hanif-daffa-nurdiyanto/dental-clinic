@@ -20,3 +20,7 @@ Saat bootstrap pertama kali menemukan workspace, QueryProvider masih dapat berga
 - Saat menambah named client exports ke modul yang sudah dimuat dev server, SSR sempat mendapat element undefined sementara client hydration menampilkan halaman. Pemisahan frame/identity context ke modul baru memulihkan SSR tanpa restart; penyebab internal tidak ditetapkan. Kandidat feedback Next.js disiapkan terpisah sesuai AGENTS, tidak dikirim otomatis.
 
 Milestone fungsional berikutnya tetap M21; M13 masih ditunda.
+
+## Perbaikan dynamic pathname
+
+Runtime pathname sekarang dibaca hanya oleh PortalRouteObserver di dalam Suspense fallback null. Frame/PortalShell menerima pathname melalui state/context; chrome persisten berada di luar boundary. Ini memperbaiki Blocking Route pada dynamic appointment IDs yang belum diketahui saat prerender tanpa menonaktifkan instant navigation. TypeScript/lint dan pemeriksaan navigasi/detail/logout browser lulus; tanpa full build.

@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode, type Dispatch, type SetStateAction } from "react";
+import { createContext, Suspense, useContext, useEffect, useRef, useState, type ReactNode, type Dispatch, type SetStateAction } from "react";
 import { usePathname } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { useQueryScope } from "@/shared/query/query-provider";
@@ -51,7 +51,14 @@ const PortalChrome = ({ children, active = "home", title = "Home", subtitle = "F
 };
 
 type PortalMetadata = Omit<PortalShellProps, "children"> & { path: string };
-const PortalMetadataContext = createContext<Dispatch<SetStateAction<PortalMetadata | null>> | null>(null);
+type PortalMetadataContextValue = { pathname: string; setMetadata: Dispatch<SetStateAction<PortalMetadata | null>> };
+const PortalMetadataContext = createContext<PortalMetadataContextValue | null>(null);
+// Only this observer reads runtime URL data. The persistent chrome stays outside Suspense.
+const PortalRouteObserver = ({ onChange }: { onChange: (pathname: string) => void }) => {
+  const pathname = usePathname();
+  useEffect(() => { onChange(pathname); }, [pathname, onChange]);
+  return null;
+};
 const routeMetadata = (path: string): Omit<PortalShellProps, "children"> => {
   if (path.startsWith("/book-appointment")) return { active: "booking", title: "Book an appointment", subtitle: "" };
   if (path.startsWith("/my-appointments")) return { active: "appointments", title: path.endsWith("/reschedule") ? "Reschedule appointment" : "My appointments", subtitle: "" };
@@ -61,17 +68,18 @@ const routeMetadata = (path: string): Omit<PortalShellProps, "children"> => {
   return { active: "home", title: "Home", subtitle: "" };
 };
 const PortalFrame = ({ children }: { children: ReactNode }) => {
-  const pathname = usePathname();
+  const [pathname, setPathname] = useState("");
   const scope = useQueryScope();
   // Reuse the existing session bootstrap query; navigation does not own the shell.
   const identity = useQuery(meQueryOptions(scope, true));
   const [metadata, setMetadata] = useState<PortalMetadata | null>(null);
   const chrome = metadata?.path === pathname ? metadata : routeMetadata(pathname);
-  return <PortalIdentityProvider identity={identity.data ?? null}><PortalMetadataContext value={setMetadata}><PortalChrome {...chrome}>{children}</PortalChrome></PortalMetadataContext></PortalIdentityProvider>;
+  return <PortalIdentityProvider identity={identity.data ?? null}><PortalMetadataContext value={{ pathname, setMetadata }}><PortalChrome {...chrome}><Suspense fallback={null}><PortalRouteObserver onChange={setPathname} /></Suspense>{children}</PortalChrome></PortalMetadataContext></PortalIdentityProvider>;
 };
 const PortalShell = ({ children, active, title, subtitle, showBookingAction }: PortalShellProps) => {
-  const setMetadata = useContext(PortalMetadataContext);
-  const pathname = usePathname();
+  const metadataContext = useContext(PortalMetadataContext);
+  const setMetadata = metadataContext?.setMetadata;
+  const pathname = metadataContext?.pathname ?? "";
   useEffect(() => { if (setMetadata) setMetadata({ path: pathname, active, title, subtitle, showBookingAction }); }, [setMetadata, pathname, active, title, subtitle, showBookingAction]);
   if (!setMetadata) return <PortalChrome active={active} title={title} subtitle={subtitle} showBookingAction={showBookingAction}>{children}</PortalChrome>;
   return children;

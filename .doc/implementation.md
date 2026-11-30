@@ -848,3 +848,11 @@ Status: alur `/create-account` → `/clinic-agreement` → `/health-check` → H
 - next typegen, TypeScript, scoped lint dan diff check lulus. Tidak menjalankan full build/migration/seed atau membuat/merestart server. Workspace/user sintetis pengujian dibersihkan.
 - Dokumentasi `.doc/portal-navigation.md`. Perbaikan ini mendahului M21; checklist milestone fungsional tidak dimajukan. M13 tetap ditunda.
 - Saran commit: `fix(portal): preserve navigation shell and add content skeletons`.
+
+## 2026-11-30 — Fix URL hook pada dynamic portal route
+
+- Memperbaiki Blocking Route pada detail appointment: usePathname di PortalFrame/PortalShell sebelumnya berada di luar Suspense. Dokumentasi usePathname dari Next.js terpasang menjelaskan kebutuhan boundary pada dynamic params yang belum diketahui saat prerender.
+- Mengisolasi satu-satunya usePathname ke PortalRouteObserver di dalam Suspense fallback null. Observer mengirim pathname ke context/state frame; PortalFrame dan PortalShell tidak lagi membaca URL runtime secara langsung. Sidebar/header serta konten tetap di luar boundary observer sehingga tidak diganti fallback ketika pathname menunggu runtime.
+- TypeScript, scoped lint dan diff check lulus. Browser localhost:3000 pengguna lulus untuk shell DOM persisten, delayed-content skeleton, active navigation, cached return, booking/detail, mobile navigation serta logout/private revisit. Tidak menjalankan full build atau membuat/merestart server; workspace sintetis dibersihkan.
+- Tidak ada kandidat feedback framework baru: perilaku ini sesuai dokumentasi; boundary yang kurang telah diperbaiki. M21 masih milestone berikutnya, M13 tetap ditunda.
+- Saran commit: `fix(portal): isolate runtime pathname behind suspense`.
