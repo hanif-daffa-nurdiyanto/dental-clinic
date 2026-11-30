@@ -1,4 +1,5 @@
 import "server-only";
+import type { Prisma } from "@/shared/generated/prisma/client";
 import { database } from "@/shared/server/database/client";
 import { requirePortalPatient, AuthorizationError } from "@/shared/server/session";
 import { parseInput } from "@/shared/server/api-response";
@@ -14,7 +15,7 @@ const getBookingCatalog = async (headers: Headers) => {
     database.dentist.findMany({ where: { clinicId: scope.clinicId, isActive: true }, orderBy: { id: "asc" }, include: { services: { where: { service: { isActive: true } }, select: { serviceId: true } } } }),
   ]);
   const today = clinicDate(new Date(), scope.timezone);
-  return catalogSchema.parse({ clinicId: clinic.id, clinicName: clinic.name, timezone: scope.timezone, today, maxDate: addDays(today, 120), services, dentists: dentists.map((row) => ({ id: row.id, name: row.name, serviceIds: row.services.map((link) => link.serviceId) })) });
+  return catalogSchema.parse({ clinicId: clinic.id, clinicName: clinic.name, cancellationNoticeMinutes: clinic.cancellationNoticeMinutes, timezone: scope.timezone, today, maxDate: addDays(today, 120), services, dentists: dentists.map((row) => ({ id: row.id, name: row.name, serviceIds: row.services.map((link) => link.serviceId) })) });
 };
 const getBookingAvailability = async (input: unknown, headers: Headers) => {
   const scope = await requirePortalPatient(headers);
@@ -24,18 +25,20 @@ const getBookingAvailability = async (input: unknown, headers: Headers) => {
   if (parsed.date < today || parsed.date > addDays(today, 120)) return availabilitySchema.parse({ date: parsed.date, timezone: scope.timezone, slots: [] });
   const service = await database.service.findFirst({ where: { id: parsed.serviceId, clinicId: scope.clinicId, isActive: true } });
   if (!service) throw new AuthorizationError(403, "SERVICE_UNAVAILABLE");
-  const dentists = await database.dentist.findMany({ where: { clinicId: scope.clinicId, isActive: true, ...(parsed.dentistId && { id: parsed.dentistId }), services: { some: { serviceId: service.id, clinicId: scope.clinicId } } }, select: { id: true }, orderBy: { id: "asc" } });
-  if (parsed.dentistId && dentists.length === 0) throw new AuthorizationError(403, "DENTIST_UNAVAILABLE");
-  const start = clinicInstant(parsed.date, 0, scope.timezone);
-  const end = clinicInstant(parsed.date, 1440, scope.timezone);
-  if (!start || !end) return { date: parsed.date, timezone: scope.timezone, slots: [] };
-  const ids = dentists.map((row) => row.id);
-  const [rules, exceptions, appointments] = await Promise.all([
-    database.availabilityRule.findMany({ where: { clinicId: scope.clinicId, dentistId: { in: ids }, isActive: true, dayOfWeek: new Date(`${parsed.date}T12:00:00Z`).getUTCDay() } }),
-    database.scheduleException.findMany({ where: { clinicId: scope.clinicId, OR: [{ dentistId: null }, { dentistId: { in: ids } }], startsAt: { lt: end }, endsAt: { gt: start } } }),
-    database.appointment.findMany({ where: { clinicId: scope.clinicId, dentistId: { in: ids }, status: { not: "CANCELLED" }, blockedStartsAt: { lt: end }, blockedEndsAt: { gt: start } }, select: { dentistId: true, blockedStartsAt: true, blockedEndsAt: true } }),
-  ]);
-  return availabilitySchema.parse({ date: parsed.date, timezone: scope.timezone, slots: calculateAvailability({ date: parsed.date, timezone: scope.timezone, now, duration: service.durationMinutes, before: service.bufferBeforeMinutes, after: service.bufferAfterMinutes, dentists, rules, exceptions, appointments }) });
+  return availabilitySchema.parse({ date: parsed.date, timezone: scope.timezone, slots: await readAvailability(database, scope.clinicId, scope.timezone, service, parsed.date, parsed.dentistId, now) });
 };
 
-export { getBookingCatalog, getBookingAvailability };
+const readAvailability = async (tx: Prisma.TransactionClient, clinicId: string, timezone: string, service: { id: string; durationMinutes: number; bufferBeforeMinutes: number; bufferAfterMinutes: number }, date: string, dentistId: string | undefined, now: Date) => {
+  const dentists = await tx.dentist.findMany({ where: { clinicId: clinicId, isActive: true, ...(dentistId && { id: dentistId }), services: { some: { serviceId: service.id, clinicId: clinicId } } }, select: { id: true }, orderBy: { id: "asc" } });
+  if (dentistId && dentists.length === 0) throw new AuthorizationError(403, "DENTIST_UNAVAILABLE");
+  const start = clinicInstant(date, 0, timezone);
+  const end = clinicInstant(date, 1440, timezone);
+  if (!start || !end) return [];
+  const ids = dentists.map((row) => row.id);
+  const rules = await tx.availabilityRule.findMany({ where: { clinicId: clinicId, dentistId: { in: ids }, isActive: true, dayOfWeek: new Date(`${date}T12:00:00Z`).getUTCDay() } });
+  const exceptions = await tx.scheduleException.findMany({ where: { clinicId: clinicId, OR: [{ dentistId: null }, { dentistId: { in: ids } }], startsAt: { lt: end }, endsAt: { gt: start } } });
+  const appointments = await tx.appointment.findMany({ where: { clinicId: clinicId, dentistId: { in: ids }, status: { not: "CANCELLED" }, blockedStartsAt: { lt: end }, blockedEndsAt: { gt: start } }, select: { dentistId: true, blockedStartsAt: true, blockedEndsAt: true } });
+  return calculateAvailability({ date: date, timezone: timezone, now, duration: service.durationMinutes, before: service.bufferBeforeMinutes, after: service.bufferAfterMinutes, dentists, rules, exceptions, appointments });
+};
+
+export { getBookingCatalog, getBookingAvailability, readAvailability };

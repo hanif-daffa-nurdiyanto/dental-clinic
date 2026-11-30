@@ -221,14 +221,14 @@ Dependensi: M04, M09.
 - [x] Hubungkan tahap Select booking dengan TanStack Query; hapus jadwal fixture untuk flow aktif.
 - [x] Selesai bila perubahan layanan/dokter/tanggal memperbarui slot dan mengosongkan pilihan waktu yang tidak lagi valid.
 
-### [ ] M15 — Create booking transaksional
+### [x] M15 — Create booking transaksional
 
 Dependensi: M14.
 
-- [ ] Server menghitung harga/durasi dan memvalidasi slot; pasien/dokter tidak dipercaya dari input tanpa otorisasi.
-- [ ] Confirm membuat satu appointment/event secara atomik dengan idempotency; alokasi Any available dentist aman dari race.
-- [ ] Confirmation memakai ID/ref hasil DB; invalidasi availability, appointments, dan Home.
-- [ ] Selesai bila double-submit tidak membuat duplikat dan dua pasien yang berebut slot tidak sama-sama mendapat interval sama.
+- [x] Server menghitung harga/durasi dan memvalidasi slot; pasien/dokter tidak dipercaya dari input tanpa otorisasi.
+- [x] Confirm membuat satu appointment/event secara atomik dengan idempotency; alokasi Any available dentist aman dari race.
+- [x] Confirmation memakai ID/ref hasil DB; invalidasi availability, appointments, dan Home.
+- [x] Selesai bila double-submit tidak membuat duplikat dan dua pasien yang berebut slot tidak sama-sama mendapat interval sama.
 
 ### [ ] M16 — List dan detail appointment
 
