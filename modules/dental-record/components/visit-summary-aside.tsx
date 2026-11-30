@@ -1,117 +1,14 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "@/shared/ui";
-import { fillingVisit } from "../data/visit-summary-data";
-import { RecordPdfButton } from "./record-pdf-button";
+import type { VisitSummaryData } from "../visit-contracts";
 
-const VisitSummaryCost = ({
-  onPrintReceipt,
-}: {
-  onPrintReceipt?: () => void;
-}) => (
-  <section
-    id="visit-summary-cost"
-    aria-label="Visit cost"
-    className="scroll-mt-25 rounded-card border border-line bg-surface p-6 print:break-inside-avoid"
-  >
-    <div className="flex items-center justify-between gap-3">
-      <h2 className="text-heading-3">Cost</h2>
-      <Badge tone="success">Paid</Badge>
-    </div>
-    <dl className="mt-3.5 divide-y divide-line-subtle">
-      {fillingVisit.costs.map((item) => (
-        <div
-          key={item.label}
-          className="flex justify-between gap-3 py-3 text-body-s"
-        >
-          <dt className="text-secondary">{item.label}</dt>
-          <dd>{item.amount}</dd>
-        </div>
-      ))}
-    </dl>
-    <div className="mt-3 flex items-baseline justify-between gap-3">
-      <span>Total</span>
-      <strong className="text-[28px] leading-9 tracking-[-0.02em]">
-        {fillingVisit.total}
-      </strong>
-    </div>
-    {onPrintReceipt && (
-      <div className="mt-2.5 print:hidden">
-        <RecordPdfButton
-          label="Download receipt"
-          title="Save receipt preview as PDF"
-          description="Only the payment breakdown shown here is available. An official clinic receipt is not connected."
-          variant="secondary"
-          className="w-full"
-          onPrint={onPrintReceipt}
-        />
-      </div>
-    )}
-  </section>
-);
-
-const VisitSummaryAside = ({
-  onPrintReceipt,
-  onViewImage,
-}: {
-  onPrintReceipt: () => void;
-  onViewImage: (label: string) => void;
-}) => (
-  <aside
-    aria-label="Visit payment, images, and next step"
-    className="min-w-0 space-y-4"
-  >
-    <VisitSummaryCost onPrintReceipt={onPrintReceipt} />
-    <section
-      aria-labelledby="summary-images-title"
-      className="rounded-card border border-line bg-surface p-6 print:break-inside-avoid"
-    >
-      <h2 id="summary-images-title" className="text-heading-3">
-        From this visit
-      </h2>
-      <div className="mt-3 grid grid-cols-2 gap-2.5">
-        {["Before", "After"].map((label) => (
-          <figure key={label}>
-            <button
-              type="button"
-              aria-label={`View ${label.toLowerCase()} image preview`}
-              onClick={() => onViewImage(label)}
-              className="block w-full rounded-tile focus-visible:outline-2 focus-visible:outline-line-brand"
-            >
-              <Image
-                src="/visit-summary/image-placeholder.svg"
-                width={150}
-                height={96}
-                alt={`${label}: placeholder illustration from the design`}
-                className="w-full rounded-tile"
-              />
-            </button>
-            <figcaption className="mt-1 text-caption text-secondary">
-              {label}
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-    <section
-      aria-labelledby="summary-next-title"
-      className="rounded-card border border-line bg-surface p-6 print:break-inside-avoid"
-    >
-      <p className="text-overline text-tertiary">NEXT STEP</p>
-      <h2 id="summary-next-title" className="mt-2.5 text-title">
-        Cleaning &amp; polish
-      </h2>
-      <p className="mt-2.5 text-body-s text-secondary">
-        Booked for Wed, 14 October at 10:30 AM
-      </p>
-      <Link
-        href="/my-appointments/cleaning-oct-2026"
-        className="mt-2.5 flex h-10 items-center justify-center rounded-control bg-brand-subtle text-button-m text-brand-foreground hover:bg-brand-muted print:hidden"
-      >
-        View appointment
-      </Link>
-    </section>
-  </aside>
+const paymentLabels = { PAID: "Paid", PARTIALLY_PAID: "Partially paid", UNPAID: "Unpaid", NO_CHARGE: "No charge" };
+const VisitSummaryCost = ({ visit }: { visit: VisitSummaryData }) => {
+  const amount = (minor: number) => new Intl.NumberFormat("en-PH", { style: "currency", currency: visit.billing.currency }).format(minor / 100);
+  return <section id="visit-summary-cost" aria-label="Visit cost" className="scroll-mt-25 rounded-card border border-line bg-surface p-6 print:break-inside-avoid"><div className="flex items-center justify-between gap-3"><h2 className="text-heading-3">Cost</h2><Badge tone={visit.billing.status === "PAID" ? "success" : "neutral"}>{paymentLabels[visit.billing.status]}</Badge></div><dl className="mt-3.5 divide-y divide-line-subtle">{visit.treatments.map((item) => <div key={item.id} className="flex justify-between gap-3 py-3 text-body-s"><dt className="text-secondary">{item.title} × {item.quantity}</dt><dd className="shrink-0">{amount(item.amountMinor)}</dd></div>)}</dl><dl className="mt-3 space-y-3 border-t border-line pt-4"><div className="flex justify-between gap-3"><dt>Total</dt><dd className="text-heading-3">{amount(visit.billing.totalMinor)}</dd></div><div className="flex justify-between gap-3"><dt>Paid</dt><dd>{amount(visit.billing.paidMinor)}</dd></div><div className="flex justify-between gap-3"><dt>Balance</dt><dd>{amount(visit.billing.balanceMinor)}</dd></div></dl><section aria-label="Payment records" className="mt-5 space-y-3 border-t border-line pt-4"><h3 className="text-label-m">Payment records</h3>{visit.payments.length === 0 && <p className="text-body-s text-secondary">No payment recorded.</p>}{visit.payments.map((payment) => <div key={payment.id} className="space-y-2 rounded-control bg-subtle p-3 text-body-s"><p>{payment.status === "SETTLED" ? "Settled" : payment.status === "VOIDED" ? "Voided" : "Pending"} · {amount(payment.amountMinor)}</p><p className="text-secondary">{payment.method}{payment.isSynthetic && " · Synthetic demo"}</p>{payment.settledAt && <p className="text-caption text-tertiary">{new Intl.DateTimeFormat("en-GB", { timeZone: visit.timezone, dateStyle: "medium", timeStyle: "short" }).format(new Date(payment.settledAt))}</p>}{payment.receipt && <section aria-label="Receipt" className="space-y-1 border-t border-line pt-2"><h4 className="wrap-break-word font-medium">Receipt {payment.receipt.number}</h4><p>{amount(payment.receipt.amountMinor)} · {new Intl.DateTimeFormat("en-GB", { timeZone: visit.timezone, dateStyle: "medium" }).format(new Date(payment.receipt.issuedAt))}</p>{payment.receipt.isSynthetic && <p className="text-caption text-tertiary">Synthetic example, not a real payment receipt.</p>}</section>}</div>)}</section></section>;
+};
+const VisitSummaryAside = ({ visit }: { visit: VisitSummaryData }) => (
+  <aside aria-label="Visit payment, images, and next step" className="min-w-0 space-y-4 min-[90rem]:sticky min-[90rem]:top-25"><VisitSummaryCost visit={visit} /><section aria-labelledby="summary-images-title" className="rounded-card border border-line bg-surface p-6 print:break-inside-avoid"><h2 id="summary-images-title" className="text-heading-3">From this visit</h2>{visit.files.length === 0 && <p className="mt-3 text-secondary">No files recorded for this visit.</p>}<ul className="mt-3 space-y-3">{visit.files.map((file) => <li key={file.id} className="rounded-control border border-line p-3"><h3 className="text-label-m">{file.category === "BEFORE" ? "Before" : file.category === "AFTER" ? "After" : file.category}</h3><p className="mt-1 wrap-break-word text-body-s text-secondary">{file.label}</p><p className="mt-1 text-caption text-tertiary">{file.hasStoredFile ? "File recorded; download unavailable." : "Metadata only; no image available."}</p></li>)}</ul></section><section aria-labelledby="summary-next-title" className="rounded-card border border-line bg-surface p-6 print:break-inside-avoid"><p className="text-overline text-tertiary">NEXT VISIT</p>{visit.nextAppointment ? <><h2 id="summary-next-title" className="mt-2.5 text-title">{visit.nextAppointment.serviceName}</h2><p className="mt-2.5 text-body-s text-secondary">{new Intl.DateTimeFormat("en-GB", { timeZone: visit.timezone, dateStyle: "long", timeStyle: "short" }).format(new Date(visit.nextAppointment.startsAt))}</p><Link href={`/my-appointments/${visit.nextAppointment.id}`} className="mt-3 flex h-10 items-center justify-center rounded-control bg-brand-subtle text-button-m text-brand-foreground print:hidden">View appointment</Link></> : <><h2 id="summary-next-title" className="mt-3 text-title">No upcoming appointment</h2><Link href="/book-appointment" className="mt-3 inline-block text-brand-foreground print:hidden">Book an appointment</Link></>}</section></aside>
 );
 
 export { VisitSummaryAside, VisitSummaryCost };

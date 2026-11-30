@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/shared/ui";
 import { useQueryScope } from "@/shared/query/query-provider";
@@ -220,7 +221,8 @@ const RecordHistory = ({
                           >
                             View
                           </button>
-                        </td>
+                          <Link href={`/dental-record/${item.visitId}`} className="mt-2 block text-body-s text-brand-foreground hover:underline">Visit summary</Link>
+                    </td>
                       </tr>
                     ))}
                   </tbody>

@@ -286,14 +286,14 @@ Dependensi: M20.
 - [x] Terapkan ownership pada semua endpoint/read download metadata.
 - [x] Selesai bila chart, jumlah status, riwayat, dan treatment berasal dari dataset pasien yang sama.
 
-### [ ] M22 — Visit summary dan rincian pembayaran
+### [x] M22 — Visit summary dan rincian pembayaran
 
 Dependensi: M21.
 
-- [ ] Ganti route summary fixture menjadi detail berdasarkan visit ID dengan loading boundary yang sesuai Next.js.
-- [ ] Hubungkan tindakan, catatan, aftercare, before/after metadata, next appointment, dan payment/receipt dari DB.
-- [ ] Perlakukan receipt sebagai data pembayaran yang sah; jangan otomatis menandai semua visit Paid.
-- [ ] Selesai bila beberapa kunjungan berbeda bisa dibuka dan total pembayaran konsisten dengan item biaya.
+- [x] Ganti route summary fixture menjadi detail berdasarkan visit ID dengan loading boundary yang sesuai Next.js.
+- [x] Hubungkan tindakan, catatan, aftercare, before/after metadata, next appointment, dan payment/receipt dari DB.
+- [x] Perlakukan receipt sebagai data pembayaran yang sah; jangan otomatis menandai semua visit Paid.
+- [x] Selesai bila beberapa kunjungan berbeda bisa dibuka dan total pembayaran konsisten dengan item biaya.
 
 ### [ ] M23 — Storage file privat dan foto akun
 

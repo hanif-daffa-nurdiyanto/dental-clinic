@@ -50,7 +50,8 @@ const getAppointment = async (id: string, headers: Headers) => {
     const patient = await tx.patient.findUniqueOrThrow({ where: { id: scope.patientId } });
     const dentist = await tx.dentist.findUniqueOrThrow({ where: { id: row.dentistId } });
     const events = await tx.appointmentEvent.findMany({ where: { appointmentId: row.id, clinicId: scope.clinicId }, orderBy: { version: "asc" } });
-    return appointmentDetailDto(row, clinic, patient, dentist, events);
+    const visit = await tx.visitSummary.findFirst({ where: { appointmentId: row.id, patientId: scope.patientId, clinicId: scope.clinicId }, select: { id: true } });
+    return appointmentDetailDto(row, clinic, patient, dentist, events, visit?.id ?? null);
   }, { isolationLevel: "RepeatableRead" });
 };
 class HistoryExportError extends Error { readonly status = 413; readonly code = "EXPORT_TOO_LARGE"; constructor() { super("Choose a status or date to export fewer than 10000 appointments."); } }

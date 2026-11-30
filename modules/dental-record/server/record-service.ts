@@ -72,4 +72,4 @@ const getRecordMetadata = async (kind: "files" | "prescriptions", id: string, he
   }, { isolationLevel: "RepeatableRead" });
 };
 
-export { getRecordOverview, getRecordHistory, getToothDetail, getRecordMetadata };
+export { getRecordOverview, getRecordHistory, getToothDetail, getRecordMetadata, fileDto, prescriptionDto };

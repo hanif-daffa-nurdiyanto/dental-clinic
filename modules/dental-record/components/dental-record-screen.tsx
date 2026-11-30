@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { PortalShell } from "@/modules/portal";
@@ -95,6 +96,7 @@ const RecordItemDialog = ({
           {item.instructions}
         </p>
       )}
+      <Link href={`/dental-record/${item.visitId}`} className="inline-flex text-brand-foreground underline">View visit summary</Link>
       <Button variant="secondary" onClick={() => dialog.current?.close()}>
         Close
       </Button>
