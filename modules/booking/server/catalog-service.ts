@@ -14,8 +14,9 @@ const getBookingCatalog = async (headers: Headers) => {
     database.service.findMany({ where: { clinicId: scope.clinicId, isActive: true }, orderBy: { slug: "asc" } }),
     database.dentist.findMany({ where: { clinicId: scope.clinicId, isActive: true }, orderBy: { id: "asc" }, include: { services: { where: { service: { isActive: true } }, select: { serviceId: true } } } }),
   ]);
+  const patient = await database.patient.findUniqueOrThrow({ where: { id: scope.patientId } });
   const today = clinicDate(new Date(), scope.timezone);
-  return catalogSchema.parse({ clinicId: clinic.id, clinicName: clinic.name, cancellationNoticeMinutes: clinic.cancellationNoticeMinutes, timezone: scope.timezone, today, maxDate: addDays(today, 120), services, dentists: dentists.map((row) => ({ id: row.id, name: row.name, serviceIds: row.services.map((link) => link.serviceId) })) });
+  return catalogSchema.parse({ clinicId: clinic.id, clinicName: clinic.name, cancellationNoticeMinutes: clinic.cancellationNoticeMinutes, timezone: scope.timezone, reminders: { email: patient.remindEmail, sms: patient.remindSms }, today, maxDate: addDays(today, 120), services, dentists: dentists.map((row) => ({ id: row.id, name: row.name, serviceIds: row.services.map((link) => link.serviceId) })) });
 };
 const getBookingAvailability = async (input: unknown, headers: Headers) => {
   const scope = await requirePortalPatient(headers);

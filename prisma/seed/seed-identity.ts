@@ -15,7 +15,7 @@ const seedIdentity = async (transaction: Prisma.TransactionClient, anchor: Date,
     } else {
       await transaction.account.create({ data: { id: accountId, userId, providerId: "credential", accountId: userId, password: await hashPassword(password) } });
     }
-    const patient = await transaction.patient.upsert({ where: { id: seedId(`patient-${person.key}`) }, create: { id: seedId(`patient-${person.key}`), userId, clinicId: seedClinicId, patientNumber: `DEMO-${person.key.toUpperCase()}`, firstName: person.firstName, lastName: person.lastName, dateOfBirth: new Date(person.key === "andrea" ? "1994-03-14T00:00:00Z" : "1990-01-01T00:00:00Z"), mobile: person.mobile, onboardingStatus: person.status, createdAt: seedClinicMoment(anchor, person.key === "andrea" ? -200 : -7) }, update: {} });
+    const patient = await transaction.patient.upsert({ where: { id: seedId(`patient-${person.key}`) }, create: { id: seedId(`patient-${person.key}`), userId, clinicId: seedClinicId, patientNumber: `DEMO-${person.key.toUpperCase()}`, firstName: person.firstName, lastName: person.lastName, dateOfBirth: new Date(person.key === "andrea" ? "1994-03-14T00:00:00Z" : "1990-01-01T00:00:00Z"), mobile: person.mobile, sex: person.key === "andrea" ? "FEMALE" : "PREFER_NOT_TO_SAY", address: "14 Demo Street, Synthetic City", remindEmail: person.status === "COMPLETED", remindSms: person.status === "COMPLETED", remindRecord: person.status === "COMPLETED", onboardingStatus: person.status, createdAt: seedClinicMoment(anchor, person.key === "andrea" ? -200 : -7) }, update: {} });
     if (patient.userId !== userId || patient.clinicId !== seedClinicId) throw new Error("Seed patient ownership mismatch.");
   }
 };

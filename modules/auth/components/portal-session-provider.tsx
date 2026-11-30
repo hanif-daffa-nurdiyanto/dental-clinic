@@ -8,6 +8,8 @@ import type { Me } from "../schemas/me-schema";
 
 import { PortalIdentityContext, usePortalIdentity } from "./portal-identity-context";
 const PortalSessionProvider = ({ identity, path, children }: { identity: Me; path: string; children: ReactNode }) => {
+  const liveIdentity = usePortalIdentity();
+  const currentIdentity = liveIdentity?.user.id === identity.user.id && liveIdentity.session.id === identity.session.id && liveIdentity.workspaceId === identity.workspaceId ? liveIdentity : identity;
   const { data, isPending, error, refetch } = authClient.useSession();
   const router = useRouter();
   const [expired, setExpired] = useState(false);
@@ -24,7 +26,7 @@ const PortalSessionProvider = ({ identity, path, children }: { identity: Me; pat
     }
   }, [isPending, matches, expired, path, router]);
   if (isPending || error || !matches || expired) return <PortalContentSkeleton />;
-  return <PortalIdentityContext value={identity}>{children}</PortalIdentityContext>;
+  return <PortalIdentityContext value={currentIdentity}>{children}</PortalIdentityContext>;
 };
 
 export { PortalSessionProvider, usePortalIdentity };

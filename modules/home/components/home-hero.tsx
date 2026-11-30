@@ -1,17 +1,22 @@
+"use client";
+
+import { usePortalIdentity } from "@/modules/auth/components/portal-session-provider";
 import Image from "next/image";
 import { Badge } from "@/shared/ui";
 import { Avatar } from "@/shared/ui/avatar";
 import { PortalIcon } from "@/shared/ui/portal-icon";
 import { PortalButton } from "@/modules/portal";
 
-const HomeHero = () => (
+const HomeHero = () => {
+  const identity = usePortalIdentity();
+  return (
   <section aria-labelledby="home-greeting" className="relative isolate flex flex-col gap-8 overflow-hidden rounded-hero bg-inverse p-6 sm:p-7 sm:pl-10 xl:flex-row xl:items-center xl:gap-10">
     <Image src="/portal/hero-arc-outer.svg" width={520} height={520} alt="" aria-hidden="true" className="pointer-events-none absolute top-[-300px] left-[-180px] -z-10 max-w-none" />
     <Image src="/portal/hero-arc-inner.svg" width={360} height={360} alt="" aria-hidden="true" className="pointer-events-none absolute top-[-220px] left-[-100px] -z-10 max-w-none" />
     <Image src="/portal/hero-arc-bottom.svg" width={700} height={700} alt="" aria-hidden="true" className="pointer-events-none absolute top-30 left-75 -z-10 max-w-none" />
     <div className="flex min-w-0 flex-1 flex-col items-start gap-4">
       <p className="inline-flex items-center gap-2 rounded-full border border-line-brand py-1.5 pr-3 pl-2.5 text-label-s text-on-inverse"><PortalIcon name="hero-status" />You’re all set for your next visit</p>
-      <h1 id="home-greeting" className="text-[40px] leading-[46px] tracking-[-0.015em] text-on-inverse sm:text-hero">Good morning,<br /><span className="font-bold">Andrea.</span></h1>
+      <h1 id="home-greeting" className="text-[40px] leading-[46px] tracking-[-0.015em] text-on-inverse sm:text-hero">Good morning,<br /><span className="font-bold">{identity?.patient?.firstName ?? "Patient"}.</span></h1>
       <p className="max-w-100 text-body-l text-inverse-secondary">Your cleaning is in 12 days. Nothing else needs your attention today.</p>
     </div>
     <div className="relative flex w-full shrink-0 flex-col gap-4.5 rounded-card bg-surface px-5 py-5.5 sm:px-6 xl:w-110">
@@ -24,5 +29,6 @@ const HomeHero = () => (
     </div>
   </section>
 );
+};
 
 export { HomeHero };

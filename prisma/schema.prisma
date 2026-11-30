@@ -116,6 +116,15 @@ model Patient {
   lastName         String
   dateOfBirth      DateTime?        @db.Date
   mobile           String?
+  sex              String? @db.VarChar(32)
+  address          String? @db.VarChar(500)
+  profileVersion   Int @default(1)
+  reminderVersion  Int @default(1)
+  remindEmail      Boolean @default(false)
+  remindSms        Boolean @default(false)
+  remindRecord     Boolean @default(false)
+  remindCheckup    Boolean @default(false)
+  remindNews       Boolean @default(false)
   onboardingStatus OnboardingStatus @default(ACCOUNT_CREATED)
   isActive         Boolean          @default(true)
   createdAt        DateTime         @default(now())
@@ -126,6 +135,8 @@ model Patient {
   visits               VisitSummary[]
   toothRecords         ToothRecord[]
   appointments         Appointment[]
+  settingsChanges      SettingsChange[]
+  demoEmailMessages    DemoEmailMessage[]
   documentDownloads    DocumentDownload[]
   accountAvatars       AccountAvatar[]
   healthProfile        HealthProfile?
@@ -779,4 +790,40 @@ model DocumentDownload {
   @@index([clinicId])
   @@index([patientId, generatedAt])
   @@map("document_download")
+}
+
+model SettingsChange {
+  id            String @id @default(cuid())
+  patientId     String
+  clinicId      String
+  actorUserId   String
+  kind          String @db.VarChar(32)
+  version       Int
+  requestKey    String @db.Uuid
+  requestHash   String @db.VarChar(64)
+  changedFields String[]
+  createdAt     DateTime @default(now()) @db.Timestamptz(3)
+  patient       Patient @relation(fields: [patientId, clinicId], references: [id, clinicId], onDelete: Restrict)
+  @@unique([patientId, kind, version])
+  @@unique([patientId, requestKey])
+  @@index([clinicId])
+  @@map("settings_change")
+}
+
+model DemoEmailMessage {
+  id           String @id @default(cuid())
+  patientId    String
+  clinicId     String
+  userId       String
+  sessionId    String
+  accountEmail String
+  recipient    String
+  stage        String @db.VarChar(32)
+  url          String @db.Text
+  createdAt    DateTime @default(now()) @db.Timestamptz(3)
+  expiresAt    DateTime @db.Timestamptz(3)
+  patient      Patient @relation(fields: [patientId, clinicId], references: [id, clinicId], onDelete: Restrict)
+  @@index([clinicId])
+  @@index([userId, sessionId, expiresAt])
+  @@map("demo_email_message")
 }

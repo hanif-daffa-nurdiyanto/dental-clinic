@@ -42,7 +42,7 @@ const saveHealthDraft = async (input: unknown, headers: Headers) => {
     const submittedAt = parsed.action === "finish" ? new Date() : null;
     if (submittedAt) {
       await tx.healthProfile.upsert({ where: { patientId: patient.id }, create: { ...answers, patientId: patient.id, clinicId: scope.clinicId, submittedAt }, update: { ...answers, submittedAt, version: { increment: 1 } } });
-      await tx.patient.update({ where: { id: patient.id }, data: { onboardingStatus: "COMPLETED" } });
+      await tx.patient.update({ where: { id: patient.id }, data: { onboardingStatus: "COMPLETED", remindEmail: acceptance.reminderConsent, remindSms: acceptance.reminderConsent } });
     }
     const saved = await tx.onboardingDraft.update({ where: { id: draft.id, version: draft.version }, data: { healthData: answers, stage: "HEALTH", version: { increment: 1 } } });
     return { answers, progress: getHealthProgress(answers), version: saved.version, submittedAt: submittedAt?.toISOString() ?? null };

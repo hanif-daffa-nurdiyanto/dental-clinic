@@ -6,7 +6,7 @@ import { requireClinicAccess } from "@/shared/server/clinic-access";
 
 const getMe = async (requestHeaders: Headers) => {
   const { user, session } = await requireSession(requestHeaders);
-  const patient = await database.patient.findUnique({ where: { userId: user.id }, select: { id: true, clinicId: true, patientNumber: true, firstName: true, lastName: true, onboardingStatus: true, isActive: true, clinic: { select: { name: true, timezone: true, isActive: true } } } });
+  const patient = await database.patient.findUnique({ where: { userId: user.id }, select: { id: true, clinicId: true, patientNumber: true, firstName: true, lastName: true, mobile: true, onboardingStatus: true, isActive: true, clinic: { select: { name: true, timezone: true, isActive: true } } } });
   if (patient && (!patient.isActive || !patient.clinic.isActive)) throw new AuthorizationError(403, "PATIENT_ACCESS_DISABLED");
   const workspaceId = patient ? await requireClinicAccess({ userId: user.id, sessionId: session.id }, patient.clinicId) : null;
   return meSchema.parse({

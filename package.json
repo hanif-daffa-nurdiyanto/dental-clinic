@@ -40,7 +40,8 @@
     "storage:cleanup": "node --conditions=react-server --import tsx scripts/cleanup-storage.ts",
     "test:storage": "node --conditions=react-server --import tsx scripts/check-storage-adapter.ts",
     "test:private:files": "node --conditions=react-server --import tsx scripts/check-private-files.ts",
-    "test:documents": "node --conditions=react-server --import tsx scripts/check-documents.ts"
+    "test:documents": "node --conditions=react-server --import tsx scripts/check-documents.ts",
+    "test:settings": "node --conditions=react-server --import tsx scripts/check-account-settings.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1181.0",

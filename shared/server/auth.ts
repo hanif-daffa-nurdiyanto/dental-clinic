@@ -3,6 +3,7 @@ import { betterAuth } from "better-auth/minimal";
 import { prismaAdapter } from "@better-auth/prisma-adapter";
 import { nextCookies } from "better-auth/next-js";
 import { APIError, createAuthMiddleware } from "better-auth/api";
+import { captureDemoEmail, requireDemoEmailScope, authorizeDemoVerification } from "../../modules/settings/server/demo-email";
 import { registrationPasswordSchema } from "../../modules/onboarding/account-contracts";
 import { requireAuthEnv } from "../config/server-env";
 import { database } from "./database/client";
@@ -16,6 +17,8 @@ const auth = betterAuth({
   trustedOrigins: [...new Set([new URL(serverEnv.APP_URL).origin, new URL(config.baseURL).origin])],
   database: prismaAdapter(database, { provider: "postgresql" }),
   emailAndPassword: { enabled: true, minPasswordLength: 8, maxPasswordLength: 128 },
+  user: { changeEmail: { enabled: true, updateEmailWithoutVerification: false, sendChangeEmailConfirmation: (data, request) => captureDemoEmail(data, request, "current-email") } },
+  emailVerification: { sendOnSignUp: false, sendOnSignIn: false, expiresIn: 15 * 60, sendVerificationEmail: (data, request) => captureDemoEmail(data, request, "new-email") },
   session: { expiresIn: 60 * 60 * 24 * 7, updateAge: 60 * 60 * 24, cookieCache: { enabled: false } },
   advanced: {
     useSecureCookies: serverEnv.NODE_ENV === "production",
@@ -25,6 +28,12 @@ const auth = betterAuth({
   rateLimit: { enabled: true, window: 60, max: 30, customRules: { "/sign-in/email": { window: 60, max: 10 }, "/sign-up/email": { window: 60, max: 5 } } },
   logger: { disabled: true },
   hooks: { before: createAuthMiddleware(async (context) => {
+    if (context.path === "/verify-email") await authorizeDemoVerification(context.headers ?? new Headers(), context.query?.token);
+    if (["/change-email", "/send-verification-email"].includes(context.path)) {
+      const { user } = await requireDemoEmailScope(context.headers ?? new Headers());
+      if (context.path === "/change-email" && (typeof context.body?.newEmail !== "string" || !context.body.newEmail.toLowerCase().endsWith(".invalid"))) throw new APIError("BAD_REQUEST", { message: "Use a synthetic .invalid email in demo mode." });
+      if (context.path === "/send-verification-email" && context.body?.email !== user.email) throw new APIError("FORBIDDEN", { message: "Only your current email can be verified here." });
+    }
     if (context.path === "/sign-up/email" && !registrationPasswordSchema.safeParse(context.body?.password).success) throw new APIError("BAD_REQUEST", { message: "Use 8–128 characters, one number and one symbol." });
   }) },
   plugins: [nextCookies()],

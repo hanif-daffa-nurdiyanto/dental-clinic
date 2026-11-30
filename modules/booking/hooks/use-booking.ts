@@ -9,6 +9,8 @@ type BookingInitialValues = {
   date?: string;
   time?: string | null;
   dentist?: string;
+  emailReminder?: boolean;
+  smsReminder?: boolean;
 };
 
 const useBooking = (initial: BookingInitialValues = {}, catalog?: BookingService[]) => {
@@ -18,8 +20,8 @@ const useBooking = (initial: BookingInitialValues = {}, catalog?: BookingService
   const [time, setTime] = useState<string | null>(initial.time === undefined ? "10:30" : initial.time);
   const [dentist, setDentist] = useState(initial.dentist ?? "Any available dentist");
   const [notes, setNotes] = useState("");
-  const [emailReminder, setEmailReminder] = useState(true);
-  const [smsReminder, setSmsReminder] = useState(true);
+  const [emailReminder, setEmailReminder] = useState(initial.emailReminder ?? true);
+  const [smsReminder, setSmsReminder] = useState(initial.smsReminder ?? true);
   const availableServices: readonly BookingService[] = catalog ?? services;
   const service = availableServices.find((item) => item.id === serviceId) ?? availableServices[0];
 

@@ -315,14 +315,16 @@ Dependensi: M11, M22–M23.
 
 ## Milestone akun, komunikasi, dan Home
 
-### [ ] M25 — Personal details dan reminder preferences
+### [x] M25 — Personal details dan reminder preferences
 
 Dependensi: M19, M23.
 
-- [ ] Hubungkan form Settings dan lima toggle reminder ke DB; dirty/saved state mengikuti hasil server.
-- [ ] Nama/avatar pada header, email/mobile reminder, dan profil menggunakan sumber pasien yang sama.
-- [ ] Perubahan email melalui flow verifikasi auth, bukan langsung menimpa identitas login; tanggal/sex/alamat tervalidasi.
-- [ ] Selesai bila perubahan terlihat setelah refresh pada semua layar terkait dan cache tervalidasi ulang.
+- [x] Hubungkan form Settings dan lima toggle reminder ke DB; dirty/saved state mengikuti hasil server.
+- [x] Nama/avatar pada header, email/mobile reminder, dan profil menggunakan sumber pasien yang sama.
+- [x] Perubahan email melalui flow verifikasi auth, bukan langsung menimpa identitas login; tanggal/sex/alamat tervalidasi.
+- [x] Selesai bila perubahan terlihat setelah refresh pada semua layar terkait dan cache tervalidasi ulang.
+
+Catatan implementasi: verifikasi email native aktif pada demo bersesi privat tanpa pengiriman; perubahan email mode normal dinonaktifkan eksplisit sampai transport email/M13 tersedia. Preferensi belum mengirim pesan (M29). Detail: `.doc/account-settings.md`.
 
 ### [ ] M26 — Password dan two-step sign-in
 
