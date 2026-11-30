@@ -1,6 +1,7 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
 import { Prisma } from "@/shared/generated/prisma/client";
+import { cloneClinicalRecords } from "@/modules/clinical/server";
 import { demoTemplateClinicId } from "@/shared/config/demo";
 
 const newId = () => randomUUID();
@@ -72,11 +73,13 @@ const cloneTemplate = async (tx: Prisma.TransactionClient, userId: string, now: 
       agreementData: { ...agreementData, agreementVersionId: mapped(agreementIds, String(agreementData.agreementVersionId)) }, healthData: draft.healthData as Prisma.InputJsonValue,
     } });
   }
+  const appointmentIds = new Map<string, { id: string; delta: number }>();
   for (const row of await tx.appointment.findMany({ where: { patientId: patient.id }, include: { events: { orderBy: { version: "asc" } } } })) {
     const { events, ...booking } = row;
     const id = newId();
     const startsAt = workingShift(row.startsAt);
     const bookingDelta = startsAt.getTime() - row.startsAt.getTime();
+    appointmentIds.set(row.id, { id, delta: bookingDelta });
     const bookingDate = (date: Date) => new Date(date.getTime() + bookingDelta);
     await tx.appointment.create({ data: {
       ...withoutMetadata(booking), id, clinicId, patientId,
@@ -87,6 +90,7 @@ const cloneTemplate = async (tx: Prisma.TransactionClient, userId: string, now: 
       events: { create: events.map((event) => ({ id: newId(), actorUserId: userId, version: event.version, type: event.type, fromStatus: event.fromStatus, toStatus: event.toStatus, reason: event.reason, createdAt: bookingDate(event.createdAt) })) },
     } });
   }
+  await cloneClinicalRecords(tx, { sourcePatientId: patient.id, patientId, clinicId, appointments: appointmentIds });
   return { clinicId, patientId };
 };
 

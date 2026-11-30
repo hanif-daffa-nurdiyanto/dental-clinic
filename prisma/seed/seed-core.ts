@@ -6,6 +6,7 @@ import { seedIdentity } from "./seed-identity";
 import { seedCatalog } from "./seed-catalog";
 import { seedOnboarding } from "./seed-onboarding";
 import { seedBookingsData } from "./seed-bookings";
+import { seedClinical } from "./seed-clinical";
 import { seedRegistrationClinic } from "./seed-registration-clinic";
 
 const seedCore = async (database: PrismaClient, env: ServerEnv) => {
@@ -20,6 +21,7 @@ const seedCore = async (database: PrismaClient, env: ServerEnv) => {
     await seedCatalog(transaction, clinic.createdAt);
     await seedOnboarding(transaction, clinic.createdAt);
     await seedBookingsData(transaction, clinic.createdAt);
+    await seedClinical(transaction);
     await seedRegistrationClinic(transaction);
     return { clinicId: clinic.id, anchor: clinic.createdAt.toISOString(), patients: 3, dentists: 2, services: 6, appointments: 6 };
   }, { maxWait: 5_000, timeout: 30_000 });

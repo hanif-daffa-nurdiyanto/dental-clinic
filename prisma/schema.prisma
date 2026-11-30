@@ -122,6 +122,8 @@ model Patient {
   user             User             @relation(fields: [userId], references: [id], onDelete: Restrict)
   clinic           Clinic           @relation(fields: [clinicId], references: [id], onDelete: Restrict)
 
+  visits               VisitSummary[]
+  toothRecords         ToothRecord[]
   appointments         Appointment[]
   healthProfile        HealthProfile?
   healthProfileChanges HealthProfileChange[]
@@ -295,9 +297,11 @@ model Appointment {
   dentist             Dentist            @relation(fields: [dentistId, clinicId], references: [id, clinicId], onDelete: Restrict)
   service             Service            @relation(fields: [serviceId, clinicId], references: [id, clinicId], onDelete: Restrict)
   eligibility         DentistService     @relation(fields: [clinicId, dentistId, serviceId], references: [clinicId, dentistId, serviceId], onDelete: Restrict)
+  visit               VisitSummary?
   events              AppointmentEvent[]
 
   @@unique([id, clinicId])
+  @@unique([id, patientId, clinicId])
   @@unique([patientId, idempotencyKey])
   @@index([clinicId, status, startsAt])
   @@index([patientId, startsAt])
@@ -527,4 +531,205 @@ model HealthProfileChange {
   @@unique([patientId, requestKey])
   @@index([clinicId])
   @@map("health_profile_change")
+}
+
+enum ToothClinicalStatus {
+  HEALTHY
+  FILLING
+  WATCH
+  CAVITY
+  CROWN
+  MISSING
+}
+
+enum ClinicalPaymentStatus {
+  PENDING
+  SETTLED
+  VOIDED
+}
+
+model VisitSummary {
+  id              String @id @default(cuid())
+  clinicId        String
+  patientId       String
+  appointmentId   String @unique
+  title           String
+  description     String @db.VarChar(4000)
+  dentistNote     String @db.VarChar(4000)
+  aftercare       Json
+  occurredAt      DateTime @db.Timestamptz(3)
+  currency        String @db.VarChar(3)
+  totalMinor      Int
+  isSynthetic     Boolean @default(false)
+  source          String @db.VarChar(200)
+  consentSource   String @db.VarChar(200)
+  consentVersion  String @db.VarChar(64)
+  authorName      String @db.VarChar(200)
+  version         Int @default(1)
+  createdAt       DateTime @default(now()) @db.Timestamptz(3)
+  patient         Patient @relation(fields: [patientId, clinicId], references: [id, clinicId], onDelete: Restrict)
+  appointment     Appointment @relation(fields: [appointmentId, patientId, clinicId], references: [id, patientId, clinicId], onDelete: Restrict)
+  treatments      ClinicalTreatment[]
+  toothHistory    ToothHistory[]
+  prescriptions   Prescription[]
+  files           MedicalFile[]
+  payments        ClinicalPayment[]
+  receipts        ClinicalReceipt[]
+  audit           ClinicalAudit[]
+
+  @@unique([id, patientId, clinicId])
+  @@index([clinicId])
+  @@unique([appointmentId, patientId, clinicId])
+  @@index([patientId, occurredAt])
+  @@map("visit_summary")
+}
+
+model ToothRecord {
+  id          String @id @default(cuid())
+  clinicId    String
+  patientId   String
+  number      Int
+  status      ToothClinicalStatus
+  note        String? @db.VarChar(2000)
+  updatedAt   DateTime @updatedAt
+  patient     Patient @relation(fields: [patientId, clinicId], references: [id, clinicId], onDelete: Restrict)
+  history     ToothHistory[]
+  treatments  ClinicalTreatment[]
+
+  @@unique([patientId, number])
+  @@unique([id, patientId, clinicId])
+  @@index([clinicId])
+  @@map("tooth_record")
+}
+
+model ToothHistory {
+  id            String @id @default(cuid())
+  clinicId      String
+  patientId     String
+  toothRecordId String
+  visitId       String
+  status        ToothClinicalStatus
+  description   String @db.VarChar(2000)
+  recordedAt    DateTime @db.Timestamptz(3)
+  tooth         ToothRecord @relation(fields: [toothRecordId, patientId, clinicId], references: [id, patientId, clinicId], onDelete: Restrict)
+  visit         VisitSummary @relation(fields: [visitId, patientId, clinicId], references: [id, patientId, clinicId], onDelete: Restrict)
+
+  @@index([clinicId])
+  @@index([toothRecordId, recordedAt])
+  @@map("tooth_history")
+}
+
+model ClinicalTreatment {
+  id            String @id @default(cuid())
+  clinicId      String
+  patientId     String
+  visitId       String
+  toothRecordId String?
+  title         String
+  description   String @db.VarChar(2000)
+  quantity      Int @default(1)
+  unitPriceMinor Int
+  amountMinor   Int
+  visit         VisitSummary @relation(fields: [visitId, patientId, clinicId], references: [id, patientId, clinicId], onDelete: Restrict)
+  tooth         ToothRecord? @relation(fields: [toothRecordId, patientId, clinicId], references: [id, patientId, clinicId], onDelete: Restrict)
+
+  @@index([clinicId])
+  @@index([visitId])
+  @@map("clinical_treatment")
+}
+
+model Prescription {
+  id            String @id @default(cuid())
+  clinicId      String
+  patientId     String
+  visitId       String
+  label         String
+  instructions  String @db.VarChar(2000)
+  issuedAt      DateTime @db.Timestamptz(3)
+  isSynthetic   Boolean @default(false)
+  source        String @db.VarChar(200)
+  visit         VisitSummary @relation(fields: [visitId, patientId, clinicId], references: [id, patientId, clinicId], onDelete: Restrict)
+
+  @@index([clinicId])
+  @@index([visitId])
+  @@map("prescription")
+}
+
+model MedicalFile {
+  id            String @id @default(cuid())
+  clinicId      String
+  patientId     String
+  visitId       String
+  label         String
+  category      String @db.VarChar(64)
+  mimeType      String @db.VarChar(100)
+  storageKey    String? @unique
+  byteSize      Int?
+  checksum      String? @db.VarChar(64)
+  isSynthetic   Boolean @default(false)
+  source        String @db.VarChar(200)
+  recordedAt    DateTime @db.Timestamptz(3)
+  visit         VisitSummary @relation(fields: [visitId, patientId, clinicId], references: [id, patientId, clinicId], onDelete: Restrict)
+
+  @@index([clinicId])
+  @@index([visitId])
+  @@map("medical_file")
+}
+
+model ClinicalPayment {
+  id            String @id @default(cuid())
+  clinicId      String
+  patientId     String
+  visitId       String
+  status        ClinicalPaymentStatus @default(PENDING)
+  amountMinor   Int
+  currency      String @db.VarChar(3)
+  method        String @db.VarChar(64)
+  settledAt     DateTime? @db.Timestamptz(3)
+  isSynthetic   Boolean @default(false)
+  source        String @db.VarChar(200)
+  visit         VisitSummary @relation(fields: [visitId, patientId, clinicId], references: [id, patientId, clinicId], onDelete: Restrict)
+  receipt       ClinicalReceipt?
+
+  @@unique([id, visitId, patientId, clinicId])
+  @@index([clinicId])
+  @@index([visitId])
+  @@map("clinical_payment")
+}
+
+model ClinicalReceipt {
+  id            String @id @default(cuid())
+  clinicId      String
+  patientId     String
+  visitId       String
+  paymentId     String @unique
+  number        String @unique
+  amountMinor   Int
+  currency      String @db.VarChar(3)
+  issuedAt      DateTime @db.Timestamptz(3)
+  isSynthetic   Boolean @default(false)
+  source        String @db.VarChar(200)
+  payment       ClinicalPayment @relation(fields: [paymentId, visitId, patientId, clinicId], references: [id, visitId, patientId, clinicId], onDelete: Restrict)
+  visit         VisitSummary @relation(fields: [visitId, patientId, clinicId], references: [id, patientId, clinicId], onDelete: Restrict)
+
+  @@index([clinicId])
+  @@index([visitId])
+  @@unique([paymentId, visitId, patientId, clinicId])
+  @@map("clinical_receipt")
+}
+
+model ClinicalAudit {
+  id            String @id @default(cuid())
+  clinicId      String
+  patientId     String
+  visitId       String
+  version       Int
+  action        String @db.VarChar(64)
+  actorSource   String @db.VarChar(200)
+  recordedAt    DateTime @db.Timestamptz(3)
+  visit         VisitSummary @relation(fields: [visitId, patientId, clinicId], references: [id, patientId, clinicId], onDelete: Restrict)
+
+  @@unique([visitId, version])
+  @@index([clinicId])
+  @@map("clinical_audit")
 }

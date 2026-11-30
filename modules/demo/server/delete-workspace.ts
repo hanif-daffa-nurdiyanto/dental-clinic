@@ -1,4 +1,5 @@
 import "server-only";
+import { deleteClinicalRecords } from "@/modules/clinical/server";
 import type { Prisma } from "@/shared/generated/prisma/client";
 
 // Only pass a workspace loaded under the owner/expiry lock, never a request clinic ID.
@@ -7,6 +8,7 @@ const deleteWorkspaceData = async (tx: Prisma.TransactionClient, workspace: { id
   const patients = await tx.patient.findMany({ where: { clinicId: clinic.id }, select: { userId: true } });
   if (clinic.isDemoTemplate || patients.some((row) => row.userId !== workspace.ownerUserId)) throw new Error("Refusing to delete non-workspace data.");
   const where = { clinicId: clinic.id };
+  await deleteClinicalRecords(tx, clinic.id);
   await tx.appointmentEvent.deleteMany({ where });
   await tx.appointment.deleteMany({ where });
   await tx.agreementAcceptance.deleteMany({ where });

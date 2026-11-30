@@ -32,6 +32,15 @@ const checkSeed = async () => {
       database.onboardingDraft.findMany({ where, orderBy }),
       database.appointment.findMany({ where, orderBy }),
       database.appointmentEvent.findMany({ where, orderBy }),
+      database.visitSummary.findMany({ where, orderBy }),
+      database.toothRecord.findMany({ where, orderBy }),
+      database.toothHistory.findMany({ where, orderBy }),
+      database.clinicalTreatment.findMany({ where, orderBy }),
+      database.prescription.findMany({ where, orderBy }),
+      database.medicalFile.findMany({ where, orderBy }),
+      database.clinicalPayment.findMany({ where, orderBy }),
+      database.clinicalReceipt.findMany({ where, orderBy }),
+      database.clinicalAudit.findMany({ where, orderBy }),
     ]);
     // Hash only in memory; never print credentials, health payloads or fingerprints.
     return { counts: rows.map((items) => items.length), fingerprint: createHash("sha256").update(JSON.stringify(rows)).digest("hex") };
@@ -41,7 +50,7 @@ const checkSeed = async () => {
     const before = await snapshot();
     const second = await seedCore(database, env);
     const after = await snapshot();
-    assert.deepEqual(before.counts, [1, 3, 3, 3, 2, 6, 12, 24, 2, 1, 2, 3, 2, 1, 6, 10]);
+    assert.deepEqual(before.counts, [1, 3, 3, 3, 2, 6, 12, 24, 2, 1, 2, 3, 2, 1, 6, 10, 2, 32, 7, 4, 1, 4, 2, 1, 2]);
     assert.deepEqual(after, before, "Repeat seed must preserve all existing records, including timestamps and credential hashes.");
     assert.deepEqual(second, first);
     const bookings = await database.appointment.findMany({ where });

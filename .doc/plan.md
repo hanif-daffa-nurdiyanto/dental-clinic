@@ -268,14 +268,14 @@ Dependensi: M12.
 - [x] Simpan emergency contact, audit perubahan profil kesehatan, dan invalidasi query terkait.
 - [x] Selesai bila edit bertahan setelah refresh dan tidak mengubah health profile pasien lain.
 
-### [ ] M20 — Schema dan seeder klinis
+### [x] M20 — Schema dan seeder klinis
 
 Dependensi: M06, M16.
 
-- [ ] Tambahkan tooth record/history, visit summary, treatment, prescription, medical file metadata, payment, dan receipt.
-- [ ] Seed relasi lengkap dengan booking completed, nomor gigi, tiga filling, status watch/missing, serta biaya yang totalnya konsisten.
-- [ ] Simpan versi/sumber consent dan audit pointer yang dibutuhkan; pasien tidak memiliki endpoint untuk mengubah catatan dokter.
-- [ ] Selesai bila seed klinis idempotent, relasi valid, dan tidak ada file/prescription palsu yang diklaim berasal dari pasien nyata.
+- [x] Tambahkan tooth record/history, visit summary, treatment, prescription, medical file metadata, payment, dan receipt.
+- [x] Seed relasi lengkap dengan booking completed, nomor gigi, tiga filling, status watch/missing, serta biaya yang totalnya konsisten.
+- [x] Simpan versi/sumber consent dan audit pointer yang dibutuhkan; pasien tidak memiliki endpoint untuk mengubah catatan dokter.
+- [x] Selesai bila seed klinis idempotent, relasi valid, dan tidak ada file/prescription palsu yang diklaim berasal dari pasien nyata.
 
 ### [ ] M21 — Dental record dan tooth chart
 
