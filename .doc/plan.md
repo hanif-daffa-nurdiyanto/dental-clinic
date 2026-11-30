@@ -259,14 +259,14 @@ Dependensi: M17.
 
 ## Milestone kesehatan dan klinis
 
-### [ ] M19 — Health profile dan emergency contact
+### [x] M19 — Health profile dan emergency contact
 
 Dependensi: M12.
 
-- [ ] Hubungkan overview, highlight, completion, dan Edit ke data onboarding pasien melalui query/mutation.
-- [ ] Gunakan kontrak pertanyaan yang sama dengan Health check; hindari duplikasi state dan angka 7/11 permanen.
-- [ ] Simpan emergency contact, audit perubahan profil kesehatan, dan invalidasi query terkait.
-- [ ] Selesai bila edit bertahan setelah refresh dan tidak mengubah health profile pasien lain.
+- [x] Hubungkan overview, highlight, completion, dan Edit ke data onboarding pasien melalui query/mutation.
+- [x] Gunakan kontrak pertanyaan yang sama dengan Health check; hindari duplikasi state dan angka 7/11 permanen.
+- [x] Simpan emergency contact, audit perubahan profil kesehatan, dan invalidasi query terkait.
+- [x] Selesai bila edit bertahan setelah refresh dan tidak mengubah health profile pasien lain.
 
 ### [ ] M20 — Schema dan seeder klinis
 

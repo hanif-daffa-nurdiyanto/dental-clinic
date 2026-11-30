@@ -29,7 +29,7 @@ const getHealthProgress = (answers: HealthAnswers) => {
     return Array.isArray(value) ? value.length > 0 : value !== null;
   };
   const answered = questionValues.filter(isAnswered).length;
-  return { answered, total: 11, remaining: 11 - answered, skipped: answers.skippedQuestions.length, groups: healthQuestionGroups.map((questions) => ({ answered: questions.filter(isAnswered).length, total: questions.length })) };
+  return { answered, total: questionValues.length, remaining: questionValues.length - answered, skipped: answers.skippedQuestions.length, groups: healthQuestionGroups.map((questions) => ({ answered: questions.filter(isAnswered).length, total: questions.length })) };
 };
 const accountDraftSchema = z.object({ firstName: z.string().max(100).optional(), lastName: z.string().max(100).optional(), dateOfBirth: z.string().max(10).optional(), mobile: z.string().max(40).optional(), email: z.string().max(254).optional() }).strict();
 const agreementDraftSchema = z.object({ agreementVersionId: z.string().max(128).optional(), agreement: z.boolean().optional(), examination: z.boolean().optional(), reminders: z.boolean().optional(), signature: z.string().max(200).optional() }).strict();

@@ -10,6 +10,7 @@ const deleteWorkspaceData = async (tx: Prisma.TransactionClient, workspace: { id
   await tx.appointmentEvent.deleteMany({ where });
   await tx.appointment.deleteMany({ where });
   await tx.agreementAcceptance.deleteMany({ where });
+  await tx.healthProfileChange.deleteMany({ where });
   await tx.healthProfile.deleteMany({ where });
   await tx.emergencyContact.deleteMany({ where });
   await tx.onboardingDraft.deleteMany({ where });

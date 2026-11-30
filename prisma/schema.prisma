@@ -124,6 +124,7 @@ model Patient {
 
   appointments         Appointment[]
   healthProfile        HealthProfile?
+  healthProfileChanges HealthProfileChange[]
   emergencyContact     EmergencyContact?
   agreementAcceptances AgreementAcceptance[]
 
@@ -508,4 +509,22 @@ model DemoWorkspace {
 
   @@index([expiresAt])
   @@map("demo_workspace")
+}
+
+model HealthProfileChange {
+  id            String   @id @default(cuid())
+  patientId     String
+  clinicId      String
+  actorUserId   String
+  version       Int
+  requestKey    String   @db.Uuid
+  requestHash   String   @db.VarChar(64)
+  changedFields String[]
+  createdAt     DateTime @default(now()) @db.Timestamptz(3)
+  patient       Patient  @relation(fields: [patientId, clinicId], references: [id, clinicId], onDelete: Restrict)
+
+  @@unique([patientId, version])
+  @@unique([patientId, requestKey])
+  @@index([clinicId])
+  @@map("health_profile_change")
 }

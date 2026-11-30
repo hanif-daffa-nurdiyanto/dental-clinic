@@ -50,11 +50,13 @@ const saveHealthDraft = async (input: unknown, headers: Headers) => {
 };
 const getHealthProfile = async (headers: Headers) => {
   const scope = await requirePortalPatient(headers);
-  const profile = await database.healthProfile.findUnique({ where: { patientId: scope.patientId } });
+  return database.$transaction(async (tx) => {
+  const profile = await tx.healthProfile.findUnique({ where: { patientId: scope.patientId } });
   if (!profile || profile.clinicId !== scope.clinicId) throw new AuthorizationError(403, "HEALTH_PROFILE_REQUIRED");
-  const contact = await database.emergencyContact.findUnique({ where: { patientId: scope.patientId }, select: { name: true, relationship: true, phone: true } });
+  const contact = await tx.emergencyContact.findUnique({ where: { patientId: scope.patientId }, select: { name: true, relationship: true, phone: true } });
   const answers = healthFromRecord(profile);
   return healthProfileDtoSchema.parse({ answers, progress: getHealthProgress(answers), version: profile.version, submittedAt: profile.submittedAt?.toISOString() ?? null, updatedAt: profile.updatedAt.toISOString(), contact });
+  }, { isolationLevel: "RepeatableRead" });
 };
 
 export { getHealthDraft, saveHealthDraft, getHealthProfile };
