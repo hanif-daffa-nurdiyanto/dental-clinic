@@ -13,6 +13,7 @@ import type { RecordItem, RecordTab } from "../contracts";
 import { ToothChart } from "./tooth-chart";
 import { ToothDetail } from "./tooth-detail";
 import { RecordHistory } from "./record-history";
+import { DownloadPdfButton } from "@/modules/documents/client";
 import { RecordIcon } from "./record-icon";
 
 const RecordItemDialog = ({
@@ -154,14 +155,14 @@ const DentalRecordScreen = () => {
                 Patient {identity?.patient?.patientNumber}
               </p>
             </div>
-            <Button
+            <div className="flex flex-wrap gap-3 print:hidden">            <Button
               variant="secondary"
               onClick={() => window.print()}
               className="print:hidden"
             >
               <RecordIcon name="print" />
               Print current view
-            </Button>
+            </Button><DownloadPdfButton href="/api/documents/record" label="Download full record (PDF)" /></div>
           </div>
           {query.isError && (
             <p role="alert" className="text-danger-foreground">
@@ -198,8 +199,7 @@ const DentalRecordScreen = () => {
             onView={setItem}
           />
           <p className="text-caption text-tertiary print:hidden">
-            Printing includes the current view. Full-record PDF export and file
-            downloads will be connected separately.
+            Printing includes the current view. The PDF includes all recorded visits and teeth.
           </p>
           {item && (
             <RecordItemDialog

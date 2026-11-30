@@ -126,6 +126,7 @@ model Patient {
   visits               VisitSummary[]
   toothRecords         ToothRecord[]
   appointments         Appointment[]
+  documentDownloads    DocumentDownload[]
   accountAvatars       AccountAvatar[]
   healthProfile        HealthProfile?
   healthProfileChanges HealthProfileChange[]
@@ -760,4 +761,22 @@ model StorageDeletion {
   createdAt   DateTime @default(now())
 
   @@map("storage_deletion")
+}
+
+model DocumentDownload {
+  id            String @id @default(cuid())
+  patientId     String
+  clinicId      String
+  actorUserId   String
+  kind          String @db.VarChar(32)
+  sourceId      String?
+  sourceVersion String? @db.VarChar(128)
+  checksum      String @db.VarChar(64)
+  byteSize      Int
+  generatedAt   DateTime @default(now()) @db.Timestamptz(3)
+  patient       Patient @relation(fields: [patientId, clinicId], references: [id, clinicId], onDelete: Restrict)
+
+  @@index([clinicId])
+  @@index([patientId, generatedAt])
+  @@map("document_download")
 }

@@ -304,14 +304,14 @@ Dependensi: M22.
 - [x] Download medical file memeriksa session/ownership dan memakai akses privat/signed URL berumur pendek; jangan taruh file pasien di `public/`.
 - [x] Selesai bila foto tersimpan dan file pasien tidak bisa diunduh lewat URL publik atau ID milik pasien lain. Deployment menunggu storage yang sesuai platform.
 
-### [ ] M24 — PDF, receipt, dan agreement download
+### [x] M24 — PDF, receipt, dan agreement download
 
 Dependensi: M11, M22–M23.
 
-- [ ] Buat generator PDF server reusable untuk record, visit summary, receipt, dan agreement berversi sesuai kepemilikan.
-- [ ] Isi dokumen dari DB, termasuk identitas, waktu, item, total, serta dokumen agreement yang diterima; tidak sekadar mencetak seluruh app.
-- [ ] Pastikan response attachment, tanggal/format uang, dan audit download sesuai kontrak. Demo diberi label sintetis.
-- [ ] Selesai bila dokumen dapat diunduh dan isinya cocok dengan data layar tanpa menampilkan data pasien lain.
+- [x] Buat generator PDF server reusable untuk record, visit summary, receipt, dan agreement berversi sesuai kepemilikan.
+- [x] Isi dokumen dari DB, termasuk identitas, waktu, item, total, serta dokumen agreement yang diterima; tidak sekadar mencetak seluruh app.
+- [x] Pastikan response attachment, tanggal/format uang, dan audit download sesuai kontrak. Demo diberi label sintetis.
+- [x] Selesai bila dokumen dapat diunduh dan isinya cocok dengan data layar tanpa menampilkan data pasien lain.
 
 ## Milestone akun, komunikasi, dan Home
 
