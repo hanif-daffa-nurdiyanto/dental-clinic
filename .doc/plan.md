@@ -181,23 +181,23 @@ Dependensi: M05, M09.
 - [x] Normalisasi email/mobile, tanggal lahir, dan syarat password pada server maupun UI.
 - [x] Selesai bila akun baru bisa melanjutkan tahap kedua setelah refresh tanpa menyimpan password draft.
 
-### [ ] M11 — Clinic agreement persisten
+### [x] M11 — Clinic agreement persisten
 
 Dependensi: M10.
 
-- [ ] Ambil agreement aktif dari DB; simpan acceptance wajib, opt-in opsional, versi, signature, dan timestamp server.
-- [ ] Save and exit benar-benar menyimpan draft; Back/refresh tidak menghilangkan pilihan.
-- [ ] Jaga acceptance idempotent dan blok lanjut jika syarat wajib belum terpenuhi di server.
-- [ ] Selesai bila tahap berikutnya hanya dibuka setelah acceptance yang valid; tanggal tidak lagi hardcoded.
+- [x] Ambil agreement aktif dari DB; simpan acceptance wajib, opt-in opsional, versi, signature, dan timestamp server.
+- [x] Save and exit benar-benar menyimpan draft; Back/refresh tidak menghilangkan pilihan.
+- [x] Jaga acceptance idempotent dan blok lanjut jika syarat wajib belum terpenuhi di server.
+- [x] Selesai bila tahap berikutnya hanya dibuka setelah acceptance yang valid; tanggal tidak lagi hardcoded.
 
-### [ ] M12 — Health check dan penyelesaian onboarding
+### [x] M12 — Health check dan penyelesaian onboarding
 
 Dependensi: M11.
 
-- [ ] Persist 11 jawaban, detail kondisional, dan pilihan eksklusif; progress dihitung server/client dari kontrak sama.
-- [ ] Save and exit/resume bekerja, termasuk state jawaban belum terisi dan pertanyaan yang dilewati.
-- [ ] Finish menetapkan status onboarding sesuai aturan skip desain dan menuju Home; invalidasi query profil/health/Home.
-- [ ] Selesai bila jawaban baru terlihat pada Health profile pasien yang sama setelah refresh.
+- [x] Persist 11 jawaban, detail kondisional, dan pilihan eksklusif; progress dihitung server/client dari kontrak sama.
+- [x] Save and exit/resume bekerja, termasuk state jawaban belum terisi dan pertanyaan yang dilewati.
+- [x] Finish menetapkan status onboarding sesuai aturan skip desain dan menuju Home; invalidasi query profil/health/Home.
+- [x] Selesai bila jawaban baru terlihat pada Health profile pasien yang sama setelah refresh.
 
 ### [ ] M13 — Forgot/reset password dan email adapter
 

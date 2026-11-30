@@ -35,5 +35,5 @@ const accountDraftSchema = z.object({ firstName: z.string().max(100).optional(),
 const agreementDraftSchema = z.object({ agreementVersionId: z.string().max(128).optional(), agreement: z.boolean().optional(), examination: z.boolean().optional(), reminders: z.boolean().optional(), signature: z.string().max(200).optional() }).strict();
 const saveDraftSchema = z.object({ clinicId: z.string().min(1), expectedVersion: z.number().int().positive().nullable(), stage: z.enum(["ACCOUNT", "AGREEMENT", "HEALTH"]), accountData: accountDraftSchema.default({}), agreementData: agreementDraftSchema.default({}), healthData: healthAnswersSchema }).strict();
 
-export { healthAnswersSchema, getHealthProgress, questionValues, saveDraftSchema };
+export { healthAnswersSchema, getHealthProgress, questionValues, questionFields, saveDraftSchema };
 export type { HealthAnswers };
