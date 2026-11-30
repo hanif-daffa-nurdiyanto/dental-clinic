@@ -201,6 +201,8 @@ Dependensi: M11.
 
 ### [ ] M13 — Forgot/reset password dan email adapter
 
+Status: dilewati sementara atas permintaan pengguna pada 2026-11-30; lanjut langsung ke M14.
+
 Dependensi: M09.
 
 - [ ] Siapkan adapter SMTP dengan env tambahan dan outbox lokal/demo; token reset dibuat/diperiksa auth library.
@@ -210,14 +212,14 @@ Dependensi: M09.
 
 ## Milestone booking
 
-### [ ] M14 — Catalog dan availability API
+### [x] M14 — Catalog dan availability API
 
 Dependensi: M04, M09.
 
-- [ ] Query layanan, dokter, dan slot berdasarkan service/date/dentist/timezone klinik dari DB.
-- [ ] Hitung slot dari jam kerja, pengecualian, durasi, serta appointment aktif; Any available dentist punya arti yang konsisten.
-- [ ] Hubungkan tahap Select booking dengan TanStack Query; hapus jadwal fixture untuk flow aktif.
-- [ ] Selesai bila perubahan layanan/dokter/tanggal memperbarui slot dan mengosongkan pilihan waktu yang tidak lagi valid.
+- [x] Query layanan, dokter, dan slot berdasarkan service/date/dentist/timezone klinik dari DB.
+- [x] Hitung slot dari jam kerja, pengecualian, durasi, serta appointment aktif; Any available dentist punya arti yang konsisten.
+- [x] Hubungkan tahap Select booking dengan TanStack Query; hapus jadwal fixture untuk flow aktif.
+- [x] Selesai bila perubahan layanan/dokter/tanggal memperbarui slot dan mengosongkan pilihan waktu yang tidak lagi valid.
 
 ### [ ] M15 — Create booking transaksional
 

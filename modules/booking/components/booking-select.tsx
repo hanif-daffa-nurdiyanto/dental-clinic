@@ -16,11 +16,11 @@ type BookingSelectProps = {
 };
 
 const BookingSelect = ({ booking, title = "Book an appointment", currentBookingDate, submitLabel = "Review booking", submitDisabled = false, onSubmit }: BookingSelectProps) => (
-  <div className="flex min-h-[calc(100dvh_-_72px)] flex-col gap-5 px-4 pt-7 pb-6 sm:px-6 xl:px-10">
+  <div className={`flex min-h-[calc(100dvh-72px)] flex-col gap-5 px-4 pt-7 sm:px-6 xl:px-10 ${booking.live ? "pb-24" : "pb-6"}`}>
     <h1 className="sr-only">{title}</h1>
     <div className="grid flex-1 items-start gap-6 md:grid-cols-[280px_minmax(0,1fr)] min-[90rem]:grid-cols-[320px_minmax(0,1fr)]">
       <div className="min-w-0 md:sticky md:top-25 md:max-h-[calc(100dvh_-_124px)] md:overflow-y-auto md:overscroll-contain"><ServicePicker booking={booking} /></div>
-      <section aria-label="Pick a date" className="min-w-0 space-y-3.5"><h2><StepHeading number={2}>Pick a date</StepHeading></h2><div className="grid overflow-hidden rounded-[24px] border border-line bg-surface shadow-card min-[90rem]:grid-cols-[496px_minmax(0,1fr)]"><BookingCalendar value={booking.date} onChange={booking.selectDate} currentBookingDate={currentBookingDate} /><TimePicker booking={booking} /></div></section>
+      <section aria-label="Pick a date" className="min-w-0 space-y-3.5"><h2><StepHeading number={2}>Pick a date</StepHeading></h2><div className="grid overflow-hidden rounded-[24px] border border-line bg-surface shadow-card min-[90rem]:grid-cols-[496px_minmax(0,1fr)]"><BookingCalendar value={booking.date} onChange={booking.selectDate} currentBookingDate={currentBookingDate} live={booking.live} minDate={booking.minDate} maxDate={booking.maxDate} /><TimePicker booking={booking} /></div></section>
     </div>
     <div className="flex flex-col gap-6 rounded-card bg-inverse py-4 pr-4 pl-6 text-on-inverse sm:flex-row sm:items-center">
       <div aria-live="polite" className="flex min-w-0 flex-1 flex-wrap gap-x-8 gap-y-4">

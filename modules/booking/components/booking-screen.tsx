@@ -2,13 +2,25 @@
 
 import { useEffect, useRef } from "react";
 import { PortalShell } from "@/modules/portal";
-import { useBooking } from "../hooks/use-booking";
+import { useQuery } from "@tanstack/react-query";
+import { fetchApi } from "@/shared/api/fetch-api";
+import { useQueryScope } from "@/shared/query/query-provider";
+import { queryKeys } from "@/shared/query/query-keys";
+import { catalogSchema } from "../contracts";
+import type { z } from "zod";
+import { useLiveBooking } from "../hooks/use-live-booking";
 import { BookingSelect } from "./booking-select";
 import { BookingReview } from "./booking-review";
 import { BookingConfirmation } from "./booking-confirmation";
 
 const BookingScreen = () => {
-  const booking = useBooking();
+  const scope = useQueryScope();
+  const catalog = useQuery({ queryKey: scope ? [...queryKeys.session(scope), "booking-catalog"] : ["anonymous", "booking-catalog"], queryFn: ({ signal }) => fetchApi("/api/booking/catalog", { schema: catalogSchema, signal }), enabled: Boolean(scope), staleTime: 300_000 });
+  if (!catalog.data || catalog.data.services.length === 0) return <PortalShell active="booking" title="Book an appointment"><p role={catalog.isError ? "alert" : "status"} className="p-6">{catalog.isError ? "Could not load the clinic catalog. Refresh to try again." : catalog.data ? "No services are currently available." : "Loading clinic services…"}</p></PortalShell>;
+  return <LiveBookingScreen key={JSON.stringify(catalog.data.services)} catalog={catalog.data} />;
+};
+const LiveBookingScreen = ({ catalog }: { catalog: z.infer<typeof catalogSchema> }) => {
+  const booking = useLiveBooking(catalog);
   const main = useRef<HTMLElement>(null);
   const subtitles = { select: "Three quick choices: what you need, the day, and the time.", review: "Last step: check the details and confirm.", confirmed: "" };
 

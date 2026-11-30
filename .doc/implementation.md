@@ -749,3 +749,16 @@ Status: alur `/create-account` → `/clinic-agreement` → `/health-check` → H
 - Dev server sempat melewatkan route baru (404 dan belum muncul pada generated route types). Edit ulang file membuat endpoint terdeteksi tanpa restart, lalu skenario browser lulus. Friksi framework dicatat untuk draft feedback sesuai AGENTS.md.
 - Scoped lint dan TypeScript lulus; tidak menjalankan full build atau migration baru. Dokumentasi `.doc/health-onboarding.md`; checklist M12 selesai. Berikutnya M13 — Forgot/reset password dan email adapter.
 - Saran commit: `feat(onboarding): persist health check and complete patient onboarding`.
+
+## 2026-11-30 — M14 selesai: catalog dan availability API (M13 ditunda)
+
+- Mengikuti permintaan pengguna untuk melewati M13 sementara dan langsung mengerjakan M14. Plan menandai M13 tetap belum selesai, bukan menghapus scope reset/email.
+- Menambahkan catalog/availability GET API dengan requirePortalPatient, clinic/workspace dari session, DTO Zod strict dan private/no-store. Layanan/dokter aktif serta eligibility dari DB; input scope asing ditolak. Horizon 120 hari dan today mengikuti timezone klinik.
+- Engine slot memadukan aturan weekday, AVAILABLE tambahan dan prioritas BLOCKED clinic/dentist, durasi/buffer, serta blocked intervals appointment non-CANCELLED. Coverage kerja adjacent/overlap bisa digabung tanpa melintasi jeda, memakai overlap half-open dan menolak elapsed times.
+- Any available dentist berarti union slot yang memiliki dokter eligible tersedia; response menyertakan UTC start/end serta dentistIds berurutan stabil tanpa alokasi/reservasi. Konversi Intl mendukung offset/DST, menolak nonexistent wall times dan memilih occurrence valid pertama untuk label ambigu.
+- Select booking aktif memakai TanStack catalog dan availability key per sesi/workspace/clinic/filter, cancellation signal, loading/empty/error, serta pemilihan waktu kosong awal. Service/date/dentist berubah menghapus waktu; respons baru memeriksa pilihan yang masih valid. Kalender memakai tanggal/rentang aktual dan tidak memberi indikator slot-open fixture pada tanggal yang belum diperiksa.
+- Picker/calendar tetap reusable untuk reschedule preview. Review memakai email sesi/saved contact menggantikan detail kontak fixture; Confirm/create booking tetap preview sampai M15. Menambah jarak bawah Select supaya tombol Review tidak tertutup indikator demo.
+- Empat unit checks lulus untuk durasi/buffer, appointment overlap/adjacency, coverage/jeda, exception/Any, elapsed time serta timezone/DST. DB/API/browser pada server pengguna lulus untuk scope, appointment block/cancel release, dokter vs Any, closure, perubahan filter/pilihan waktu, empty slots dan mobile overflow. Data workspace pengujian dibersihkan.
+- Scoped TypeScript/lint serta diff check lulus. Tidak menjalankan build penuh, migration/seed atau membuat/merestart server. Tidak ada friksi Next.js baru untuk dilaporkan pada run ini.
+- Dokumentasi `.doc/booking-availability.md`; M14 dicentang selesai. Berikutnya M15 — Create booking transaksional. M13 tetap ditunda.
+- Saran commit: `feat(booking): load scoped catalog and live availability`.

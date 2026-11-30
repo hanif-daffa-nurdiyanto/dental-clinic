@@ -23,6 +23,7 @@
     "test:registration": "node --conditions=react-server --import tsx scripts/check-registration.ts",
     "test:agreement": "node --conditions=react-server --import tsx scripts/check-agreement.ts",
     "test:health:onboarding": "node --conditions=react-server --import tsx scripts/check-health-onboarding.ts",
+    "test:availability": "node --import tsx --test scripts/availability.test.ts",
     "test:query": "node --import tsx --test scripts/query.test.ts",
     "test:scheduling": "node --conditions=react-server --import tsx scripts/check-scheduling.ts",
     "test:onboarding": "node --import tsx --test scripts/onboarding.test.ts",

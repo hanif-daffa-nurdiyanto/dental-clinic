@@ -1,3 +1,7 @@
+import type { BookingIconName } from "../components/booking-icon";
+
+type BookingService = { id: string; name: string; duration: number; price: string; description: string; icon: BookingIconName };
+type BookingSlot = { label: string; value: string; period: "morning" | "afternoon"; available: boolean; startsAt?: string };
 const services = [
   { id: "checkup", name: "Check-up & consultation", duration: 30, price: "₱800", description: "30 min · ₱800", icon: "service-checkup" },
   { id: "cleaning", name: "Cleaning & polish", duration: 45, price: "from ₱1,200", description: "45 min · from ₱1,200", icon: "service-cleaning" },
@@ -25,7 +29,7 @@ const timeSlots = [
 // All availability and the reference date are UI-kit fixtures, not live clinic data.
 const referenceDate = "2026-10-02";
 const dentists = ["Any available dentist", "Dr. Maria Santos"] as const;
-type ServiceId = (typeof services)[number]["id"];
+type ServiceId = string;
 type BookingStage = "select" | "review" | "confirmed";
 
 const parseDate = (value: string) => new Date(`${value}T12:00:00Z`);
@@ -47,4 +51,4 @@ const timeRange = (time: string | null, duration: number) => {
 const isAvailableDate = (value: string) => value >= referenceDate && parseDate(value).getUTCDay() !== 0 && !["2026-10-09", "2026-10-21"].includes(value);
 
 export { services, timeSlots, referenceDate, dentists, parseDate, dateKey, formatDate, shortDate, formatTime, timeRange, isAvailableDate };
-export type { ServiceId, BookingStage };
+export type { ServiceId, BookingStage, BookingService, BookingSlot };

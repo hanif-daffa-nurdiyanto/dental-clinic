@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { services, type BookingStage, type ServiceId } from "../data/booking-data";
+import { services, dentists, timeSlots, referenceDate, type BookingStage, type ServiceId, type BookingService, type BookingSlot } from "../data/booking-data";
 
 type BookingInitialValues = {
   serviceId?: ServiceId;
@@ -10,7 +10,7 @@ type BookingInitialValues = {
   dentist?: string;
 };
 
-const useBooking = (initial: BookingInitialValues = {}) => {
+const useBooking = (initial: BookingInitialValues = {}, catalog?: BookingService[]) => {
   const [stage, setStage] = useState<BookingStage>("select");
   const [serviceId, setServiceId] = useState<ServiceId>(initial.serviceId ?? "cleaning");
   const [date, setDate] = useState(initial.date ?? "2026-10-14");
@@ -19,8 +19,10 @@ const useBooking = (initial: BookingInitialValues = {}) => {
   const [notes, setNotes] = useState("");
   const [emailReminder, setEmailReminder] = useState(true);
   const [smsReminder, setSmsReminder] = useState(true);
-  const service = services.find((item) => item.id === serviceId) ?? services[1];
+  const availableServices: readonly BookingService[] = catalog ?? services;
+  const service = availableServices.find((item) => item.id === serviceId) ?? availableServices[0];
 
+  const dentistOptions: { id: string; name: string }[] = dentists.map((name) => ({ id: name, name }));
   const selectService = (id: ServiceId) => {
     setServiceId(id);
     setTime(null);
@@ -34,7 +36,7 @@ const useBooking = (initial: BookingInitialValues = {}) => {
     setTime(null);
   };
 
-  return { stage, setStage, service, selectService, date, selectDate, time, setTime, dentist, selectDentist, notes, setNotes, emailReminder, setEmailReminder, smsReminder, setSmsReminder };
+  return { stage, setStage, service, services: availableServices, selectService, date, selectDate, time, setTime, dentist, dentistValue: dentist, dentistOptions, selectDentist, notes, setNotes, emailReminder, setEmailReminder, smsReminder, setSmsReminder, slots: timeSlots as readonly BookingSlot[], availabilityLoading: false as boolean, availabilityError: "", minDate: referenceDate, maxDate: undefined as string | undefined, live: false as boolean };
 };
 
 type BookingState = ReturnType<typeof useBooking>;

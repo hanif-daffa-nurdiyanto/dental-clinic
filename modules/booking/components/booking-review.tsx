@@ -1,10 +1,12 @@
 import Image from "next/image";
+import { usePortalIdentity } from "@/modules/auth/components/portal-session-provider";
 import { Textarea, Toggle } from "@/shared/ui";
 import { formatDate, shortDate, formatTime, parseDate, dateKey, timeRange } from "../data/booking-data";
 import type { BookingState } from "../hooks/use-booking";
 import { BookingIcon, type BookingIconName } from "./booking-icon";
 
 const BookingReview = ({ booking }: { booking: BookingState }) => {
+  const identity = usePortalIdentity();
   const date = formatDate(booking.date, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   const deadline = parseDate(booking.date);
   deadline.setUTCDate(deadline.getUTCDate() - 1);
@@ -25,7 +27,7 @@ const BookingReview = ({ booking }: { booking: BookingState }) => {
             <dl>{rows.map((row) => <div key={row.label} className="flex items-center gap-4 border-b border-line-subtle py-4"><span className="flex size-10 shrink-0 items-center justify-center rounded-control bg-brand-subtle"><BookingIcon name={row.icon} /></span><div className="min-w-0 flex-1 space-y-0.5"><dt className="text-caption text-tertiary">{row.label}</dt><dd className="text-body-l font-medium">{row.title}</dd><dd className="text-body-s text-secondary">{row.description}</dd></div>{row.edit && <button type="button" aria-label={`Edit ${row.label.toLowerCase()}`} onClick={() => booking.setStage("select")} className="shrink-0 text-label-m text-brand-foreground hover:underline">Edit</button>}</div>)}</dl>
             <div className="pt-5"><Textarea label="Anything your dentist should know? (optional)" value={booking.notes} onChange={(event) => booking.setNotes(event.target.value)} placeholder="e.g. a sensitive tooth, or that you feel nervous about visits" maxLength={2000} /></div>
           </section>
-          <section className="space-y-1 rounded-card border border-line bg-surface p-6"><h2 className="text-heading-3">Reminders</h2><div className="flex items-center gap-3 py-2.5"><div className="min-w-0 flex-1"><p className="font-medium">Email the day before</p><p className="break-all text-caption text-tertiary">andrea.reyes@gmail.com</p></div><Toggle label="Email the day before" checked={booking.emailReminder} onChange={booking.setEmailReminder} /></div><div className="flex items-center gap-3 py-2.5"><div className="min-w-0 flex-1"><p className="font-medium">Text message 2 hours before</p><p className="text-caption text-tertiary">+63 917 555 0142</p></div><Toggle label="Text message 2 hours before" checked={booking.smsReminder} onChange={booking.setSmsReminder} /></div></section>
+          <section className="space-y-1 rounded-card border border-line bg-surface p-6"><h2 className="text-heading-3">Reminders</h2><div className="flex items-center gap-3 py-2.5"><div className="min-w-0 flex-1"><p className="font-medium">Email the day before</p><p className="break-all text-caption text-tertiary">{identity?.user.email ?? "Your account email"}</p></div><Toggle label="Email the day before" checked={booking.emailReminder} onChange={booking.setEmailReminder} /></div><div className="flex items-center gap-3 py-2.5"><div className="min-w-0 flex-1"><p className="font-medium">Text message 2 hours before</p><p className="text-caption text-tertiary">Your saved mobile number</p></div><Toggle label="Text message 2 hours before" checked={booking.smsReminder} onChange={booking.setSmsReminder} /></div></section>
         </div>
         <aside className="min-w-0 space-y-4 xl:sticky xl:top-25 xl:max-h-[calc(100dvh-7.25rem)] xl:overflow-y-auto">
           <section className="relative isolate space-y-5 overflow-hidden rounded-3xl bg-inverse p-7 text-on-inverse">
