@@ -38,3 +38,5 @@ Check membuat clinic/resource/pasien sintetis sementara dan membersihkannya. Mem
 Browser pada localhost:3000 milik pengguna memeriksa Confirm nyata, double-click, respons yang diputus setelah server commit, retry key sama tanpa duplicate, reference/detail DB, notes/reminder serta kalender UTC aktual; tanpa page error/overflow mobile. Percobaan awal browser mendapat 500; setelah edit ulang route dan run ulang, skenario lulus tanpa restart. Penyebab awal tidak ditetapkan, diagnostik sementara dihapus, dan workspace pengujian yang sempat tertinggal dibersihkan.
 
 Scoped lint/TypeScript lulus, tanpa build penuh, migration, seed ulang atau membuat/restart server. List/detail appointment dan integrasi Home masih milestone berikutnya: M16 akan mengganti fixture di sana. Tombol View appointment M15 menampilkan dialog receipt aktual sampai route detail DB M16 tersedia.
+
+Pembaruan M16: list/detail sudah memakai DB dan tombol confirmation kini menuju route detail ID aktual. Dialog receipt lama dihapus. Aggregate Home tetap M31; panduan read/export terdapat di `appointments.md`.

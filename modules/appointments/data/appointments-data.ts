@@ -1,4 +1,4 @@
-type AppointmentStatus = "upcoming" | "completed" | "cancelled";
+type AppointmentStatus = "upcoming" | "completed" | "cancelled" | "no-show" | "overdue";
 type Appointment = {
   id: string;
   title: string;
@@ -32,8 +32,8 @@ const appointmentDate = (value: string, options: Intl.DateTimeFormatOptions) => 
   new Intl.DateTimeFormat("en-GB", { ...options, timeZone: "UTC" }).format(new Date(`${value}T12:00:00Z`))
 );
 
-const statusLabels = { upcoming: "Confirmed", completed: "Completed", cancelled: "Cancelled" } as const;
-const statusTones = { upcoming: "brand", completed: "success", cancelled: "neutral" } as const;
+const statusLabels = { upcoming: "Confirmed", completed: "Completed", cancelled: "Cancelled", "no-show": "No-show", overdue: "Confirmed · elapsed" } as const;
+const statusTones = { upcoming: "brand", completed: "success", cancelled: "neutral", "no-show": "neutral", overdue: "neutral" } as const;
 
 export { appointments, filters, appointmentDate, statusLabels, statusTones };
 export type { Appointment, AppointmentStatus, AppointmentFilter };

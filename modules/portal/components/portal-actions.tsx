@@ -10,8 +10,8 @@ const ActionContext = createContext<(action: PortalActionName) => void>(() => {}
 const actionRoutes: Record<PortalActionName, string> = {
   booking: "/book-appointment",
   appointments: "/my-appointments",
-  appointment: "/my-appointments/cleaning-oct-2026",
-  reschedule: "/my-appointments/cleaning-oct-2026/reschedule",
+  appointment: "/my-appointments",
+  reschedule: "/my-appointments",
   record: "/dental-record",
   profile: "/health-profile",
 };

@@ -1,17 +1,17 @@
 import "server-only";
 import { createHash, randomUUID } from "node:crypto";
-import type { Appointment, Clinic, Patient, Dentist } from "@/shared/generated/prisma/client";
 import { database } from "@/shared/server/database/client";
 import { requirePortalPatient, AuthorizationError } from "@/shared/server/session";
 import { parseInput } from "@/shared/server/api-response";
-import { createBookingSchema, bookingReceiptSchema } from "../create-contracts";
+import { createBookingSchema } from "../create-contracts";
 import { clinicDate, addDays } from "./clinic-time";
+import { toBookingReceipt } from "./booking-receipt";
 import { readAvailability } from "./catalog-service";
 
 class BookingError extends Error {
   constructor(readonly code: string, readonly status: 409, message: string) { super(message); }
 }
-const receipt = (record: Appointment, clinic: Clinic, patient: Patient, dentist: Dentist) => bookingReceiptSchema.parse({ id: record.id, reference: record.reference, status: record.status, serviceName: record.serviceName, startsAt: record.startsAt.toISOString(), endsAt: record.endsAt.toISOString(), durationMinutes: record.durationMinutes, priceType: record.priceType, estimatedCostMinor: record.estimatedCostMinor, currency: record.currency, dentistName: dentist.name, clinicName: clinic.name, timezone: clinic.timezone, patientFirstName: patient.firstName, notes: record.notes, emailReminder: record.emailReminder, smsReminder: record.smsReminder, cancellationDeadline: new Date(record.startsAt.getTime() - clinic.cancellationNoticeMinutes * 60_000).toISOString() });
+
 const createBooking = async (input: unknown, headers: Headers) => {
   const parsed = parseInput(createBookingSchema, input);
   const scope = await requirePortalPatient(headers);
@@ -30,7 +30,7 @@ const createBooking = async (input: unknown, headers: Headers) => {
       const existing = await tx.appointment.findUnique({ where: { patientId_idempotencyKey: { patientId: patient.id, idempotencyKey: parsed.idempotencyKey } } });
       if (existing) {
         if (existing.requestHash !== requestHash) throw new BookingError("IDEMPOTENCY_CONFLICT", 409, "This request was already used for different booking details.");
-        return receipt(existing, clinic, patient, await tx.dentist.findUniqueOrThrow({ where: { id: existing.dentistId } }));
+        return toBookingReceipt(existing, clinic, patient, await tx.dentist.findUniqueOrThrow({ where: { id: existing.dentistId } }));
       }
       const startsAt = new Date(parsed.startsAt);
       const now = new Date();
@@ -58,7 +58,7 @@ const createBooking = async (input: unknown, headers: Headers) => {
         notes: parsed.notes || null, emailReminder: parsed.emailReminder, smsReminder: parsed.smsReminder,
         events: { create: { version: 1, type: "CREATED", toStatus: "CONFIRMED", actorUserId: scope.userId, nextData: { startsAt: startsAt.toISOString(), endsAt: endsAt.toISOString(), dentistId, serviceId: service.id, priceMinor: service.priceMinor, currency: service.currency } } },
       } });
-      return receipt(record, clinic, patient, dentist);
+      return toBookingReceipt(record, clinic, patient, dentist);
     }, { maxWait: 5_000, timeout: 15_000 });
   } catch (error) {
     let diagnostic = "";

@@ -230,23 +230,23 @@ Dependensi: M14.
 - [x] Confirmation memakai ID/ref hasil DB; invalidasi availability, appointments, dan Home.
 - [x] Selesai bila double-submit tidak membuat duplikat dan dua pasien yang berebut slot tidak sama-sama mendapat interval sama.
 
-### [ ] M16 — List dan detail appointment
+### [x] M16 — List dan detail appointment
 
 Dependensi: M15.
 
-- [ ] Ganti fixture list/detail dengan query DB berscope pasien, filter status, urutan tanggal, dan pagination.
-- [ ] Handle ID tidak ditemukan vs bukan milik pasien, empty/loading/error; pertahankan Suspense/loading instant navigation.
-- [ ] Export history CSV dan calendar memakai data aktual yang terotorisasi.
-- [ ] Selesai bila booking baru muncul pada list/detail, pasien lain tidak dapat membukanya, dan filter/status sesuai DB.
+- [x] Ganti fixture list/detail dengan query DB berscope pasien, filter status, urutan tanggal, dan pagination.
+- [x] Handle ID tidak ditemukan vs bukan milik pasien, empty/loading/error; pertahankan Suspense/loading instant navigation.
+- [x] Export history CSV dan calendar memakai data aktual yang terotorisasi.
+- [x] Selesai bila booking baru muncul pada list/detail, pasien lain tidak dapat membukanya, dan filter/status sesuai DB.
 
-### [ ] M17 — Cancel appointment
+### [x] M17 — Cancel appointment
 
 Dependensi: M16.
 
-- [ ] Simpan alasan, timestamp, lifecycle event, dan policy cutoff berdasarkan timezone klinik.
-- [ ] Cegah cancel kunjungan completed/cancelled atau melewati policy; retry tidak menggandakan event.
-- [ ] Invalidasi slot/list/detail/Home setelah sukses; tampilkan error server tanpa mengubah status palsu di UI.
-- [ ] Selesai bila pembatalan bertahan setelah refresh dan slot kembali tersedia sesuai policy.
+- [x] Simpan alasan, timestamp, lifecycle event, dan policy cutoff berdasarkan timezone klinik.
+- [x] Cegah cancel kunjungan completed/cancelled atau melewati policy; retry tidak menggandakan event.
+- [x] Invalidasi slot/list/detail/Home setelah sukses; tampilkan error server tanpa mengubah status palsu di UI.
+- [x] Selesai bila pembatalan bertahan setelah refresh dan slot kembali tersedia sesuai policy.
 
 ### [ ] M18 — Reschedule appointment
 
