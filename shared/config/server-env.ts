@@ -30,6 +30,8 @@ const serverEnvSchema = z.object({
   APP_URL: httpUrl.default("http://localhost:3000"),
   BETTER_AUTH_URL: httpUrl.optional(),
   BETTER_AUTH_SECRET: z.string().min(32).optional(),
+  GOOGLE_CLIENT_ID: z.string().trim().min(1).optional(),
+  GOOGLE_CLIENT_SECRET: z.string().trim().min(1).optional(),
   PEXELS_API_KEY: z.string().min(1).optional(),
   SEED_DEMO_PASSWORD: z.string().min(12).max(128).optional(),
   STORAGE_DRIVER: z.enum(["filesystem", "s3"]).optional(),

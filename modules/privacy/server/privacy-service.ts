@@ -43,7 +43,8 @@ const getPrivacyStatus = async (headers: Headers) => {
   await database.privacyRequest.updateMany({ where: { patientId: scope.patientId, clinicId: scope.clinicId, kind: "EXPORT", expiresAt: { lte: new Date() }, payload: { not: Prisma.DbNull } }, data: { payload: Prisma.DbNull, status: "EXPIRED" } });
   const rows = await database.privacyRequest.findMany({ where: { patientId: scope.patientId, clinicId: scope.clinicId }, orderBy: [{ createdAt: "desc" }, { id: "desc" }], take: 10, select: { id: true, kind: true, status: true, createdAt: true, expiresAt: true } });
   const user = await database.user.findUniqueOrThrow({ where: { id: scope.userId }, select: { isDemo: true } });
-  return { canCloseDemo: serverEnv.MODE_DEMO && user.isDemo && Boolean(scope.workspaceId), requests: rows.map(dto) };
+  const canVerifyPassword = await database.account.count({ where: { userId: scope.userId, providerId: "credential", password: { not: null } } }) > 0;
+  return { canVerifyPassword, canCloseDemo: serverEnv.MODE_DEMO && user.isDemo && Boolean(scope.workspaceId), requests: rows.map(dto) };
 };
 const requestExport = async (input: unknown, headers: Headers) => {
   const parsed = parseInput(exportInput, input); const scope = await requirePortalPatient(headers);

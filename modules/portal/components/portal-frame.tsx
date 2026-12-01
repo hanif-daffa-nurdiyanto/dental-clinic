@@ -42,7 +42,7 @@ const PortalChrome = ({ children, active = "home", title = "Home", subtitle = "F
           {showBookingAction && <div className="hidden sm:block"><PortalButton action="booking"><PortalIcon name="plus" />Book appointment</PortalButton></div>}
           <NotificationsMenu />
           <div className="hidden h-7 w-px bg-line sm:block" />
-          <PortalAction action="profile" className="flex shrink-0 items-center gap-2.5 text-left" aria-label={`${name}, patient profile`}><Avatar initials={initials} src={identity?.user.image ?? undefined} /><span className="hidden sm:block"><span className="block font-medium">{name}</span><span className="block text-caption text-tertiary">Patient{identity?.patient && ` · ${identity.patient.patientNumber}`}</span></span><span className="hidden sm:block"><PortalIcon name="chevron-down" /></span></PortalAction>
+          <PortalAction action="profile" className="flex shrink-0 items-center gap-2.5 text-left" aria-label={`${name}, patient profile`}><Avatar initials={initials} src={identity?.user.image ?? undefined} /><span className="hidden min-w-0 max-w-52 sm:block"><span className="block truncate font-medium">{name}</span><span title={identity?.user.email} className="block truncate text-caption text-tertiary">{identity?.user.email ?? "Patient"}</span></span><span className="hidden sm:block"><PortalIcon name="chevron-down" /></span></PortalAction>
         </header>
         {children}
       </div>

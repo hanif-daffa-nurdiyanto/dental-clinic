@@ -33,3 +33,5 @@ Migration additive `20261201020000_privacy` dan Prisma generation diterapkan gua
 Browser localhost:3000 pengguna lulus untuk password dialog → JSON download → refresh status, konfirmasi CLOSE, halaman closed, sesi habis/record tetap, mobile tanpa overflow dan tanpa page error. TypeScript, scoped lint dan diff check dijalankan; tidak menjalankan full build atau membuat/merestart dev server.
 
 M31 menambahkan treatment-plan items (judul, posisi, appointment relation dan synthetic flag) ke snapshot export dengan batas koleksi yang sama.
+
+M27: akun Google-only belum memiliki password untuk native verifyPassword. Status kini menyertakan canVerifyPassword; UI menonaktifkan request export dengan alasan sampai tersedia provider reauthentication/set-password. Password users dan unduhan export existing tetap mengikuti aturan sebelumnya.

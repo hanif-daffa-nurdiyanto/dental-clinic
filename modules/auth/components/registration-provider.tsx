@@ -24,7 +24,7 @@ const RegistrationProvider = ({ children }: { children: ReactNode }) => {
   const { data: session, isPending } = authClient.useSession();
   const completed = me?.patient?.onboardingStatus === "COMPLETED";
   const draft = useQuery({ queryKey: scope ? [...queryKeys.session(scope), "onboarding-draft"] : ["anonymous", "onboarding-draft"], queryFn: ({ signal }) => fetchApi("/api/onboarding/draft", { schema: onboardingDraftDtoSchema, signal }), enabled: Boolean(scope && me && !completed), staleTime: 0 });
-  const account = editedAccount ?? { ...initialAccount, email: me?.user.email ?? "", ...draft.data?.account };
+  const account = { ...(editedAccount ?? { ...initialAccount, email: me?.user.email ?? "", ...draft.data?.account }), ...(session && { email: me?.user.email ?? session.user.email }) };
   const setAccount: Dispatch<SetStateAction<AccountDraft>> = (update) => setEditedAccount((current) => typeof update === "function" ? update(current ?? account) : update);
   const demoPatient = enabled && me?.workspaceId ? me.patient : null;
   const resolvedAgreement = !agreement.signature && demoPatient ? { ...agreement, signature: `${demoPatient.firstName} ${demoPatient.lastName}` } : agreement;

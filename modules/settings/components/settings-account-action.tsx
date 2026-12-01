@@ -2,7 +2,6 @@ import { useEffect, useRef } from "react";
 import { Button } from "@/shared/ui";
 const actionContent = {
   password: { title: "Change password", description: "Password changes are not connected in this preview. No account password will be changed." },
-  google: { title: "Google sign-in", description: "Google sign-in is not connected in this preview. No Google account will be linked." },
 } as const;
 type SettingsAccountAction = keyof typeof actionContent;
 const SettingsAccountDialog = ({ action, onClose }: { action: SettingsAccountAction; onClose: () => void }) => {

@@ -335,14 +335,16 @@ Dependensi: M13, M25.
 - [ ] Sediakan layar setup/verify/recovery yang diperlukan tanpa membuat sistem token sendiri.
 - [ ] Selesai bila mode live tidak bisa menampilkan two-step Enabled sebelum challenge terverifikasi. Provider SMS adalah prasyarat aktivasi live.
 
-### [ ] M27 — Google sign-in
+### [x] M27 — Google sign-in
 
 Dependensi: M09, M25.
 
-- [ ] Hubungkan Google OAuth pada login dan Settings lewat auth library, env client ID/secret, callback, serta aturan account linking yang aman.
-- [ ] Tangani email bentrok, akun belum onboarding, disconnect jika masih ada metode login lain, dan error callback.
-- [ ] Demo menyediakan aksi berlabel simulasi tanpa account linking live; mode normal tidak mengklaim connected jika provider belum siap.
-- [ ] Selesai bila OAuth dapat diuji dengan credential provider yang valid; tanpa credential, integrasi tetap nonaktif dan dijelaskan.
+- [x] Hubungkan Google OAuth pada login dan Settings lewat auth library, env client ID/secret, callback, serta aturan account linking yang aman.
+- [x] Tangani email bentrok, akun belum onboarding, disconnect jika masih ada metode login lain, dan error callback.
+- [x] Demo menyediakan aksi berlabel simulasi tanpa account linking live; mode normal tidak mengklaim connected jika provider belum siap.
+- [x] Selesai bila OAuth dapat diuji dengan credential provider yang valid; tanpa credential, integrasi tetap nonaktif dan dijelaskan.
+
+Catatan: user mengonfirmasi OAuth Google asli berhasil menuju Create account setelah restart server. Linking eksplisit/same-email, disconnect menjaga password login, demo simulasi. Akun Google-only belum mendukung export berbasis password; UI menonaktifkan dengan alasan. Detail `.doc/google-sign-in.md`.
 
 ### [x] M28 — In-app notifications
 
