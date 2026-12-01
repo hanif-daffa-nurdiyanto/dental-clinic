@@ -375,14 +375,16 @@ Dependensi: M24, M26, M28.
 
 Catatan: export JSON privat berlaku 24 jam; closure hanya aktif untuk workspace demo dengan reauthentication, semua sesi dicabut, record tidak dihapus oleh aksi ini. Closure live dinonaktifkan sampai kebijakan retensi disetujui; M26/M13 tetap ditunda. Detail `.doc/privacy.md`.
 
-### [ ] M31 — Home memakai aggregate aktual
+### [x] M31 — Home memakai aggregate aktual
 
 Dependensi: M18–M19, M22, M25, M28.
 
-- [ ] Ganti greeting, next visit, tooth stats, checklist persiapan, treatment plan, dan recent visits dengan aggregate pasien.
-- [ ] Gunakan data sumber yang sama dengan halaman detail; tidak ada tanggal, status agreement, atau jumlah gigi yang bertentangan.
-- [ ] Sediakan first-time/empty/cancelled states; quick actions menuju resource aktual.
-- [ ] Selesai bila booking/edit health/mark notification tercermin di Home lewat invalidasi tanpa refresh manual.
+- [x] Ganti greeting, next visit, tooth stats, checklist persiapan, treatment plan, dan recent visits dengan aggregate pasien.
+- [x] Gunakan data sumber yang sama dengan halaman detail; tidak ada tanggal, status agreement, atau jumlah gigi yang bertentangan.
+- [x] Sediakan first-time/empty/cancelled states; quick actions menuju resource aktual.
+- [x] Selesai bila booking/edit health/mark notification tercermin di Home lewat invalidasi tanpa refresh manual.
+
+Catatan: Home membaca aggregate DB scoped dan treatment-plan items aktual; synthetic template plan tersedia untuk demo baru/reset, tanpa membuat rencana klinis otomatis. Detail `.doc/home.md`.
 
 ### [ ] M32 — Asset seeder Pexels dan kelengkapan demo
 

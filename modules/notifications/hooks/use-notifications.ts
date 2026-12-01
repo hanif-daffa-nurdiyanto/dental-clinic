@@ -15,7 +15,7 @@ const useNotifications = (page: number) => {
   const mutation = useMutation({ mutationFn: (body: z.infer<typeof markNotificationsSchema>) => fetchApi("/api/notifications", { method: "PATCH", body, schema: markNotificationsResult }), retry: false });
   const mark = (body: z.infer<typeof markNotificationsSchema>) => {
     if (flight.current) return flight.current;
-    const task = mutation.mutateAsync(body).then(async () => { await client.invalidateQueries({ queryKey: baseKey }); }).finally(() => { flight.current = null; });
+    const task = mutation.mutateAsync(body).then(async () => { await Promise.all([client.invalidateQueries({ queryKey: baseKey }), scope && client.invalidateQueries({ queryKey: queryKeys.resource(scope, "self", "home") })]); }).finally(() => { flight.current = null; });
     flight.current = task; return task;
   };
   return { query, mark, ready: Boolean(scope), pending: mutation.isPending, error: mutation.error instanceof Error ? mutation.error.message : "" };

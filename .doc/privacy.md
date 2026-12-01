@@ -31,3 +31,5 @@ Closure request/status dan audit tetap tersimpan di DB; setelah closure, portal 
 Migration additive `20261201020000_privacy` dan Prisma generation diterapkan guarded di development. `DB_MAINTENANCE_ENABLED=true bun run test:privacy` memeriksa dua workspace demo serta satu klinik/pasien normal sementara: wrong password/throttling, concurrent idempotent export, whitelist/no secrets, private attachment, expiry/purge, foreign/missing/auth/Origin/input, normal closure disabled, explicit closure/all-session revoke, login dan DB session creation denied, clinical records retained serta audit/request persisted. Data uji dibersihkan.
 
 Browser localhost:3000 pengguna lulus untuk password dialog → JSON download → refresh status, konfirmasi CLOSE, halaman closed, sesi habis/record tetap, mobile tanpa overflow dan tanpa page error. TypeScript, scoped lint dan diff check dijalankan; tidak menjalankan full build atau membuat/merestart dev server.
+
+M31 menambahkan treatment-plan items (judul, posisi, appointment relation dan synthetic flag) ke snapshot export dengan batas koleksi yang sama.

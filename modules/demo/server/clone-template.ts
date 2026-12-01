@@ -91,6 +91,12 @@ const cloneTemplate = async (tx: Prisma.TransactionClient, userId: string, now: 
     } });
   }
   await cloneClinicalRecords(tx, { sourcePatientId: patient.id, patientId, clinicId, appointments: appointmentIds });
+  for (const item of await tx.treatmentPlanItem.findMany({ where: { patientId: patient.id, clinicId: source.id } })) {
+    if (!item.isSynthetic) throw new Error("Demo cannot clone a non-synthetic plan.");
+    const appointmentId = item.appointmentId ? appointmentIds.get(item.appointmentId)?.id : null;
+    if (item.appointmentId && !appointmentId) throw new Error("Missing synthetic plan appointment.");
+    await tx.treatmentPlanItem.create({ data: { id: newId(), clinicId, patientId, title: item.title, position: item.position, appointmentId, isSynthetic: true } });
+  }
   return { clinicId, patientId };
 };
 

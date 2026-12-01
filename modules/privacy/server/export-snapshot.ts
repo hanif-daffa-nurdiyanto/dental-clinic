@@ -20,7 +20,8 @@ const exportSnapshot = async (tx: Prisma.TransactionClient, scope: { patientId: 
   const receipts = await tx.clinicalReceipt.findMany({ where, take, orderBy: { id: "asc" }, select: { visitId: true, paymentId: true, number: true, amountMinor: true, currency: true, issuedAt: true, isSynthetic: true } });
   const agreements = await tx.agreementAcceptance.findMany({ where, take, orderBy: { id: "asc" }, select: { signedName: true, agreedToTerms: true, examinationConsent: true, reminderConsent: true, acceptedAt: true, withdrawnAt: true, withdrawalReason: true, agreementVersion: { select: { version: true, title: true, content: true, publishedAt: true } } } });
   const notifications = await tx.notification.findMany({ where, take, orderBy: { id: "asc" }, select: { kind: true, title: true, description: true, createdAt: true, readAt: true } });
-  const collections = { appointments, visits, teeth, treatments, toothHistory, prescriptions, files, payments, receipts, agreements, notifications };
+  const treatmentPlan = await tx.treatmentPlanItem.findMany({ where, take, orderBy: { position: "asc" }, select: { title: true, position: true, appointmentId: true, isSynthetic: true } });
+  const collections = { treatmentPlan, appointments, visits, teeth, treatments, toothHistory, prescriptions, files, payments, receipts, agreements, notifications };
   if (Object.values(collections).some((rows) => rows.length > 1000)) return null;
   return { schemaVersion: 1, generatedAt: new Date().toISOString(), scope: "Portal profile and clinical record JSON; binary files and account photo are downloaded separately. Auth secrets and internal operational logs are excluded.", account, profile, clinic, health, emergencyContact, ...collections };
 };

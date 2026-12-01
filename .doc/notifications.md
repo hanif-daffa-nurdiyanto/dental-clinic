@@ -33,3 +33,5 @@ Migration additive `20261201010000_notifications` dan generated Prisma client di
 M26/M27 tetap belum dikerjakan dan M13 tetap ditunda. M28 tidak membutuhkan provider email/SMS.
 
 Browser localhost:3000 pengguna lulus untuk list/count aktual, single-read → resource detail, mark-all/refresh, pagination, failure tanpa status sukses palsu lalu retry, empty/mobile dan tanpa page error. TypeScript, scoped lint dan diff check lulus; tidak menjalankan full build atau membuat/merestart server.
+
+M31 menambahkan invalidasi Home setelah read single/all. Timestamp seed appointment notification untuk demo baru/reset dibatasi waktu pembuatan agar shift tanggal template tidak menghasilkan notifikasi di masa depan yang luput dari mark-all snapshot.

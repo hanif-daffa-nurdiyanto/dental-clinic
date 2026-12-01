@@ -133,6 +133,7 @@ model Patient {
   user             User             @relation(fields: [userId], references: [id], onDelete: Restrict)
   clinic           Clinic           @relation(fields: [clinicId], references: [id], onDelete: Restrict)
 
+  treatmentPlanItems   TreatmentPlanItem[]
   privacyRequests      PrivacyRequest[]
   privacyAudits        PrivacyAudit[]
   notifications        Notification[]
@@ -316,6 +317,7 @@ model Appointment {
   dentist             Dentist            @relation(fields: [dentistId, clinicId], references: [id, clinicId], onDelete: Restrict)
   service             Service            @relation(fields: [serviceId, clinicId], references: [id, clinicId], onDelete: Restrict)
   eligibility         DentistService     @relation(fields: [clinicId, dentistId, serviceId], references: [clinicId, dentistId, serviceId], onDelete: Restrict)
+  treatmentPlanItems  TreatmentPlanItem[]
   visit               VisitSummary?
   events              AppointmentEvent[]
 
@@ -884,4 +886,20 @@ model PrivacyAudit {
   @@index([patientId, action, createdAt])
   @@index([clinicId])
   @@map("privacy_audit")
+}
+
+model TreatmentPlanItem {
+  id String @id @default(cuid())
+  patientId String
+  clinicId String
+  title String @db.VarChar(200)
+  position Int
+  appointmentId String?
+  isSynthetic Boolean @default(false)
+  patient Patient @relation(fields: [patientId, clinicId], references: [id, clinicId], onDelete: Restrict)
+  appointment Appointment? @relation(fields: [appointmentId, patientId, clinicId], references: [id, patientId, clinicId], onDelete: Restrict)
+  @@unique([patientId, position])
+  @@index([clinicId])
+  @@index([appointmentId, patientId, clinicId])
+  @@map("treatment_plan_item")
 }
