@@ -364,14 +364,16 @@ Dependensi: M13, M25, M28.
 - [ ] Endpoint cron terlindungi; demo selalu no-send. Newsletter/offers tidak terkirim tanpa konten/campaign dan opt-in yang sesuai.
 - [ ] Selesai bila job bisa dijalankan deterministik melalui outbox tanpa kirim ganda; live memerlukan scheduler dan provider email/SMS yang dikonfigurasi.
 
-### [ ] M30 — Privacy, export data, dan penutupan akun
+### [x] M30 — Privacy, export data, dan penutupan akun
 
 Dependensi: M24, M26, M28.
 
-- [ ] View clinic agreement mengambil acceptance/version aktual; Request my data membuat request/export privat milik pasien.
-- [ ] Close account meminta reauthentication/konfirmasi dan mengikuti kebijakan retensi klinik; revoke sesi tanpa menghapus catatan medis secara sembarang.
-- [ ] Tambahkan audit mutasi sensitif; tetapkan masa berlaku export, akses pemilik, dan status request.
-- [ ] Selesai bila request/status bertahan setelah refresh. Aktivasi live penutupan akun menunggu kebijakan retensi yang disetujui pemilik klinik; demo hanya mengubah workspace sintetis.
+- [x] View clinic agreement mengambil acceptance/version aktual; Request my data membuat request/export privat milik pasien.
+- [x] Close account meminta reauthentication/konfirmasi dan mengikuti kebijakan retensi klinik; revoke sesi tanpa menghapus catatan medis secara sembarang.
+- [x] Tambahkan audit mutasi sensitif; tetapkan masa berlaku export, akses pemilik, dan status request.
+- [x] Selesai bila request/status bertahan setelah refresh. Aktivasi live penutupan akun menunggu kebijakan retensi yang disetujui pemilik klinik; demo hanya mengubah workspace sintetis.
+
+Catatan: export JSON privat berlaku 24 jam; closure hanya aktif untuk workspace demo dengan reauthentication, semua sesi dicabut, record tidak dihapus oleh aksi ini. Closure live dinonaktifkan sampai kebijakan retensi disetujui; M26/M13 tetap ditunda. Detail `.doc/privacy.md`.
 
 ### [ ] M31 — Home memakai aggregate aktual
 

@@ -28,6 +28,10 @@ const auth = betterAuth({
   rateLimit: { enabled: true, window: 60, max: 30, customRules: { "/sign-in/email": { window: 60, max: 10 }, "/sign-up/email": { window: 60, max: 5 } } },
   logger: { disabled: true },
   hooks: { before: createAuthMiddleware(async (context) => {
+    if (context.path === "/sign-in/email" && typeof context.body?.email === "string") {
+      const user = await database.user.findUnique({ where: { email: context.body.email.trim().toLowerCase() }, select: { portalClosedAt: true } });
+      if (user?.portalClosedAt) throw new APIError("UNAUTHORIZED", { message: "Invalid email or password." });
+    }
     if (context.path === "/verify-email") await authorizeDemoVerification(context.headers ?? new Headers(), context.query?.token);
     if (["/change-email", "/send-verification-email"].includes(context.path)) {
       const { user } = await requireDemoEmailScope(context.headers ?? new Headers());

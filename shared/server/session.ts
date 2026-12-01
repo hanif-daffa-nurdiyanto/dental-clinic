@@ -10,6 +10,7 @@ import { requireClinicAccess } from "./clinic-access";
 const requireSession = async (requestHeaders?: Headers) => {
   const session = await auth.api.getSession({ headers: requestHeaders ?? await headers(), query: { disableCookieCache: true } });
   if (!session) throw new AuthorizationError(401, "UNAUTHENTICATED");
+  if ((await database.user.findUnique({ where: { id: session.user.id }, select: { portalClosedAt: true } }))?.portalClosedAt) throw new AuthorizationError(401, "UNAUTHENTICATED");
   return session;
 };
 

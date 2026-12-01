@@ -43,7 +43,9 @@
     "test:documents": "node --conditions=react-server --import tsx scripts/check-documents.ts",
     "test:settings": "node --conditions=react-server --import tsx scripts/check-account-settings.ts",
     "test:notifications": "node --conditions=react-server --import tsx scripts/check-notifications.ts",
-    "db:seed:notifications": "node --conditions=react-server --import tsx scripts/seed-notifications.ts"
+    "db:seed:notifications": "node --conditions=react-server --import tsx scripts/seed-notifications.ts",
+    "test:privacy": "node --conditions=react-server --import tsx scripts/check-privacy.ts",
+    "privacy:cleanup": "node --conditions=react-server --import tsx scripts/cleanup-privacy.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1181.0",

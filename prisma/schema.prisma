@@ -27,6 +27,7 @@ model User {
   appointmentEvents AppointmentEvent[]
   accountAvatar     AccountAvatar?
   onboardingDraft   OnboardingDraft?
+  portalClosedAt    DateTime? @db.Timestamptz(3)
   isDemo            Boolean            @default(false)
   demoWorkspace     DemoWorkspace?
 
@@ -132,6 +133,8 @@ model Patient {
   user             User             @relation(fields: [userId], references: [id], onDelete: Restrict)
   clinic           Clinic           @relation(fields: [clinicId], references: [id], onDelete: Restrict)
 
+  privacyRequests      PrivacyRequest[]
+  privacyAudits        PrivacyAudit[]
   notifications        Notification[]
   visits               VisitSummary[]
   toothRecords         ToothRecord[]
@@ -848,4 +851,37 @@ model Notification {
   @@index([patientId, clinicId, readAt])
   @@index([clinicId])
   @@map("notification")
+}
+
+model PrivacyRequest {
+  id String @id @default(cuid())
+  patientId String
+  clinicId String
+  kind String @db.VarChar(16)
+  status String @db.VarChar(32)
+  requestKey String @db.Uuid
+  payload Json?
+  byteSize Int?
+  checksum String? @db.VarChar(64)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  expiresAt DateTime? @db.Timestamptz(3)
+  patient Patient @relation(fields: [patientId, clinicId], references: [id, clinicId], onDelete: Restrict)
+  @@unique([patientId, requestKey])
+  @@index([patientId, clinicId, createdAt])
+  @@index([expiresAt])
+  @@index([clinicId])
+  @@map("privacy_request")
+}
+model PrivacyAudit {
+  id String @id @default(cuid())
+  patientId String
+  clinicId String
+  actorUserId String
+  requestId String?
+  action String @db.VarChar(32)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  patient Patient @relation(fields: [patientId, clinicId], references: [id, clinicId], onDelete: Restrict)
+  @@index([patientId, action, createdAt])
+  @@index([clinicId])
+  @@map("privacy_audit")
 }
