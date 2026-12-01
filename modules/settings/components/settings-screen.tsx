@@ -22,8 +22,8 @@ const SettingsScreen = () => {
       <main id="main-content" className="mx-auto grid max-w-[1600px] items-start gap-6 px-4 pt-7 pb-12 sm:px-6 lg:grid-cols-[240px_minmax(0,1fr)] xl:px-10">
         <div ref={navigation} className="sticky top-18 z-10 min-w-0 lg:top-25"><SettingsNavigation active={active} onNavigate={onNavigate} /></div>
         <div className="min-w-0 space-y-5">
-          <PersonalDetailsForm key={revision} data={query.data} queryKey={key} onReload={reload} />
-          <SettingsReminders key={revision} data={query.data} queryKey={key} onReload={reload} />
+          <PersonalDetailsForm key={`personal-details-${revision}`} data={query.data} queryKey={key} onReload={reload} />
+          <SettingsReminders key={`reminders-${revision}`} data={query.data} queryKey={key} onReload={reload} />
           <SettingsAccountSections />
           <p className="text-caption text-tertiary">Personal details, photos and reminder preferences are saved to your account. Security controls follow their availability below.</p>
         </div>

@@ -983,3 +983,9 @@ Status: alur `/create-account` → `/clinic-agreement` → `/health-check` → H
 - Mengganti nomor pasien panjang yang ditampilkan di header portal dan bagian foto Personal details dengan email identitas sesi yang sama. Header membatasi lebar/truncate dengan title berisi email penuh; email profil dapat wrap agar tidak overflow.
 - Perubahan tampilan tidak mengubah nomor pasien/ID yang disimpan. Scoped lint dan diff check lulus; tidak menambah test/full build atau menjalankan server. Reporting pass tidak menemukan kandidat feedback Next.js baru. Perubahan M27 yang masih di workspace dipertahankan.
 - Saran commit: `fix(profile): display account email instead of patient number`.
+
+## 2026-12-01 — Fix duplicate key Settings
+
+- PersonalDetailsForm dan SettingsReminders sebelumnya memakai revision yang sama sebagai sibling key (awal 0). Mengganti key menjadi personal-details-{revision} dan reminders-{revision}; reset editor setelah reload tetap berjalan dengan identitas komponen unik.
+- Scoped lint dan diff check lulus. Tidak menambah test/build atau menjalankan server untuk perubahan dua key ini. Reporting pass: kesalahan key aplikasi, bukan kandidat feedback Next.js.
+- Saran commit: `fix(settings): use unique keys for profile and reminder editors`.
