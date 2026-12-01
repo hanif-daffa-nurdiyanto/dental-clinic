@@ -132,6 +132,7 @@ model Patient {
   user             User             @relation(fields: [userId], references: [id], onDelete: Restrict)
   clinic           Clinic           @relation(fields: [clinicId], references: [id], onDelete: Restrict)
 
+  notifications        Notification[]
   visits               VisitSummary[]
   toothRecords         ToothRecord[]
   appointments         Appointment[]
@@ -826,4 +827,25 @@ model DemoEmailMessage {
   @@index([clinicId])
   @@index([userId, sessionId, expiresAt])
   @@map("demo_email_message")
+}
+
+model Notification {
+  id String @id @default(cuid())
+  patientId String
+  clinicId String
+  sourceKey String @db.VarChar(200)
+  kind String @db.VarChar(32)
+  title String @db.VarChar(160)
+  description String @db.VarChar(500)
+  target String @db.VarChar(32)
+  targetId String?
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  readAt DateTime? @db.Timestamptz(3)
+  patient Patient @relation(fields: [patientId, clinicId], references: [id, clinicId], onDelete: Restrict)
+
+  @@unique([patientId, sourceKey])
+  @@index([patientId, clinicId, createdAt, id])
+  @@index([patientId, clinicId, readAt])
+  @@index([clinicId])
+  @@map("notification")
 }

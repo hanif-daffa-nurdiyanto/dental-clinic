@@ -1,4 +1,5 @@
 import "server-only";
+import { publishAppointmentNotification } from "@/modules/notifications/server";
 import { createHash } from "node:crypto";
 import { database } from "@/shared/server/database/client";
 import { requirePortalPatient, AuthorizationError } from "@/shared/server/session";
@@ -40,6 +41,7 @@ const cancelAppointment = async (id: string, input: unknown, headers: Headers) =
           previousData: { status: row.status, version: row.version, startsAt: row.startsAt.toISOString(), endsAt: row.endsAt.toISOString() },
           nextData: { idempotencyKey: parsed.idempotencyKey, requestHash, status: "CANCELLED", cancelledAt: now.toISOString(), reason: parsed.reason }, createdAt: now } },
       } });
+      await publishAppointmentNotification(tx, await tx.appointment.findUniqueOrThrow({ where: { id: row.id } }), "cancelled", clinic.timezone);
     }
     const updated = await tx.appointment.findUniqueOrThrow({ where: { id: row.id } });
     const dentist = await tx.dentist.findUniqueOrThrow({ where: { id: updated.dentistId } });

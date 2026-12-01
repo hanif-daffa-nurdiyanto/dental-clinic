@@ -1,4 +1,5 @@
 import "server-only";
+import { publishAppointmentNotification } from "@/modules/notifications/server";
 import { createHash, randomUUID } from "node:crypto";
 import { database } from "@/shared/server/database/client";
 import { requirePortalPatient, AuthorizationError } from "@/shared/server/session";
@@ -58,6 +59,7 @@ const createBooking = async (input: unknown, headers: Headers) => {
         notes: parsed.notes || null, emailReminder: parsed.emailReminder, smsReminder: parsed.smsReminder,
         events: { create: { version: 1, type: "CREATED", toStatus: "CONFIRMED", actorUserId: scope.userId, nextData: { startsAt: startsAt.toISOString(), endsAt: endsAt.toISOString(), dentistId, serviceId: service.id, priceMinor: service.priceMinor, currency: service.currency } } },
       } });
+      await publishAppointmentNotification(tx, record, "created", clinic.timezone);
       return toBookingReceipt(record, clinic, patient, dentist);
     }, { maxWait: 5_000, timeout: 15_000 });
   } catch (error) {

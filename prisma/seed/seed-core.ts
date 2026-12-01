@@ -1,3 +1,4 @@
+import { seedPatientNotifications } from "../../modules/notifications/server";
 import type { PrismaClient } from "../../shared/generated/prisma/client";
 import { assertDevelopmentMaintenanceTarget } from "../../shared/config/database-maintenance";
 import type { ServerEnv } from "../../shared/config/server-env";
@@ -22,6 +23,7 @@ const seedCore = async (database: PrismaClient, env: ServerEnv) => {
     await seedOnboarding(transaction, clinic.createdAt);
     await seedBookingsData(transaction, clinic.createdAt);
     await seedClinical(transaction);
+    for (const patient of await transaction.patient.findMany({ where: { clinicId: clinic.id } })) await seedPatientNotifications(transaction, { patientId: patient.id, clinicId: clinic.id });
     await seedRegistrationClinic(transaction);
     return { clinicId: clinic.id, anchor: clinic.createdAt.toISOString(), patients: 3, dentists: 2, services: 6, appointments: 6 };
   }, { maxWait: 5_000, timeout: 30_000 });

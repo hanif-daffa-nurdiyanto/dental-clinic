@@ -1,4 +1,5 @@
 import "server-only";
+import { seedPatientNotifications } from "@/modules/notifications/server";
 import { database } from "@/shared/server/database/client";
 import { serverEnv } from "@/shared/server/env";
 import { requireSession, AuthorizationError } from "@/shared/server/session";
@@ -33,12 +34,13 @@ const createDemoWorkspace = async (requestHeaders: Headers, reset = false, scena
       if (await tx.patient.findUnique({ where: { userId: user.id } }) || await tx.onboardingDraft.findUnique({ where: { userId: user.id } })) throw new AuthorizationError(403, "DEMO_PRINCIPAL_REQUIRED");
     }
     const selectedScenario = existing?.scenario ?? scenario;
-    const { clinicId } = await cloneTemplate(tx, user.id, now, selectedScenario);
+    const { clinicId, patientId } = await cloneTemplate(tx, user.id, now, selectedScenario);
     const workspace = await tx.demoWorkspace.create({ data: {
       ownerUserId: user.id, sessionId: activeSession.id, clinicId, scenario: selectedScenario,
       expiresAt: existing?.expiresAt ?? new Date(Math.min(now.getTime() + demoWorkspaceLifetimeMs, activeSession.expiresAt.getTime())),
       lastResetAt: reset ? now : null,
     } });
+    await seedPatientNotifications(tx, { clinicId, patientId });
     return workspaceDto(workspace);
   }, { maxWait: 5_000, timeout: 30_000 });
 };

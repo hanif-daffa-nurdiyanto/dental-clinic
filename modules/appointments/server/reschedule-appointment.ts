@@ -1,4 +1,5 @@
 import "server-only";
+import { publishAppointmentNotification } from "@/modules/notifications/server";
 import { createHash } from "node:crypto";
 import { database } from "@/shared/server/database/client";
 import { requirePortalPatient, AuthorizationError } from "@/shared/server/session";
@@ -59,6 +60,7 @@ const rescheduleAppointment = async (id: string, input: unknown, headers: Header
           previousData: { startsAt: row.startsAt.toISOString(), endsAt: row.endsAt.toISOString(), dentistId: row.dentistId, version: row.version },
           nextData: { idempotencyKey: parsed.idempotencyKey, requestHash, startsAt: startsAt.toISOString(), endsAt: endsAt.toISOString(), dentistId }, createdAt: now } },
       } });
+      await publishAppointmentNotification(tx, await tx.appointment.findUniqueOrThrow({ where: { id: row.id } }), "rescheduled", clinic.timezone);
     }
     const updated = await tx.appointment.findUniqueOrThrow({ where: { id: row.id } });
     const dentist = await tx.dentist.findUniqueOrThrow({ where: { id: updated.dentistId } });

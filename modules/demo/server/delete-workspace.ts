@@ -13,6 +13,7 @@ const deleteWorkspaceData = async (tx: Prisma.TransactionClient, workspace: { id
   for (const storageKey of [...files.map((file) => file.storageKey!), ...(avatar ? [avatar.storageKey] : [])]) await tx.storageDeletion.upsert({ where: { storageKey }, create: { storageKey }, update: {} });
   await tx.accountAvatar.deleteMany({ where });
   await tx.user.updateMany({ where: { id: workspace.ownerUserId, image: { startsWith: "/api/account/avatar" } }, data: { image: null } });
+  await tx.notification.deleteMany({ where });
   await deleteClinicalRecords(tx, clinic.id);
   await tx.appointmentEvent.deleteMany({ where });
   await tx.appointment.deleteMany({ where });

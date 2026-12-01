@@ -344,14 +344,16 @@ Dependensi: M09, M25.
 - [ ] Demo menyediakan aksi berlabel simulasi tanpa account linking live; mode normal tidak mengklaim connected jika provider belum siap.
 - [ ] Selesai bila OAuth dapat diuji dengan credential provider yang valid; tanpa credential, integrasi tetap nonaktif dan dijelaskan.
 
-### [ ] M28 — In-app notifications
+### [x] M28 — In-app notifications
 
 Dependensi: M15–M19, M22.
 
-- [ ] Tambahkan Notification dan seed read/unread; event booking dan perubahan relevan menghasilkan notifikasi secara idempotent.
-- [ ] Hubungkan modal, unread count, mark single/all, pagination, dan navigasi resource ke query/mutation.
-- [ ] Status baca persisten; notifikasi pasien lain tidak dapat diakses. Polling terbatas hanya jika diperlukan saat tab aktif.
-- [ ] Selesai bila notifikasi aktual muncul dan status baca tetap benar setelah pindah halaman/refresh.
+- [x] Tambahkan Notification dan seed read/unread; event booking dan perubahan relevan menghasilkan notifikasi secara idempotent.
+- [x] Hubungkan modal, unread count, mark single/all, pagination, dan navigasi resource ke query/mutation.
+- [x] Status baca persisten; notifikasi pasien lain tidak dapat diakses. Polling terbatas hanya jika diperlukan saat tab aktif.
+- [x] Selesai bila notifikasi aktual muncul dan status baca tetap benar setelah pindah halaman/refresh.
+
+Catatan: notifikasi in-app memakai DB dan event appointment, tanpa pengiriman email/SMS; detail `.doc/notifications.md`. M26–M27 tetap belum dikerjakan.
 
 ### [ ] M29 — Pengiriman reminder dan job terjadwal
 
