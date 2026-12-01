@@ -206,7 +206,7 @@ const RecordHistory = ({
                               <br />
                               {item.hasStoredFile
                                 ? item.downloadable ? "Available to download" : "Download unavailable"
-                                : "Metadata only"}
+                                : item.generatedExample ? "Synthetic demo download" : "Metadata only"}
                             </>
                           ) : (
                             "Prescription details"

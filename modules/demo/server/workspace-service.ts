@@ -1,4 +1,5 @@
 import "server-only";
+import { applyDataPreset, type DataPreset } from "./apply-data-preset";
 import { seedPatientNotifications } from "@/modules/notifications/server";
 import { database } from "@/shared/server/database/client";
 import { serverEnv } from "@/shared/server/env";
@@ -8,13 +9,13 @@ import { cloneTemplate } from "./clone-template";
 import { deleteWorkspaceData } from "./delete-workspace";
 
 class DemoWorkspaceError extends Error {
-  constructor(readonly code: string, readonly status: 409 | 429) { super("The demo workspace cannot be changed yet."); }
+  constructor(readonly code: string, readonly status: 409 | 429) { super(code === "DEMO_PORTAL_PRESET_REQUIRED" ? "Use the complete preset for the registration demo." : "The demo workspace cannot be changed yet."); }
 }
 const workspaceDto = (workspace: { id: string; expiresAt: Date }) => ({ workspaceId: workspace.id, expiresAt: workspace.expiresAt.toISOString() });
 
 // M08 will provision a new isDemo principal/session, then call this service.
 // Normal users, template accounts, and a second session for the same demo user are denied.
-const createDemoWorkspace = async (requestHeaders: Headers, reset = false, scenario: "PORTAL" | "REGISTRATION" = "PORTAL") => {
+const createDemoWorkspace = async (requestHeaders: Headers, reset = false, scenario: "PORTAL" | "REGISTRATION" = "PORTAL", preset?: DataPreset) => {
   if (!serverEnv.MODE_DEMO) throw new AuthorizationError(403, "DEMO_DISABLED");
   const session = await requireSession(requestHeaders);
   return database.$transaction(async (tx) => {
@@ -34,9 +35,12 @@ const createDemoWorkspace = async (requestHeaders: Headers, reset = false, scena
       if (await tx.patient.findUnique({ where: { userId: user.id } }) || await tx.onboardingDraft.findUnique({ where: { userId: user.id } })) throw new AuthorizationError(403, "DEMO_PRINCIPAL_REQUIRED");
     }
     const selectedScenario = existing?.scenario ?? scenario;
+    const selectedPreset = preset ?? (existing?.dataPreset as DataPreset | undefined) ?? "complete";
+    if (selectedScenario === "REGISTRATION" && selectedPreset !== "complete") throw new DemoWorkspaceError("DEMO_PORTAL_PRESET_REQUIRED", 409);
     const { clinicId, patientId } = await cloneTemplate(tx, user.id, now, selectedScenario);
+    await applyDataPreset(tx, { clinicId, patientId }, selectedPreset);
     const workspace = await tx.demoWorkspace.create({ data: {
-      ownerUserId: user.id, sessionId: activeSession.id, clinicId, scenario: selectedScenario,
+      ownerUserId: user.id, sessionId: activeSession.id, clinicId, scenario: selectedScenario, dataPreset: selectedPreset,
       expiresAt: existing?.expiresAt ?? new Date(Math.min(now.getTime() + demoWorkspaceLifetimeMs, activeSession.expiresAt.getTime())),
       lastResetAt: reset ? now : null,
     } });
@@ -45,6 +49,6 @@ const createDemoWorkspace = async (requestHeaders: Headers, reset = false, scena
   }, { maxWait: 5_000, timeout: 30_000 });
 };
 
-const resetDemoWorkspace = (requestHeaders: Headers) => createDemoWorkspace(requestHeaders, true);
+const resetDemoWorkspace = (requestHeaders: Headers, preset?: DataPreset) => createDemoWorkspace(requestHeaders, true, "PORTAL", preset);
 
 export { createDemoWorkspace, resetDemoWorkspace, DemoWorkspaceError };

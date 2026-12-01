@@ -1,5 +1,6 @@
 "use client";
 
+import type { DemoAsset } from "@/modules/demo-assets/contracts";
 import { useState } from "react";
 import { services, dentists, timeSlots, referenceDate, type BookingStage, type ServiceId, type BookingService, type BookingSlot } from "../data/booking-data";
 import type { BookingReceipt } from "../create-contracts";
@@ -39,7 +40,7 @@ const useBooking = (initial: BookingInitialValues = {}, catalog?: BookingService
     setTime(null);
   };
 
-  return { stage, setStage, service, services: availableServices, selectService, date, selectDate, time, setTime, dentist, dentistValue: dentist, dentistOptions, selectDentist, notes, setNotes, emailReminder, setEmailReminder, smsReminder, setSmsReminder, slots: timeSlots as readonly BookingSlot[], availabilityLoading: false as boolean, availabilityError: "", minDate: referenceDate, maxDate: undefined as string | undefined, live: false as boolean, clinicName: "ToothTrackr Dental Clinic", timezone: "Asia/Manila", cancellationNoticeMinutes: 1440, confirmBooking: undefined as (() => void) | undefined, confirmPending: false as boolean, confirmError: "", confirmUncertain: false as boolean, receipt: undefined as BookingReceipt | undefined };
+  return { dentistAsset: null as DemoAsset | null, stage, setStage, service, services: availableServices, selectService, date, selectDate, time, setTime, dentist, dentistValue: dentist, dentistOptions, selectDentist, notes, setNotes, emailReminder, setEmailReminder, smsReminder, setSmsReminder, slots: timeSlots as readonly BookingSlot[], availabilityLoading: false as boolean, availabilityError: "", minDate: referenceDate, maxDate: undefined as string | undefined, live: false as boolean, clinicName: "ToothTrackr Dental Clinic", timezone: "Asia/Manila", cancellationNoticeMinutes: 1440, confirmBooking: undefined as (() => void) | undefined, confirmPending: false as boolean, confirmError: "", confirmUncertain: false as boolean, receipt: undefined as BookingReceipt | undefined };
 };
 
 type BookingState = ReturnType<typeof useBooking>;

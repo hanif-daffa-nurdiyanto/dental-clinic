@@ -15,11 +15,12 @@ const createDatabaseClient = () => new PrismaClient({
   log: [],
 });
 
-const databaseGlobal = globalThis as typeof globalThis & { dentalDatabase?: PrismaClient };
+const databaseGlobal = globalThis as typeof globalThis & { dentalDatabase?: PrismaClient; dentalDatabaseSignature?: string };
+// Public generated scalar-field enums also change when fields are added to existing models.
+const generated = Prisma as unknown as Record<string, Record<string, string>>;
+const signature = JSON.stringify(Object.values(Prisma.ModelName).map((name) => [name, Object.keys(generated[`${name}ScalarFieldEnum`] ?? {})]));
 const cachedDatabase = databaseGlobal.dentalDatabase;
-// A running dev server can retain a client generated before new models existed.
-const supportsGeneratedModels = cachedDatabase && Object.values(Prisma.ModelName).every((name) => `${name[0].toLowerCase()}${name.slice(1)}` in cachedDatabase);
-const database = supportsGeneratedModels ? cachedDatabase : createDatabaseClient();
-if (serverEnv.NODE_ENV === "development") databaseGlobal.dentalDatabase = database;
+const database = cachedDatabase && databaseGlobal.dentalDatabaseSignature === signature ? cachedDatabase : createDatabaseClient();
+if (serverEnv.NODE_ENV === "development") { databaseGlobal.dentalDatabase = database; databaseGlobal.dentalDatabaseSignature = signature; }
 
 export { database };

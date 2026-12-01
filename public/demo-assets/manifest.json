@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "assets": {
+    "maria-santos": {
+      "src": "/demo-assets/pexels/19879741-4c59bfe7df7c3bcbcc22.webp",
+      "fallback": "/demo-assets/maria-santos.svg",
+      "source": "pexels",
+      "photographer": "Arda Kaykısız",
+      "photoUrl": "https://www.pexels.com/photo/woman-at-dentists-19879741/",
+      "photographerUrl": "https://www.pexels.com/@arda-kaykisiz-672105204",
+      "sha256": "4c59bfe7df7c3bcbcc228a2eaaee114c9aa3f7a8df42a87763f0ff81cc998406",
+      "query": "female dentist portrait",
+      "checkedAt": "2026-12-01T04:06:39.688Z",
+      "retryAfter": null
+    },
+    "paolo-lim": {
+      "src": "/demo-assets/pexels/32205053-120bddb01dc1d355542d.webp",
+      "fallback": "/demo-assets/paolo-lim.svg",
+      "source": "pexels",
+      "photographer": "Daniil Kondrashin",
+      "photoUrl": "https://www.pexels.com/photo/portrait-of-a-young-dentist-in-blue-scrubs-32205053/",
+      "photographerUrl": "https://www.pexels.com/@konrads-photo",
+      "sha256": "120bddb01dc1d355542d9415874250bea56b78fdcf3e1ac2c1c2b73b0d0d0fab",
+      "query": "male dentist portrait",
+      "checkedAt": "2026-12-01T04:06:40.613Z",
+      "retryAfter": null
+    },
+    "clinic": {
+      "src": "/demo-assets/pexels/7422520-69b78e2ad7e8f2b177f3.webp",
+      "fallback": "/demo-assets/clinic.svg",
+      "source": "pexels",
+      "photographer": "Emeric Kalil",
+      "photoUrl": "https://www.pexels.com/photo/interior-of-a-dentist-office-7422520/",
+      "photographerUrl": "https://www.pexels.com/@emerickalil",
+      "sha256": "69b78e2ad7e8f2b177f3335412984d7f192bb3109999e6aae03341563842d139",
+      "query": "dental clinic interior",
+      "checkedAt": "2026-12-01T04:06:41.566Z",
+      "retryAfter": null
+    }
+  }
+}

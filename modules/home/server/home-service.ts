@@ -1,4 +1,5 @@
 import "server-only";
+import { readDemoAssets } from "@/modules/demo-assets/server/read-assets";
 import { z } from "zod";
 import { database } from "@/shared/server/database/client";
 import { requirePortalPatient } from "@/shared/server/session";
@@ -9,11 +10,12 @@ import { homeSchema } from "../contracts";
 
 const getHome = async (input: unknown, headers: Headers) => {
   parseInput(z.object({}).strict(), input); const scope = await requirePortalPatient(headers);
+  const assets = scope.workspaceId ? await readDemoAssets() : null;
   const where = { patientId: scope.patientId, clinicId: scope.clinicId };
   return database.$transaction(async (tx) => {
     const now = new Date();
     const patient = await tx.patient.findUniqueOrThrow({ where: { id: scope.patientId }, select: { firstName: true, user: { select: { isDemo: true } }, clinic: { select: { name: true, cancellationNoticeMinutes: true } } } });
-    const next = await tx.appointment.findFirst({ where: { ...where, status: "CONFIRMED", startsAt: { gte: now } }, orderBy: [{ startsAt: "asc" }, { id: "asc" }], include: { dentist: { select: { name: true } } } });
+    const next = await tx.appointment.findFirst({ where: { ...where, status: "CONFIRMED", startsAt: { gte: now } }, orderBy: [{ startsAt: "asc" }, { id: "asc" }], include: { dentist: { select: { name: true, slug: true } } } });
     const lastCancelled = await tx.appointment.findFirst({ where: { ...where, status: "CANCELLED", cancelledAt: { not: null } }, orderBy: [{ cancelledAt: "desc" }, { id: "asc" }], select: { serviceName: true, cancelledAt: true } });
     const teeth = await tx.toothRecord.findMany({ where, select: { status: true, updatedAt: true } });
     const count = (status: string) => teeth.filter((row) => row.status === status).length;
@@ -30,8 +32,8 @@ const getHome = async (input: unknown, headers: Headers) => {
     const deadline = next && new Date(next.startsAt.getTime() - patient.clinic.cancellationNoticeMinutes * 60_000);
     const latest = recentVisits[0];
     return homeSchema.parse({
-      asOf: now.toISOString(), timezone: scope.timezone, today: clinicDate(now, scope.timezone), firstName: patient.firstName, greeting: hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening", clinicName: patient.clinic.name, isSynthetic: patient.user.isDemo || recentVisits.some((row) => row.isSynthetic),
-      next: next && { id: next.id, serviceName: next.serviceName, startsAt: next.startsAt.toISOString(), endsAt: next.endsAt.toISOString(), dentistName: next.dentist.name, cancellationDeadline: deadline!.toISOString(), canReschedule: now < deadline! },
+      asOf: now.toISOString(), timezone: scope.timezone, today: clinicDate(now, scope.timezone), firstName: patient.firstName, greeting: hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening", clinicName: patient.clinic.name, clinicAsset: assets?.clinic ?? null, isSynthetic: patient.user.isDemo || recentVisits.some((row) => row.isSynthetic),
+      next: next && { id: next.id, serviceName: next.serviceName, startsAt: next.startsAt.toISOString(), endsAt: next.endsAt.toISOString(), dentistName: next.dentist.name, dentistAsset: assets?.[next.dentist.slug as "maria-santos" | "paolo-lim"] ?? null, cancellationDeadline: deadline!.toISOString(), canReschedule: now < deadline! },
       lastCancelled: lastCancelled && { serviceName: lastCancelled.serviceName, cancelledAt: lastCancelled.cancelledAt!.toISOString() },
       teeth: { recorded: teeth.length, counts: { HEALTHY: count("HEALTHY"), WATCH: count("WATCH"), FILLING: count("FILLING"), CAVITY: count("CAVITY"), CROWN: count("CROWN"), MISSING: count("MISSING"), unrecorded: 32 - teeth.length }, updatedAt: teeth.length > 0 ? new Date(Math.max(...teeth.map((row) => row.updatedAt.getTime()))).toISOString() : null, lastCleaning: lastCleaning?.completedAt?.toISOString() ?? null },
       latestVisit: latest ? { id: latest.id, occurredAt: latest.occurredAt.toISOString(), authorName: latest.authorName, dentistNote: latest.dentistNote } : null,

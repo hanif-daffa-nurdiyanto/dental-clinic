@@ -386,14 +386,16 @@ Dependensi: M18–M19, M22, M25, M28.
 
 Catatan: Home membaca aggregate DB scoped dan treatment-plan items aktual; synthetic template plan tersedia untuk demo baru/reset, tanpa membuat rencana klinis otomatis. Detail `.doc/home.md`.
 
-### [ ] M32 — Asset seeder Pexels dan kelengkapan demo
+### [x] M32 — Asset seeder Pexels dan kelengkapan demo
 
 Dependensi: M23, M31.
 
-- [ ] Buat script opsional `db:seed:assets` yang memakai `PEXELS_API_KEY`, membatasi pencarian, dan memakai manifest hasil/cache agar tidak meminta gambar yang sama berulang.
-- [ ] Seed avatar dokter/foto klinik beserta attribution/sumber; fallback lokal saat key/API tidak tersedia. Medical files memakai contoh sintetis berlabel, bukan foto stok sebagai bukti klinis.
-- [ ] Lengkapi template workspace demo dengan visit, file contoh, receipt, serta skenario kosong/parsial agar semua fitur mudah dipresentasikan.
-- [ ] Selesai bila seed ulang tidak mengunduh ulang asset tanpa alasan dan demo tetap bisa berjalan saat Pexels tidak tersedia.
+- [x] Buat script opsional `db:seed:assets` yang memakai `PEXELS_API_KEY`, membatasi pencarian, dan memakai manifest hasil/cache agar tidak meminta gambar yang sama berulang.
+- [x] Seed avatar dokter/foto klinik beserta attribution/sumber; fallback lokal saat key/API tidak tersedia. Medical files memakai contoh sintetis berlabel, bukan foto stok sebagai bukti klinis.
+- [x] Lengkapi template workspace demo dengan visit, file contoh, receipt, serta skenario kosong/parsial agar semua fitur mudah dipresentasikan.
+- [x] Selesai bila seed ulang tidak mengunduh ulang asset tanpa alasan dan demo tetap bisa berjalan saat Pexels tidak tersedia.
+
+Catatan: seeder Pexels opsional dengan manifest/cache/fallback; file demo adalah PNG sintetis melalui route privat, bukan foto stok klinis. Reset demo login mendukung complete/empty/partial. Detail `.doc/demo-assets.md`.
 
 ## Milestone penyelesaian
 

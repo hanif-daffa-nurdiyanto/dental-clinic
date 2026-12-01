@@ -1,4 +1,5 @@
 import "server-only";
+import { isSyntheticExample } from "@/modules/demo-assets/server/synthetic-file";
 import { ownsStorageKey } from "@/shared/server/storage/keys";
 import { z } from "zod";
 import { database } from "@/shared/server/database/client";
@@ -26,7 +27,7 @@ const visitDto = (visit: VisitSummary) => ({
   authorName: visit.authorName,
   isSynthetic: visit.isSynthetic,
 });
-const fileDto = (file: MedicalFile, visit: VisitSummary) =>
+const fileDto = (file: MedicalFile, visit: VisitSummary, demo = false) =>
   fileSchema.parse({
     kind: "files",
     id: file.id,
@@ -38,7 +39,8 @@ const fileDto = (file: MedicalFile, visit: VisitSummary) =>
     byteSize: file.byteSize,
     recordedAt: file.recordedAt.toISOString(),
     hasStoredFile: file.storageKey !== null,
-    downloadable: Boolean(
+    generatedExample: demo && isSyntheticExample(file),
+    downloadable: (demo && isSyntheticExample(file)) || Boolean(
       file.storageKey &&
       file.byteSize &&
       file.checksum &&
@@ -163,7 +165,7 @@ const getRecordHistory = async (input: unknown, headers: Headers) => {
             amountMinor: row.amountMinor,
             currency: visit.currency,
           };
-        if ("storageKey" in row) return fileDto(row, visit);
+        if ("storageKey" in row) return fileDto(row, visit, Boolean(scope.workspaceId));
         return prescriptionDto(row, visit);
       });
       return historySchema.parse({
@@ -259,7 +261,7 @@ const getRecordMetadata = async (
       });
       if (!visit) return null;
       return "storageKey" in row
-        ? fileDto(row, visit)
+        ? fileDto(row, visit, Boolean(scope.workspaceId))
         : prescriptionDto(row, visit);
     },
     { isolationLevel: "RepeatableRead" },

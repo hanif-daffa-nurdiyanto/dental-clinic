@@ -46,7 +46,7 @@ const checkDentalRecord = async () => {
     const files = await data(await history(request("/history?tab=files"))); const rx = await data(await history(request("/history?tab=prescriptions")));
     assert.equal(files.total, 4); assert.equal(rx.total, 1);
     const ownFile = await data(await file(request(`/files/${files.items[0].id}`), { params: Promise.resolve({ id: files.items[0].id }) }));
-    assert.equal(ownFile.downloadable, false); assert.equal(ownFile.hasStoredFile, false); assert.equal("storageKey" in ownFile, false); assert.equal("checksum" in ownFile, false);
+    assert.equal(ownFile.downloadable, true); assert.equal(ownFile.generatedExample, true); assert.equal(ownFile.hasStoredFile, false); assert.equal("storageKey" in ownFile, false); assert.equal("checksum" in ownFile, false);
     const ownRx = await data(await prescription(request(`/prescriptions/${rx.items[0].id}`), { params: Promise.resolve({ id: rx.items[0].id }) })); assert.ok(ownRx.instructions.includes("Demonstration only"));
     for (const [handler, id] of [[file, files.items[0].id], [prescription, rx.items[0].id]] as const) {
       const foreign = await handler(request("", scopes[1]), { params: Promise.resolve({ id }) });

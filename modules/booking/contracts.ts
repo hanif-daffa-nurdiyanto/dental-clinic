@@ -1,3 +1,4 @@
+import { demoAssetSchema } from "@/modules/demo-assets/contracts";
 import { z } from "zod";
 
 const calendarDateSchema = z
@@ -41,6 +42,7 @@ const catalogSchema = z.object({
       id: z.string(),
       name: z.string(),
       serviceIds: z.array(z.string()),
+      asset: demoAssetSchema.nullable().optional(),
     }),
   ),
 });

@@ -1,4 +1,5 @@
 import type { BookingState } from "../hooks/use-booking";
+import { DemoImage } from "@/modules/demo-assets/components/demo-image";
 import { BookingIcon } from "./booking-icon";
 import { StepHeading } from "./step-heading";
 
@@ -15,6 +16,7 @@ const ServicePicker = ({ booking }: { booking: BookingState }) => (
       ))}</div>
     </fieldset>
     <div className="space-y-1.5"><label htmlFor="booking-dentist" className="block text-label-m">Preferred dentist</label><div className="relative flex items-center"><span className="pointer-events-none absolute left-3.5"><BookingIcon name="dentist-select" /></span><select id="booking-dentist" value={booking.dentistValue} onChange={(event) => booking.selectDentist(event.target.value)} className="h-field w-full appearance-none rounded-control border border-line bg-surface pr-10 pl-10.5 outline-none focus:border-line-brand focus:shadow-focus">{booking.dentistOptions.map((dentist) => <option key={dentist.id} value={dentist.id}>{dentist.name}</option>)}</select><span className="pointer-events-none absolute right-3.5"><BookingIcon name="select-chevron" /></span></div></div>
+    {booking.dentistAsset && <DemoImage asset={booking.dentistAsset} portrait label={booking.dentist} />}
   </div>
 );
 

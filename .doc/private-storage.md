@@ -54,3 +54,5 @@ STORAGE_DRIVER=filesystem DB_MAINTENANCE_ENABLED=true bun run test:private:files
 Kedua adapter lulus put/read/delete dan traversal rejection; S3 anonymous probe ditolak. Integration lulus auth/Origin, fake bytes/MIME/oversize, output WebP, persist/readback, replacement cleanup, foreign/stale avatar URL, actual medical attachment bytes, checksum rejection dan metadata downloadable. Browser localhost:3000 lulus S3 upload/save/refresh/header photo, actual file download, foreign/unauth denial dan mobile settings. Bootstrap readiness dan asynchronous image loading diperhitungkan dalam UI/test. Data/objek sintetis dan diagnostik sementara dibersihkan.
 
 TypeScript, scoped lint dan diff check lulus. Tidak menjalankan full build atau membuat/merestart server. Berikutnya M24 — PDF, receipt dan agreement download; M13 tetap ditunda.
+
+M32 menambah contoh PNG generated yang hanya tersedia pada workspace demo melalui route privat yang sama. Contoh ini tidak menyimpan object key atau menyatakan gambar pasien; DTO generatedExample terpisah dari hasStoredFile. Detail dan preset: `.doc/demo-assets.md`.

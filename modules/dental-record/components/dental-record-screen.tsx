@@ -88,7 +88,7 @@ const RecordItemDialog = ({
           <p className="text-secondary">
             {item.hasStoredFile
               ? "File is available to download."
-              : "Metadata only. No file is available to download."}
+              : item.generatedExample ? "Synthetic placeholder available; not a patient image." : "Metadata only. No file is available to download."}
           </p>
         </>
       )}

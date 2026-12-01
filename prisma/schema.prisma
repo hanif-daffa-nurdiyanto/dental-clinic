@@ -525,6 +525,7 @@ model DemoWorkspace {
   sessionId   String?  @unique
   clinicId    String   @unique
   scenario    DemoScenario @default(PORTAL)
+  dataPreset  String @default("complete") @db.VarChar(16)
   expiresAt   DateTime @db.Timestamptz(3)
   lastResetAt DateTime? @db.Timestamptz(3)
   createdAt   DateTime @default(now())

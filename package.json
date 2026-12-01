@@ -47,7 +47,11 @@
     "test:privacy": "node --conditions=react-server --import tsx scripts/check-privacy.ts",
     "privacy:cleanup": "node --conditions=react-server --import tsx scripts/cleanup-privacy.ts",
     "test:home": "node --conditions=react-server --import tsx scripts/check-home.ts",
-    "db:seed:treatment-plan": "node --conditions=react-server --import tsx scripts/seed-treatment-plan.ts"
+    "db:seed:treatment-plan": "node --conditions=react-server --import tsx scripts/seed-treatment-plan.ts",
+    "db:seed:assets": "node --import tsx scripts/seed-assets.ts",
+    "db:seed:demo": "node --conditions=react-server --import tsx scripts/seed-demo-completeness.ts",
+    "test:assets": "node --import tsx scripts/check-demo-assets.ts",
+    "test:demo:completeness": "node --conditions=react-server --import tsx scripts/check-demo-completeness.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1181.0",

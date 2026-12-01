@@ -1,8 +1,9 @@
+import { demoAssetSchema } from "@/modules/demo-assets/contracts";
 import { z } from "zod";
 import { overviewSchema } from "@/modules/dental-record/contracts";
 const homeSchema = z.object({
-  asOf: z.string().datetime(), timezone: z.string(), today: z.string(), firstName: z.string(), greeting: z.string(), clinicName: z.string(), isSynthetic: z.boolean(),
-  next: z.object({ id: z.string(), serviceName: z.string(), startsAt: z.string().datetime(), endsAt: z.string().datetime(), dentistName: z.string(), cancellationDeadline: z.string().datetime(), canReschedule: z.boolean() }).nullable(),
+  asOf: z.string().datetime(), timezone: z.string(), today: z.string(), firstName: z.string(), greeting: z.string(), clinicName: z.string(), clinicAsset: demoAssetSchema.nullable(), isSynthetic: z.boolean(),
+  next: z.object({ id: z.string(), serviceName: z.string(), startsAt: z.string().datetime(), endsAt: z.string().datetime(), dentistName: z.string(), dentistAsset: demoAssetSchema.nullable(), cancellationDeadline: z.string().datetime(), canReschedule: z.boolean() }).nullable(),
   lastCancelled: z.object({ serviceName: z.string(), cancelledAt: z.string().datetime() }).nullable(),
   teeth: z.object({ counts: overviewSchema.shape.counts, recorded: z.number().int(), updatedAt: z.string().datetime().nullable(), lastCleaning: z.string().datetime().nullable() }),
   latestVisit: z.object({ id: z.string(), occurredAt: z.string().datetime(), authorName: z.string(), dentistNote: z.string() }).nullable(),

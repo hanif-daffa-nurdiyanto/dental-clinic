@@ -1,4 +1,5 @@
 import "server-only";
+import { readDemoAssets } from "@/modules/demo-assets/server/read-assets";
 import type { Prisma } from "@/shared/generated/prisma/client";
 import { database } from "@/shared/server/database/client";
 import { requirePortalPatient, AuthorizationError } from "@/shared/server/session";
@@ -9,6 +10,7 @@ import { calculateAvailability } from "./availability-engine";
 
 const getBookingCatalog = async (headers: Headers) => {
   const scope = await requirePortalPatient(headers);
+  const assets = scope.workspaceId ? await readDemoAssets() : null;
   const [clinic, services, dentists] = await Promise.all([
     database.clinic.findUniqueOrThrow({ where: { id: scope.clinicId } }),
     database.service.findMany({ where: { clinicId: scope.clinicId, isActive: true }, orderBy: { slug: "asc" } }),
@@ -16,7 +18,7 @@ const getBookingCatalog = async (headers: Headers) => {
   ]);
   const patient = await database.patient.findUniqueOrThrow({ where: { id: scope.patientId } });
   const today = clinicDate(new Date(), scope.timezone);
-  return catalogSchema.parse({ clinicId: clinic.id, clinicName: clinic.name, cancellationNoticeMinutes: clinic.cancellationNoticeMinutes, timezone: scope.timezone, reminders: { email: patient.remindEmail, sms: patient.remindSms }, today, maxDate: addDays(today, 120), services, dentists: dentists.map((row) => ({ id: row.id, name: row.name, serviceIds: row.services.map((link) => link.serviceId) })) });
+  return catalogSchema.parse({ clinicId: clinic.id, clinicName: clinic.name, cancellationNoticeMinutes: clinic.cancellationNoticeMinutes, timezone: scope.timezone, reminders: { email: patient.remindEmail, sms: patient.remindSms }, today, maxDate: addDays(today, 120), services, dentists: dentists.map((row) => ({ id: row.id, name: row.name, asset: assets?.[row.slug as "maria-santos" | "paolo-lim"] ?? null, serviceIds: row.services.map((link) => link.serviceId) })) });
 };
 const getBookingAvailability = async (input: unknown, headers: Headers) => {
   const scope = await requirePortalPatient(headers);
