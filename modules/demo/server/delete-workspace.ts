@@ -8,6 +8,7 @@ const deleteWorkspaceData = async (tx: Prisma.TransactionClient, workspace: { id
   const patients = await tx.patient.findMany({ where: { clinicId: clinic.id }, select: { userId: true } });
   if (clinic.isDemoTemplate || patients.some((row) => row.userId !== workspace.ownerUserId)) throw new Error("Refusing to delete non-workspace data.");
   const where = { clinicId: clinic.id };
+  await tx.authEmail.deleteMany({ where: { userId: workspace.ownerUserId } });
   const avatar = await tx.accountAvatar.findFirst({ where });
   const files = await tx.medicalFile.findMany({ where: { ...where, storageKey: { not: null } }, select: { storageKey: true } });
   for (const storageKey of [...files.map((file) => file.storageKey!), ...(avatar ? [avatar.storageKey] : [])]) await tx.storageDeletion.upsert({ where: { storageKey }, create: { storageKey }, update: {} });

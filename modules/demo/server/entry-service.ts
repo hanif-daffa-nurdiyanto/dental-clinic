@@ -80,4 +80,5 @@ const activateDemoEntry = async (headers: Headers, kind: DemoKind) => {
   return createDemoWorkspace(headers, false, kind === "register" ? "REGISTRATION" : "PORTAL");
 };
 
-export { prepareDemoEntry, activateDemoEntry };
+const readDemoEntryOwner = (headers: Headers) => readEntry(headers, "login") ?? readEntry(headers, "register");
+export { prepareDemoEntry, activateDemoEntry, readDemoEntryOwner };

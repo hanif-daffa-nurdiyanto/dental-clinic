@@ -21,6 +21,7 @@ model User {
   image             String?
   createdAt         DateTime           @default(now())
   updatedAt         DateTime           @default(now()) @updatedAt
+  authEmails        AuthEmail[]
   sessions          Session[]
   accounts          Account[]
   patient           Patient?
@@ -903,4 +904,24 @@ model TreatmentPlanItem {
   @@index([clinicId])
   @@index([appointmentId, patientId, clinicId])
   @@map("treatment_plan_item")
+}
+
+model AuthEmail {
+  id String @id @default(cuid())
+  userId String
+  recipient String
+  url String?
+  binding String?
+  status String @default("PENDING") @db.VarChar(16)
+  attempts Int @default(0)
+  nextAttemptAt DateTime @default(now()) @db.Timestamptz(3)
+  leaseUntil DateTime? @db.Timestamptz(3)
+  providerId String?
+  errorCode String? @db.VarChar(64)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  expiresAt DateTime @db.Timestamptz(3)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([status, nextAttemptAt])
+  @@index([userId, binding, expiresAt])
+  @@map("auth_email")
 }

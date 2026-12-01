@@ -35,3 +35,6 @@ Browser localhost:3000 pengguna lulus untuk password dialog â†’ JSON download â†
 M31 menambahkan treatment-plan items (judul, posisi, appointment relation dan synthetic flag) ke snapshot export dengan batas koleksi yang sama.
 
 M27: akun Google-only belum memiliki password untuk native verifyPassword. Status kini menyertakan canVerifyPassword; UI menonaktifkan request export dengan alasan sampai tersedia provider reauthentication/set-password. Password users dan unduhan export existing tetap mengikuti aturan sebelumnya.
+
+
+Update M13 (2026-12-01): batas historis Google-only di atas kini memiliki jalur setup password melalui Forgot password dan inbox email akun. UI privacy menautkan jalur ini; native reset membuat credential bila belum ada, lalu verifyPassword/export dapat digunakan. Provider reauthentication dan M26 tetap belum diimplementasikan. Domain Resend verified dan sender dikonfigurasi; uji inbox riil ditunda oleh pengguna. Detail `.doc/password-reset.md`.

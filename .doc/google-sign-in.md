@@ -42,3 +42,6 @@ M30 export creation memerlukan password. Google-only account kini diberi canVeri
 Browser localhost:3000 pengguna lulus status DB, native disconnect UI, disabled last-method, Google-only privacy helper, real local OAuth-initiation endpoint (external redirect ditahan oleh harness), sanitized error page, demo simulation/no OAuth calls dan mobile. TypeScript/scoped lint/diff checks lulus, tanpa full build/server baru.
 
 User mengonfirmasi consent/callback Google asli berhasil sampai Create account setelah merestart server dengan env normal. Itu memverifikasi alur sign-in asli dengan credential yang disediakan; Settings linking dengan Google account riil berbeda/email mismatch belum diuji langsung, aturan native dan guard-nya diuji terarah. Deployment domain production belum diuji atau dipublikasikan oleh task ini.
+
+
+Update M13 (2026-12-01): batas historis Google-only di atas kini memiliki jalur setup password melalui Forgot password dan inbox email akun. UI privacy menautkan jalur ini; native reset membuat credential bila belum ada, lalu verifyPassword/export dapat digunakan. Provider reauthentication dan M26 tetap belum diimplementasikan. Domain Resend verified dan sender dikonfigurasi; uji inbox riil ditunda oleh pengguna. Detail `.doc/password-reset.md`.

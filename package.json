@@ -52,7 +52,10 @@
     "db:seed:demo": "node --conditions=react-server --import tsx scripts/seed-demo-completeness.ts",
     "test:assets": "node --import tsx scripts/check-demo-assets.ts",
     "test:demo:completeness": "node --conditions=react-server --import tsx scripts/check-demo-completeness.ts",
-    "test:google": "node --conditions=react-server --import tsx scripts/check-google.ts"
+    "test:google": "node --conditions=react-server --import tsx scripts/check-google.ts",
+    "test:password:reset": "node --conditions=react-server --import tsx scripts/check-password-reset.ts",
+    "test:password:reset:demo": "node --conditions=react-server --import tsx scripts/check-reset-demo.ts",
+    "auth:mail:send": "node --conditions=react-server --import tsx scripts/send-auth-mail.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1181.0",

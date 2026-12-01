@@ -199,16 +199,16 @@ Dependensi: M11.
 - [x] Finish menetapkan status onboarding sesuai aturan skip desain dan menuju Home; invalidasi query profil/health/Home.
 - [x] Selesai bila jawaban baru terlihat pada Health profile pasien yang sama setelah refresh.
 
-### [ ] M13 — Forgot/reset password dan email adapter
+### [x] M13 — Forgot/reset password dan email adapter
 
-Status: dilewati sementara atas permintaan pengguna pada 2026-11-30; lanjut langsung ke M14.
+Status: sebelumnya ditunda pada 2026-11-30; diimplementasikan 2026-12-01 memakai Resend sesuai permintaan pengguna. Domain sender verified dan env dikonfigurasi. Uji inbox riil ditunda oleh pengguna; belum mengklaim delivery berhasil.
 
 Dependensi: M09.
 
-- [ ] Siapkan adapter SMTP dengan env tambahan dan outbox lokal/demo; token reset dibuat/diperiksa auth library.
-- [ ] Hubungkan Forgot password, Check your email, dan halaman set password baru dengan token sekali pakai/expiry.
-- [ ] Tanggapan reset tidak membocorkan keberadaan akun; throttle resend dan jangan mengklaim email terkirim saat adapter gagal.
-- [ ] Selesai bila reset lewat outbox dapat dilakukan end-to-end, token kedaluwarsa/terpakai ditolak; pengiriman live memerlukan SMTP valid.
+- [x] Adapter Resend dengan env server dan outbox privat/demo; token dibuat/diperiksa auth library.
+- [x] Forgot password, Check your email, dan set password baru terhubung dengan token sekali pakai/expiry.
+- [x] Respons generik, throttle resend dan status provider tidak mengklaim inbox delivery.
+- [x] Reset outbox end-to-end, expiry/reuse denial, revoke sesi dan setup password akun tanpa credential lulus. Pengiriman riil masih perlu uji inbox pengguna. Detail `.doc/password-reset.md`.
 
 ## Milestone booking
 
@@ -375,7 +375,7 @@ Dependensi: M24, M26, M28.
 - [x] Tambahkan audit mutasi sensitif; tetapkan masa berlaku export, akses pemilik, dan status request.
 - [x] Selesai bila request/status bertahan setelah refresh. Aktivasi live penutupan akun menunggu kebijakan retensi yang disetujui pemilik klinik; demo hanya mengubah workspace sintetis.
 
-Catatan: export JSON privat berlaku 24 jam; closure hanya aktif untuk workspace demo dengan reauthentication, semua sesi dicabut, record tidak dihapus oleh aksi ini. Closure live dinonaktifkan sampai kebijakan retensi disetujui; M26/M13 tetap ditunda. Detail `.doc/privacy.md`.
+Catatan: export JSON privat berlaku 24 jam; closure hanya aktif untuk workspace demo dengan reauthentication, semua sesi dicabut, record tidak dihapus oleh aksi ini. Closure live dinonaktifkan sampai kebijakan retensi disetujui; M26 tetap ditunda. M13 kini menyediakan reset/setup password via inbox. Detail `.doc/privacy.md`.
 
 ### [x] M31 — Home memakai aggregate aktual
 

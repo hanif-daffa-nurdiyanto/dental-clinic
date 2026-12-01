@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { z } from "zod";
@@ -50,7 +51,7 @@ const PrivacyControls = () => {
   };
   return <div className="space-y-5 py-4">
     <div className="flex flex-wrap items-center justify-between gap-3"><div><h3 className="text-label-m">Download my data</h3><p className="mt-1 text-caption text-tertiary">Private JSON copy of your profile, visits and record. Available for 24 hours; files and photo are downloaded separately.</p></div><Button size="sm" variant="secondary" disabled={!scope || !query.data?.canVerifyPassword || pending} onClick={() => begin("export")}>Request my data</Button></div>
-    {query.data && !query.data.canVerifyPassword && <p className="text-body-s text-secondary">This Google-only account has no password for export verification. Contact the clinic for a data copy until provider reauthentication is supported.</p>}
+    {query.data && !query.data.canVerifyPassword && <p className="text-body-s text-secondary">This Google-only account has no password for export verification. <Link href="/forgot-password" className="text-brand-foreground underline">Set a password through email reset</Link> to enable password verification.</p>}
     {!query.data && !query.isError && <p role="status" className="text-body-s text-secondary">Loading privacy requests…</p>}
     {query.isError && <p role="alert" className="text-body-s">Could not load privacy requests. <button type="button" onClick={() => void query.refetch()} className="underline">Try again</button></p>}
     {query.data?.requests.length === 0 && <p className="text-body-s text-secondary">No data requests yet.</p>}
